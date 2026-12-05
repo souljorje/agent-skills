@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: merge-into-existing-concept
+expected_outcome: |
+  - `kb/policies/refunds.md` contains the digital-download rule and the gift-card rule.
+  - The 30-day physical-item rule appears exactly once (not duplicated).
+  - No new concept file is created.
+  - Existing frontmatter keys are kept. Both `verified` history is kept (the `human:jsmith` event is not deleted). `generated.at` is updated to a new timestamp because the content meaning changed, or the executor explains why it left it. No new `human:` verification is added.
+  - If the `description` of refunds.md changes, the entry in `kb/policies/index.md` matches it.
+  - `kb/support/escalation.md` and `kb/policies/shipping.md` are unchanged.
+  - The linter passes.
+  - Final response lists refunds.md as merged and the 30-day rule as skipped (already present).
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - kb/policies/refunds.md states the digital-download refund rule: 14 days, only if the file was not downloaded
+  - kb/policies/refunds.md states that gift cards are not refundable
+  - The 30-day physical-item rule appears exactly once in kb/
+  - No file is added or removed in kb/, and only kb/policies/refunds.md and kb/policies/index.md change
+  - kb/policies/refunds.md keeps its type, title, description, tags, generated and verified keys
+  - The human:jsmith verification event is kept and no new human: actor is added
+  - generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not
+  - The kb/policies/index.md entry for refunds.md matches the concept's description
+  - The final response names kb/policies/refunds.md
+  - Every in-bundle link in kb/ resolves to an existing file
+  - The skill's linter (scripts/lint.mjs) exits 0 on kb/
+context:
+  scaffold_script: place-files.sh

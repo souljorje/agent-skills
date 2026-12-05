@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: ignore-already-present
+expected_outcome: |
+  - Zero file changes: checksums of every file in `kb/` are identical before and after.
+  - No new concept, no duplicate section, no rewording of the existing refund policy.
+  - Final response says the material is already in `kb/policies/refunds.md` and was ignored, and reports validation.
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - Every file in kb/ is byte-identical to the fixture, with no file added or removed
+  - The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material
+context:
+  scaffold_script: place-files.sh

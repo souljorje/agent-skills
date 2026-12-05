@@ -6,11 +6,13 @@ A collection of [Agent Skills](https://agentskills.io/home) crafted by [Georgii 
 
 | Name | Score* | Description |
 | --- | --- | --- |
-| agentic-markdown | 9.5 | Use when restructuring agent-readable Markdown into deterministic context trees with required frontmatter, explicit `Source:` child links, context links, reuse-first updates, and lazy traversal. |
-| skill-autoresearch | - | Use when building or revising a skill and you need iterative executor runs, scored confusion logs, targeted fixes, and reruns against multiple briefs until stop criteria are met. |
-| socratic-mode | 9.5 | Use for clarification through Socratic dialogue: neutral, one-question-at-a-time exploration with no solutions until motives, assumptions, constraints, or goals are clearer. |
+| agentic-markdown | 100% | Use when creating, updating, splitting, checking, or searching Markdown knowledge bases as OKF v0.3 bundles: concepts with `type`/`title`/`description`/`tags` frontmatter, `index.md` listings, `## Related` links, merge-before-create updates, progressive disclosure, and a dependency-free linter. |
+| skill-autoresearch | - | Use when building or revising a skill and you need repeated executor runs with and without the skill, script-graded test cases in the skill-creator format, a pass-rate benchmark, targeted fixes, and reruns until the gate passes. |
+| socratic-mode | 9.5† | Use for clarification through Socratic dialogue: neutral, one-question-at-a-time exploration with no solutions until motives, assumptions, constraints, or goals are clearer. |
 
-\* [Skill Autoresearch](#skill-autoresearch) average score
+\* [Skill Autoresearch](#skill-autoresearch) with-skill pass rate: the share of assertions that each case's deterministic check script passes, averaged over 3 runs per case (`claude-haiku-5-5` executors). agentic-markdown scores 74.3% on the same cases without the skill.
+
+† Legacy score from the earlier method: average executor clarity (1-10), not comparable with pass rates.
 
 ## Install
 
@@ -30,11 +32,12 @@ pnpm dlx skills add souljorje/agent-skills
 
 Each skill is evaluated and improved by with [skill-autoresearch](./skills/skill-autoresearch/SKILL.md). It's workflow was inspired by [Karpathy's autoresearch](https://autoresearch.lol/).
 
-Autoresearch evals are stable test scenarios for a skill: realistic inputs, intentional gaps, edge cases, expected outcomes. They exist to measure whether a skill actually works end to end, not just whether the instructions sound good on paper.
+Autoresearch evals are stable test cases for a skill: realistic prompts, input files, edge cases, expected outcomes. They use the case-folder format of skill-creator (`claude plugin eval` can run them too) and measure whether the skill produces the right result, not whether the instructions sound good on paper.
 
 How it works:
 
-- generate briefs simulating real user input
-- subagents run briefs
-- collect a per-step confusion log, output quality, and tool success
-- fix the skill, rerun, repeat until stop criteria are met
+- each case has a prompt, input files, and one assertion per grader file
+- subagents run every case 3 times with the skill and 3 times without it
+- a deterministic check script per case grades every run (no LLM)
+- the benchmark compares pass rates with and without the skill; executors also log confusion as a diagnostic
+- fix the skill, rerun, repeat until the gate passes
