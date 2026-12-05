@@ -1,64 +1,59 @@
 # Validation Checklist
 
-This is the required final pass after restructuring or updating a unit. Use it every time before finishing. Do not skip it.
+This is the required final pass after every create, update, or split. Check every directory that you touched and every file that links into it. Do not skip it.
 
-## Linter
+## Frontmatter
 
-Running the linter is part of this final pass, not optional. It mechanizes the structural checks below; run it first, then read for the meaning checks a script cannot do (contradictions, stale claims, duplicated facts).
+- every frontmatter block starts with a line that is exactly `---`, ends at the next `---` line, and parses as a YAML mapping
+- every concept has non-empty `type`, `title`, `description`, and `tags` (a list with at least one item)
+- `type` reuses an existing type of the bundle when one fits
+- no frontmatter block has duplicate keys
+- text values that look like numbers, booleans, or dates are quoted
+- `sources`, when present, is a list of mappings and every entry has `resource`
+- keys that you did not change keep their original values and form
+- every `.md` file that holds knowledge, is not reserved, and is not a control file has frontmatter with `type`; otherwise it is not a concept
 
-The script has no dependencies and is location-agnostic — run it from wherever the skill is installed and point it at the wiki you are validating:
+## Reserved Files
 
-```
-node <skill-dir>/scripts/lint.mjs <wiki-root>/index.md
-```
+- no concept is named `index.md` or `log.md`
+- no subdirectory `index.md` has frontmatter
+- the bundle-root `index.md` frontmatter, when present, kept all of its existing keys
+- every `log.md` has no frontmatter and uses date headings in `YYYY-MM-DD` form, newest first
 
-`<skill-dir>` is this skill's own directory (the one holding this `references/` folder, wherever it is installed); `<wiki-root>/index.md` is the root entrypoint of the tree you are checking. A non-zero exit means errors were found — fix them and re-run until it is clean. Run `node <skill-dir>/scripts/lint.mjs --help` for full usage.
+## Index Coverage
 
-Run it:
+- every directory that contains concepts has an `index.md` with a `#` title and a short overview
+- every concept, asset, and subdirectory in the directory has one entry in that directory's `index.md`
+- every concept entry has the form `- [Title](path) - description` and reuses the concept's `title` and `description` (or is a table row with the same link and description)
+- nesting goes at most one level deep
+- no entry points to a file that does not exist
 
-- after splitting a file or restructuring a tree,
-- after a targeted update that adds, moves, or renames links,
-- before reporting the work as done.
+## Links
 
-Flags: `--check-unreferenced` (warn on files nothing links to) and `--check-all-entrypoints` (validate every file, not only those reachable from the root).
+- every link uses `[text](target)` syntax; no `[[wikilinks]]` remain
+- every relative target resolves from the directory of the file that contains the link
+- every target that starts with `/` resolves from the bundle root
+- every in-bundle target exists
+- spaces and reserved characters in targets are percent-encoded
+- every link in the bundle that pointed to a moved or split file points to its new path
+- every `## Related` item has one link and one sentence that says why to follow it
 
-To gate a docs build in CI, add a step that fails on a non-zero exit — for example, GitHub Actions:
+## Reuse
 
-```yaml
-- run: node path/to/agentic-markdown/scripts/lint.mjs docs/index.md
-```
+- each fact is in one place; other concepts link to it
+- no new concept repeats the topic or facts of an existing concept where a merge or a link was enough
+- material that an existing concept already contained was ignored, not copied
+- no vague filenames such as `part-1.md` or `misc.md`; filenames are kebab-case and describe the subject
 
-## Structure
+## Control Files
 
-- exactly one entrypoint per unit: `name.md` or `name/index.md`
-- every entrypoint has valid frontmatter with `title` and `tags`
-- except agent-instruction files such as `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, or similar agentic control files, which should stay frontmatter-free unless an explicit local convention requires frontmatter
-- each entrypoint has one top `#` heading and a short overview
-
-## Source Tree
-
-- every `Source:` sits under a section header, has a description, and uses readable Markdown-link syntax
-- every `Source:` target is relative, exists, and points to a valid entrypoint
-- resolve every relative link from the file that contains the link, not from the root entrypoint
-- no `Source:` target points to `Dependencies`, `Related`, URLs, anchors, independent sibling units, or unrelated nearby docs
-- the `Source:` graph is acyclic
-
-## Context And Reuse
-
-- all `Dependencies` and `Related` sections are valid two-column tables with `Document` and `Purpose`
-- every dependency/related row has a relative Markdown link and purpose text
-- no broken links in structural or context sections
-- ordinary inline links do not need to appear in `Dependencies` or `Related`
-- no new child duplicates the topic or stable facts of an existing linked document when merge or reference would suffice
-- reused linked documents are preferred over creating parallel truth
+- `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, and similar control files have no added frontmatter and no changes from this task
 
 ## Fix In This Order
 
-1. duplicate entrypoints
-2. missing or invalid frontmatter
-3. malformed `Source:`
-4. broken links
-5. graph cycles or wrong hierarchy
-6. malformed context tables
-7. duplicate inline/extracted truth
-8. vague names or needless depth
+1. invalid or missing frontmatter
+2. reserved-file problems (concepts named `index.md` or `log.md`, frontmatter in subdirectory indexes)
+3. broken links and wikilinks
+4. missing or wrong index entries
+5. duplicate facts
+6. vague names or needless depth

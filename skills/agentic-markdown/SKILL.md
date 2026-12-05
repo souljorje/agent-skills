@@ -1,241 +1,197 @@
 ---
 name: agentic-markdown
-description: "Maintains Markdown docs as explicit agent-readable context trees. Use when the user asks to create or update Markdown docs, split a large Markdown file, normalize or improve documentation structure, repair broken document trees, or make agent navigation explicit. Do not use for general prose editing, marketing copy, or unlinked repo-wide documentation cleanup."
+description: "Maintains Markdown knowledge bases as OKF v0.3 bundles that humans and agents can navigate step by step. Use when the user asks to create or update knowledge docs, split a large Markdown document, organize a knowledge base or docs folder, find an answer in a knowledge base, or make a bundle OKF-conformant. Do not use for general prose editing, marketing copy, or repo-wide documentation cleanup outside a knowledge base."
 metadata:
-  version: "2.1.0"
-  last_updated: "2026-06-02"
+  version: "3.0.0"
+  last_updated: "2026-12-05"
 ---
 
 # Agentic Markdown
 
-A simple way to organize and navigate Markdown so humans and agents can quickly find what matters without guesswork. It reveals details step by step, keeps structure clear and connections explicit, and helps you focus only on what’s relevant instead of reading everything.
+Organize Markdown knowledge so that humans and agents find what they need without reading everything. Details are revealed step by step: an index lists what is in a directory, frontmatter tells whether a document is relevant, and the body holds the facts. The output is a bundle that conforms to the [Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md).
 
-## Model
+## Terms
 
-- unit: one logical context block with exactly one entrypoint
-- entrypoint: exactly one of `name.md` or `name/index.md`, never both
-- child unit: a unit reached by one structural `Source:` link from its parent
-- context link: a non-child link outside the current unit's owned `Source:` tree
-- inline section: short content that remains in the current entrypoint
-- extracted section: content moved to a child unit, leaving heading, description, and `Source:`
+- **bundle**: a directory tree of knowledge. Its top directory is the **bundle root**.
+- **concept**: one Markdown file with frontmatter that has a non-empty `type`. One concept covers one subject.
+- **index file**: `index.md`. It lists the contents of its directory. It is never a concept.
+- **log file**: `log.md`. It records the history of changes in its directory. It is never a concept.
+- **directory**: a group of related concepts. The directory tree is the only parent/child structure.
+- **asset**: any file whose name does not end in `.md`, for example a PDF or an image.
+- **link**: a standard Markdown link. A link has no type; the text near it states the relationship.
+- **control file**: `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, and similar agent or repo instruction files. A control file is not a concept.
 
-No implicit discovery. File proximity, sibling files, directory contents, and backlinks do not define structure.
+## Bundle Structure
 
-## Entrypoints
+```text
+<bundle-root>/
+  index.md            # optional bundle metadata, overview, and contents
+  log.md              # optional change history
+  <concept>.md        # one concept: one subject
+  <asset>             # any file that concepts link to
+  <directory>/        # a group: domain, topic, or entity
+    index.md          # overview and contents of this group
+    <concept>.md
+    <directory>/
+      ...
+```
 
-Every unit entrypoint must use this format:
+- `index.md` and `log.md` are reserved at every level. Never use these names for a concept.
+- Files and directories whose names start with `.` are outside the bundle.
+- The bundle root is the top directory of the knowledge base. If a root `index.md` has frontmatter, its directory is the bundle root.
+
+## Concept Document
+
+A concept is a UTF-8 Markdown file: a YAML frontmatter block, then a Markdown body.
 
 ```md
 ---
-title: Human Title
-tags: [tag-a, tag-b]
+type: Playbook
+title: Refund workflow
+description: Steps to approve, issue, and record a customer refund.
+tags: [support, refunds]
 ---
 
-# Human Title
+# Refund workflow
 
-Short overview of this unit.
+Body content.
 
-## Section Name
-One or two lines describing the child content.
-Source: [Readable Title](./child.md)
-```
-
-Frontmatter rules:
-
-- `title` is required, string, human-readable
-- `tags` is required, flat list; it may be empty
-- frontmatter title and top `#` heading should match unless preserving an existing public title is more important
-- do not add frontmatter to agent-instruction files such as `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, or similar agentic control files unless an explicit stronger local convention already requires it
-
-Child targets are also entrypoints and must follow the same format.
-
-## Source Links
-
-`Source:` is the only structural child directive.
-
-Required form:
-
-```md
-## Section Name
-One or two lines explaining why this child exists.
-Source: [Readable Title](./relative-entrypoint.md)
-```
-
-Rules:
-
-- must be under a section header
-- must have a useful one- or two-line description before it
-- must use a Markdown link with readable label text
-- must use a relative path
-- must point to a valid unit entrypoint
-- must not point to non-child context documents, independent sibling units, URLs, anchors, or unlinked nearby files
-
-Semantics:
-
-- defines the tree hierarchy for owned child units only
-- participates in primary traversal
-- is only for owned child units in the primary traversal tree
-- is eligible for recursive descent when relevant
-- order follows the `Source:` line order in the file
-
-## Context Links
-
-Context links are explicit and not part of the current unit's owned `Source:` tree. They may point inside or outside the wiki.
-
-Use `Dependencies` for non-child documents required for correct interpretation:
-
-```md
-## Dependencies
-
-| Document | Purpose |
-|---|---|
-| [Glossary](../glossary.md) | Defines required terms |
-```
-
-Use `Related` for non-child documents that provide optional expansion:
-
-```md
 ## Related
 
-| Document | Purpose |
-|---|---|
-| [Patterns](../patterns.md) | Alternative approaches |
+- [Payment security](../security/payment-data.md) - Defines which card data support staff must never request.
 ```
 
-Rules for both tables:
+Required frontmatter (this skill requires all four, OKF requires only `type`):
 
-- must be Markdown tables with exactly `Document` and `Purpose` columns
-- each row must include one relative Markdown link and a short purpose
-- links must not be children of the current unit
-- links may point inside or outside the wiki
-- links are context links, not structural hierarchy
+- `type`: a short name for the kind of concept, for example `Playbook`, `Reference`, `Policy`, `Person`, `Meeting`. Reuse a type that the bundle already uses before you make a new one.
+- `title`: the human-readable subject.
+- `description`: one navigational sentence that tells what the concept contains, why it matters, or when to read it.
+- `tags`: a YAML list with at least one short retrieval term. An empty list counts as missing.
 
-### Inline Links
+Frontmatter syntax:
 
-Ordinary Markdown inline links are allowed for local references, citations, examples, or supporting material that do not define a unit-level relationship.
+- The file starts with a line that is exactly `---`. The block ends at the next line that is exactly `---`.
+- The block is a YAML mapping with no duplicate keys.
+- Quote values that look like numbers, booleans, or dates when they are text, for example `version: "1.0"`. Quote strings that contain `: ` or start with a YAML special character.
+- When you edit a file, keep keys that you do not know and do not reformat values that you did not change.
 
-Do not force every non-child link into `Dependencies` or `Related`.
+All other fields are optional. For provenance, trust, lifecycle, timestamps, extension keys, and the `log.md` format, read [frontmatter reference](./references/frontmatter.md) when a task needs them.
 
-- promote an inline link to `Dependencies` when the linked document is required to correctly understand the unit
-- promote an inline link to `Related` when it is useful optional context for the whole unit or section
-- promote an inline link to `Source:` only when it is an owned child unit
+Body:
 
-Read `Dependencies` only when ambiguity, undefined terms, or correctness needs require them. Read `Related` only when more context, comparison, or exploration is useful.
+- CommonMark with GFM tables and `[^label]` footnotes. Do not depend on other Markdown extensions.
+- No body section is required. Several `#` sections are allowed.
+- If the body starts with a `#` heading that names the document, that heading matches `title`.
+- A concept may end with `## Related`. Use it only for meaningful relationships, especially across directories. Write one list item per link: `- [Title](path) - one sentence that tells why to follow it.`
 
-## Traversal
+Control files are not concepts. Never add frontmatter to them, never give them a `type`, and do not restructure them.
 
-Follow this algorithm:
+## Index File
 
-1. Open the entrypoint.
-2. Read frontmatter, overview, section headers, descriptions, and link labels.
-3. If sufficient, stop.
-4. For each relevant `Source:`, open the child entrypoint.
-5. If ambiguity or missing prerequisite remains, open relevant `Dependencies`.
-6. If still incomplete or expansion is useful, open relevant `Related`.
-7. Never scan sibling files, directories, or unlinked files.
+Every directory that contains concepts has an `index.md` with:
 
-Choose relevance from section headers, descriptions, link text, target tags, and the current task. Do not auto-expand every child, dependency, or related document.
+1. A `#` title.
+2. A short overview of the group.
+3. Contents: one entry for each concept, asset, and subdirectory in the directory.
 
-## Transform Procedure
+```md
+# Brand
 
-1. Check the user request, explicit local constraints, and current linked graph for contradictions. If a real conflict remains, stop and ask for resolution.
-2. Identify the unit boundary from the requested entrypoint and explicit links only.
-3. Choose the canonical entrypoint; if both `name.md` and `name/index.md` exist for one unit, keep one and remove or convert the duplicate.
-4. Add or repair required frontmatter on every unit entrypoint.
-5. Inventory sections in order. Keep short sections inline; extract only coherent topics that improve scanability.
-6. Choose merge, reference, or create by this rule:
+How the company wants customers to perceive it.
+
+- [Brand platform](./brand-platform.md) - Mission, vision, and voice of the company.
+- [Brand deck](./brand-deck.pdf) - Brand presentation for partners.
+- [Brand guidelines](./guidelines/index.md) - How to apply the brand in design and copy.
+  - [Typography](./guidelines/typography.md) - Fonts and type scale.
+```
+
+- Entry form: `- [Title](path) - description`. For a concept, reuse its `title` and `description`.
+- Use a list by default. You may nest entries for a subdirectory one level deep. You may group entries under `##` headings. Use a table only when it makes navigation easier, for example dated meeting notes.
+- A subdirectory `index.md` has no frontmatter.
+- The bundle-root `index.md` may have frontmatter with `okf_version: "0.3"`, `title`, `description`, and `license`. When you make a new bundle, add `okf_version: "0.3"`, `title`, and `description`. Never remove or rewrite existing root frontmatter.
+
+## Links
+
+- Use standard Markdown links with readable text: `[Text](target)`. Do not use `[[wikilinks]]`.
+- Resolve a relative target from the directory of the file that contains the link. A target that starts with `/` resolves from the bundle root.
+- Percent-encode spaces and reserved characters in targets, for example `my%20notes.md`.
+- Do not create links to files that do not exist.
+- A short bare URL is acceptable when it is readable as written or the nearby text describes it.
+
+## Workflow
+
+### Read
+
+1. Start at the closest relevant `index.md`. If the directory has none, list the directory.
+2. Pick candidate concepts from the index entries.
+3. Read the frontmatter of each candidate.
+4. Read the full body only when the frontmatter shows that the concept is relevant.
+5. Follow inline links and `## Related` links only when you need more context.
+6. If the selected concepts do not answer the question, search again.
+
+Do not read every file in a directory to find one fact.
+
+### Create Or Update
+
+For new material, first find the concepts and directories that could own it (use **Read**). Then choose one action:
 
 | Situation | Action |
-|---|---|
-| An existing owned child already matches the topic | Merge the new material into that child |
-| A non-child linked document already owns the truth | Reference it with inline links, `Dependencies`, or `Related`; do not copy facts |
-| The content is new, owned by the current tree, and does not fit cleanly into an existing linked document | Create a new child |
-| Ownership is unclear or multiple linked documents could plausibly own the topic | Stop and ask |
+| --- | --- |
+| An existing concept already contains the material | Ignore the new material. Do not copy its facts again. |
+| An existing concept matches the topic | Merge the material into that concept. |
+| An existing directory matches the topic, but no concept in it fits the material | Create a new concept in that directory and add it to the directory's `index.md`. |
+| Ownership is unclear, or more than one concept or directory could own the topic | Stop and ask (see **Stop Conditions**). |
 
-7. Create a new child only when the decision rule above resolves to create.
-8. For extracted topics, preserve heading identity, choose descriptive relative paths, move content into child entrypoints, and leave description plus `Source:`.
-9. Convert non-child context references to `Dependencies` or `Related` tables when they are needed.
-10. Validate in the order below and fix failures before finishing.
+When nothing in the bundle matches, create a new concept in the closest fitting directory. Create a new directory only when several concepts will share the topic.
 
-Do not split for symmetry. Do not invent missing children only to satisfy a broken link; either create the child from real inline content or remove/inline the stub.
+When material is partly present, merge only the new facts and ignore the rest.
 
-### Contradiction Stops
+### Split
 
-When step 1 finds mutually exclusive requirements:
+Divide a document along a cohesive subject or a logical semantic boundary when either condition applies:
 
-- make no structural edits
-- name the conflicting requirements concretely
-- ask the user which requirement wins
-- report validation as skipped because the transform intentionally stopped
-- do not treat later transform steps as ambiguous; they are not applicable until the conflict is resolved
+- Its length or conceptual density prevents efficient selective retrieval.
+- Its sections contain cohesive topics that readers can use again on their own.
 
-Read an unlinked local constraint file only when the user request, brief, or entrypoint explicitly identifies it. Otherwise, unlinked nearby files remain outside the unit.
+Do not split a short, easy-to-scan document. Do not split for symmetry.
 
-### Legacy Markdown
+When you split `<name>.md`:
 
-When converting legacy Markdown that uses multiple top-level `#` headings:
+1. Make a directory `<name>/` with an `index.md`. Move the short overview into the index.
+2. Put each chunk in its own concept with complete frontmatter.
+3. Name each chunk with a human-readable kebab-case filename that describes its subject, for example `first-contact-and-intake.md`. Never use vague names such as `part-1.md` or `misc.md`.
+4. Keep each fact in one place. Do not leave a copy of moved content in the index or in another concept.
+5. Keep the visible heading text of each chunk as its `title` when it is clear.
+6. Update the parent directory's `index.md` and every link in the bundle that pointed to the old path.
 
-- keep or create one document-level `#` heading from the canonical entrypoint title
-- convert remaining top-level topic headings to `##` sections unless they become child entrypoints
-- preserve the visible heading text when extracting; only sanitize filenames
-- keep heading order stable unless validation requires moving a child link
+## Stop Conditions
 
-## Splitting
+Stop when the request contains requirements that cannot all be true, or when ownership is unclear:
 
-- keep one file by default
-- split when the entrypoint becomes hard to scan or a section is a coherent reusable topic
-- keep short residual sections inline when they are easy to scan and not reusable
-- prefer `./topic.md` for one coherent topic
-- use `./topic/index.md` only when that topic has multiple substantial subtopics that should be explicit children
-- never create vague files like `part-1.md`
-- sanitize filenames, not headings; `FAQ / Edge Cases` may become `faq-edge-cases.md`
-- preserve source order and meaning
-- never keep substantial duplicate truth inline and in a child
+- Make no edits.
+- Name the conflicting requirements or the candidate owners concretely.
+- Ask the user which one wins.
+- Report validation as skipped because the task stopped on purpose.
 
-Folder-backed topics are just units whose entrypoint is `index.md`; directories are never traversed implicitly.
-
-Shared reference files that are needed for interpretation but are not owned by the current tree should stay outside the tree and be listed in `Dependencies`. Do not absorb or duplicate them only to avoid a context section.
-
-## Choosing a Content Format
-
-Pick the simplest format that makes the content easier to scan, compare, or reuse.
-
-| Need | Use | Good for | Avoid when |
-|---|---|---|---|
-| Explain one idea or give context | Prose paragraph | Overview, rationale, caveats | The content has many parallel items |
-| Show a small set of related points | Bullet list | Rules, examples, properties, options | Order matters |
-| Show ordered steps | Numbered list | Procedures, algorithms, setup steps | Steps are independent |
-| Show pass/fail items | Checklist | Validation, review, completion criteria | Items need explanation or comparison |
-| Compare things across the same fields | Table | Options, tradeoffs, decision matrices with meaningful cell values | Cells become long paragraphs or most cells are empty/unknown |
-| Define terms | Definition list or table | Glossaries, field meanings, concepts | Definitions are long enough to need sections |
-| Show hierarchy | Tree or nested list | File structure, ownership, parent/child relations | Relationships are not hierarchical |
-| Show flow over time | Flowchart | Workflows, traversal, decision paths | The sequence is simple enough for a numbered list |
-| Show states and transitions | State diagram | Lifecycle, statuses, process states | States are informal or few |
-| Show many-to-many relationships | Graph diagram | Dependencies, references, system links | The graph is too dense to read |
-| Show exact syntax | Code block | Templates, examples, commands, frontmatter | The content is conceptual, not literal |
-| Highlight a rule or warning | Callout / short note | Constraints, exceptions, safety rules | Everything is becoming a callout |
-| Present rich or sortable data | Markdown table (add a `mermaid` diagram if the shape matters) | Dashboards, large or scannable datasets, reports | A sentence conveys it |
-
-Follow this rules:
-
-- **Absent data is not a table.** When a comparison or dataset is named but its values are absent, write prose plus a clearly labeled data gap or measurement stub. Do not create a table skeleton with blank, `—`, `TBD`, `N/A`, or “not provided” cells, and do not invent figures.
+Read a file that no index or link reaches only when the user names it.
 
 ## Validation
 
-Before finishing, read and apply [validation checklist](./references/validation-checklist.md). This is the required final pass. Do not finish without using it.
+Read and apply [validation checklist](./references/validation-checklist.md). This is the required final pass after every create, update, or split. Do not finish without it.
 
-## Backlinks
+## Writing
 
-Backlinks are optional and non-canonical. If needed, generate them outside source files. They must never affect traversal or validation.
+When you write or rewrite concept text:
+
+- Apply [writing style](./references/writing-style.md).
+- Choose the format (prose, list, table, diagram) with [content format](./references/content-format.md). Never make a table for data that the source does not give.
 
 ## Output
 
 Report:
 
-- final tree
-- context sections touched
-- reused existing docs
-- new docs created
+- final tree of the directories that you touched
+- concepts created, merged, and skipped (with the reason for each skip)
+- index files created or updated
 - validation result
 - files changed
-- any intentionally inline large section and why it stayed inline
