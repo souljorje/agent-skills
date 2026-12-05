@@ -96,7 +96,7 @@ Every directory that holds concepts, directly or in a subdirectory, has an `inde
 
 1. A `#` title.
 2. A short overview of the group. It may include short `##` sections with content about the whole group (for example general rules) before the entries.
-3. Contents: one entry for each direct child: each concept and asset in the directory, and each subdirectory that holds concepts or assets.
+3. Contents: one entry for each direct child concept, and one for each subdirectory that holds concepts. An asset may also get an entry when it is worth navigating to; it does not need one.
 
 ```md
 # Brand

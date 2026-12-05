@@ -45,7 +45,7 @@ To gate a docs build in CI, fail the step on a non-zero exit, for example in Git
 ## Index Coverage
 
 - every directory that contains concepts has an `index.md` with a `#` title and a short overview
-- every concept and asset in the directory, and every subdirectory that holds concepts or assets, has one entry in that directory's `index.md`; control files, `index.md`, and `log.md` are not listed
+- every concept in the directory, and every subdirectory that holds concepts, has one entry in that directory's `index.md`; assets may be listed but do not need an entry; control files, `index.md`, and `log.md` are not listed
 - every concept entry has the form `- [Title](path) - description` and reuses the concept's `title` and `description` (or is a table row with the same link and description)
 - nesting goes at most one level deep
 - no entry points to a file that does not exist

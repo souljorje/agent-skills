@@ -29,8 +29,9 @@
  *                   `log.md` or subdirectory `index.md`; root `okf_version` is a
  *                   quoted string; `log.md` date headings use YYYY-MM-DD, newest first
  *   index           every directory that holds concepts (directly or below) has an
- *                   `index.md` with a `#` title and one entry for each concept, asset,
- *                   and subdirectory; concept list entries carry the concept's
+ *                   `index.md` with a `#` title and one entry for each concept and
+ *                   each subdirectory that holds concepts (assets may be listed but
+ *                   are not required); concept list entries carry the concept's
  *                   `description` (warn)
  *   link            every in-bundle link target exists (relative to the file, or from
  *                   the bundle root when it starts with `/`); targets are
@@ -642,9 +643,9 @@ for (const dir of dirs) {
     const full = path.join(dir, entry.name);
     let needed = false;
     if (entry.isDirectory()) {
-      needed = holdsConcepts(full) || files.some((f) => f.startsWith(full + path.sep) && !f.endsWith(".md"));
+      needed = holdsConcepts(full);
     } else if (entry.isFile()) {
-      needed = concepts.has(full) || !entry.name.endsWith(".md");
+      needed = concepts.has(full);
     }
     if (needed && !listed.has(full)) {
       addIssue("error", "index", index, doc.bodyStart, `No entry for ${rel(full)}${entry.isDirectory() ? "/" : ""}.`);
