@@ -13,7 +13,9 @@
 // When check.mjs exports reportTests ({ graders, good, bad: [{ report, fail }] }),
 // the report assertions are also tested on the untouched fixture: every listed
 // grader must pass with each good report (good may be a list), and each bad report must make every
-// grader in its fail list fail. Each grader file must have a check and each
+// grader in its fail list fail. When check.mjs exports fileTests ([{ name,
+// apply(kbDir), pass, fail }]), each change is applied to a fresh fixture and
+// the listed graders must pass or fail. Each grader file must have a check and each
 // check a grader file. Temporary directories are removed. Exit 0 only when
 // every case passes.
 import fs from "node:fs";
@@ -101,6 +103,23 @@ for (const name of cases) {
       detail += `; report tests: ${(Array.isArray(rt.good) ? rt.good : [rt.good]).length} good report(s) pass: ${goodFails.length === 0}, ${rt.bad.length} bad report(s) fail as required: ${badMisses.length === 0}`;
       if (goodFails.length) detail += `; failing on good reports: ${goodFails.join(", ")}`;
       if (badMisses.length) detail += `; ${badMisses.join(", ")}`;
+    }
+    const ft = mod.fileTests;
+    if (ok && ft) {
+      const files = graderSentences(caseDir).map((x) => x.file);
+      const misses = [];
+      for (const t of ft) {
+        const run = freshRun(caseDir, mod.selfTest?.report ?? "");
+        tmp.push(run);
+        t.apply(path.join(run, "outputs", "kb"));
+        const g = grade(caseDir, run, mod.checks, { write: false });
+        const res = Object.fromEntries(g.expectations.map((e, i) => [files[i], e]));
+        for (const k of t.pass ?? []) if (!res[k]?.passed) misses.push(`"${t.name}" fails ${k}`);
+        for (const k of t.fail ?? []) if (res[k]?.passed !== false) misses.push(`"${t.name}" passes ${k}`);
+      }
+      ok = misses.length === 0;
+      detail += `; file tests: ${ft.length} input(s) behave as required: ${ok}`;
+      if (misses.length) detail += `; ${misses.join(", ")}`;
     }
   } catch (err) {
     detail = `error: ${err.message}`;
