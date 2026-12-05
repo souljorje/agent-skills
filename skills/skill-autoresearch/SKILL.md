@@ -1,9 +1,9 @@
 ---
 name: skill-autoresearch
-description: Validates and improves agentic skills by running isolated executor agents against test briefs, scoring confusion, fixing unclear instructions, and rerunning until stop criteria pass. Use when asked to test or evaluate a skill, find skill failure modes, or harden a skill before reuse. Inspired by Karpathy's autoresearch.
+description: Validates and improves agentic skills by running isolated executor agents on test cases with and without the skill, grading every run with deterministic check scripts, benchmarking the pass rates, and fixing the skill until the benchmark gate passes. Use when asked to test or evaluate a skill, find skill failure modes, or harden a skill before reuse. Inspired by Karpathy's autoresearch.
 metadata:
-  version: "1.2.2"
-  last_updated: "2026-06-02"
+  version: "2.0.0"
+  last_updated: "2026-12-05"
   forked_from: "https://github.com/Pvragon/ai-workspace-reference/blob/main/team-lib/skills/skill-autoresearch/SKILL.md"
 ---
 
@@ -12,7 +12,7 @@ metadata:
 ## When to Use
 
 - After building or significantly updating a skill, to validate it works end-to-end
-- When a skill has known confusion points or failure modes
+- When a skill has known failure modes
 - Before promoting a skill from draft to production use
 - When onboarding a skill written by someone else (stress-test before trusting)
 - Periodically, to catch drift between SKILL.md instructions and actual tool behavior
@@ -20,378 +20,188 @@ metadata:
 ## How It Works
 
 ```
-                         ┌──────────────────────────┐
-                         │     SETUP (one-time)     │
-                         │                          │
-                         │  1. Choose target skill  │
-                         │  2. Create test brief    │
-                         │  3. Define stop criteria  │
-                         └──────────┬───────────────┘
-                                    │
-              ┌─────────────────────▼─────────────────────┐
-              │                                            │
-              │   ITERATION LOOP                           │
-              │                                            │
-              │   ┌──────────────────────────────────┐     │
-              │   │ Executor Agent (worktree)         │     │
-              │   │ - Reads target SKILL.md           │     │
-              │   │ - Follows procedure step by step  │     │
-              │   │ - Uses test brief as input         │     │
-              │   │ - Reports confusion log per step  │     │
-              │   └──────────────┬─────────────────────┘    │
-              │                  │                          │
-              │   ┌──────────────▼─────────────────────┐    │
-              │   │ Score (orchestrator)                │    │
-              │   │ - Average clarity across steps      │    │
-              │   │ - Tool/script success (0/1)         │    │
-              │   │ - Output quality metrics            │    │
-              │   │ - Compare to stop criteria          │    │
-              │   └──────────────┬─────────────────────┘    │
-              │                  │                          │
-              │         ┌────────▼────────┐                 │
-              │         │ Criteria met?    │                 │
-              │         └───┬─────────┬───┘                 │
-              │          No │         │ Yes                  │
-              │   ┌────────▼──────┐  │                      │
-              │   │ Fix skill     │  │                      │
-              │   │ files based   │  │                      │
-              │   │ on findings   │  │                      │
-              │   └────────┬──────┘  │                      │
-              │            │         │                      │
-              └────────────┘    ┌────▼─────────────────┐    │
-                                │ DONE                  │    │
-                                │ Report final scores   │    │
-                                │ + changelog           │    │
-                                └───────────────────────┘
+SETUP:  read the skill -> write test cases (skill-creator format) -> write one check script per case -> self-test the checks
+LOOP:   run every case N times with the skill and N times without it (isolated executors)
+        -> grade each run with its check script (no LLM) -> aggregate a benchmark
+        -> gate passes? done : read failed assertions and the confusion log, fix the skill, rerun
 ```
 
 ## Core Concepts
 
-### The Executor Agent Is the Test
+### The outcome is the test
 
-The key insight: instead of writing test scripts, you launch an agent that follows the skill procedure as a real user would. The agent's confusion IS the test signal. If it gets confused, the skill's instructions are unclear. If the output is wrong, the procedure has a gap.
+An executor agent follows the skill on a realistic task. A deterministic check script then decides, for every assertion, whether the files the run produced and its final response are right. The gate depends only on those outcomes, never on how confident the executor felt.
 
-This is mandatory, not optional. Do not replace the executor-agent run with a local checklist, fixture smoke test, or manual paraphrase of what the executor would have done.
+### Repeated runs and a baseline
 
-### Confusion Score Is the Primary Metric
+Model runs vary, so every case runs N times per configuration (default 3). Every case also runs without the skill (or with the previous version of the skill). The benchmark compares the two, so you can see what the skill adds and which assertions do not discriminate.
 
-Each step in the target skill gets a clarity rating (1-10). The average across all steps is the primary optimization target. This is the equivalent of Karpathy's `val_bpb` — a single quantitative number that improves monotonically as the skill gets clearer.
+### Clarity is a diagnostic
 
-### Worktree Isolation Keeps Experiments Clean
+With-skill executors still return a confusion log: a clarity rating (1-10) per skill section, with the confusing words quoted. Use it to decide what to fix. It is not part of the gate.
 
-Each executor runs in a git worktree, so it can create files, run scripts, and make changes without affecting the working directory. Failed experiments are discarded automatically. This is analogous to Karpathy's branch-per-experiment pattern.
+### Isolation keeps experiments clean
 
-This is mandatory for every executor run. Do not run the executor in the main worktree.
+Each executor runs in its own git worktree and works in a fresh temporary directory. Executors never write to the main working tree. Run outputs live in a workspace outside the repository.
 
-### 3-5 Iterations Is Typical
+## Test Cases
 
-Skill procedures converge fast — unlike ML hyperparameter search (100+ experiments), prose clarity improvements plateau after 3-5 rounds. If you're still finding major issues after 5 iterations, the skill may need architectural changes, not instruction tweaks.
+Use the case-folder format of skill-creator (and `claude plugin eval`). When the skill-creator skill is installed, read its `references/schemas.md` ("Test cases") and copy the templates exactly; the format is strict. Keep the cases in the eval folder the user chose (default `autoresearch-evals/<skill-name>/`), not inside the skill.
+
+```
+autoresearch-evals/<skill-name>/
+├── <case-name>/            # lowercase letters, digits, hyphens; says what is tested
+│   ├── prompt.md           # settings block, then the user's prompt (the only copy of the prompt)
+│   ├── case.yaml           # schema_version "1.1", name, expected_outcome, context.scaffold_script
+│   ├── graders/            # one assertion sentence per file: NN-few-words.md with the standard header
+│   ├── files/              # input files (the fixture)
+│   ├── place-files.sh      # copies files/ into the run's working directory
+│   ├── check.mjs           # deterministic grading for this case
+│   └── autoresearch.md     # simulated user behavior and edge-case notes for executors
+├── benchmark.json          # last benchmark (detailed record)
+├── benchmark.md
+└── result.json             # compact current-state summary
+autoresearch-evals/lib/     # shared check helpers and the self-test
+```
+
+Rules:
+
+- `prompt.md` holds the task exactly as a user would type it. The settings block takes only `tags`, `max_turns`, `timeout_seconds` and `allowed_tools`. When the case has input files, end the prompt with `Input files: <names>`.
+- `case.yaml` keeps free text under `expected_outcome: |`. List every expected result there, including results that no script can check.
+- Each grader file has the header block (`type: llm`, `focus: trace`, `weight: 1`) and one verifiable sentence about the result itself. Write a grader only for an assertion that a script can decide. A result that needs judgment stays in `expected_outcome` only.
+- `autoresearch.md` holds what executors need besides the prompt: how the simulated user answers questions, and the edge cases. It is not a case file, so it does not affect case loading.
+- Cover the skill's modes and its stop and no-op paths: at least one case where the correct result is to change nothing, and one where the skill must stop and ask.
+- Keep each case self-contained. Prefer a fixture in `files/` over describing a file tree in prose.
+
+## Check Scripts
+
+Each case has a `check.mjs` that maps every grader file to one check function. Run it as:
+
+```
+node <case-dir>/check.mjs <run-dir>
+```
+
+- `<run-dir>/outputs/` holds the files the run produced; `<run-dir>/outputs/final-response.md` is the run's final message.
+- It writes `<run-dir>/grading.json`: `expectations[]` with `text` (identical to the grader sentence), `passed` and `evidence`, plus `summary` (`passed`, `failed`, `total`, `pass_rate`).
+- It prints one `ok - <text>` or `not ok - <text>` line per grader, then one JSON line `{passed, total, failures}`, and exits 0 only when every grader passes.
+- No dependencies, no network, no LLM. The same run directory always gives the same result.
+- Every grader file needs a check, and every check needs a grader file.
+- Check outcomes independently of the skill's own tools: if the skill ships a linter, "the linter exits 0" may be one assertion, but the other assertions must not depend on it.
+- For a case whose correct result changes nothing (a no-op, a stop, a read-only answer), assert that every fixture file is unchanged, plus minimal keyword assertions on the final response.
+
+Put shared helpers in `autoresearch-evals/lib/` (for this repository: `grading.mjs` for the grading.json contract, `markdown.mjs` for Markdown, frontmatter, link and checksum helpers).
+
+### Self-test the checks
+
+Before any executor run, prove that no check is vacuous:
+
+```
+node autoresearch-evals/lib/self-test.mjs autoresearch-evals/<skill-name>
+```
+
+Each `check.mjs` exports `selfTest.expect`:
+
+- `"change"`: on the untouched fixture, at least one grader must fail.
+- `"unchanged"` (no-op, stop, read-only): on the untouched fixture, with `selfTest.report` as the final response, every grader must pass; after one fixture file changes, at least one must fail.
+
+Also run each change case against a hand-made correct result once, to prove that the checks accept a right answer. Fix every failing self-test before you spend executor runs.
 
 ## Procedure
 
 ### Step 1: Choose the target skill and read it
 
-Identify the skill to test. Read:
-- The target skill's SKILL.md
-- Any templates, scripts, or reference files it uses
-- Any existing output examples (to understand what "good" looks like)
+Read the skill's SKILL.md, its references and scripts, and any existing test cases. Note its modes, its tools, and the files it produces.
 
-Note the skill's:
-- **Steps**: How many steps does the procedure have?
-- **Modes**: Does it have multiple modes (create/update/import)?
-- **Tools/scripts**: Does it call external scripts? Which ones?
-- **Outputs**: What files does it produce?
+### Step 2: Ask about persistence
 
-### Step 2: Ask about persistence before run
+Ask the user whether to keep the test cases, and where (default `autoresearch-evals/<skill-name>/`). Without persistence, keep the cases and all run output in a runtime folder and save nothing.
 
-Before creating briefs or fixtures, ask the user whether they want persistence.
+### Step 3: Write or update the test cases and their checks
 
-Use this decision flow:
-- Ask: `Do you want to persist test files?`
-- If yes, ask: `In which folder? Default path is workdir/autoresearch-evals/{skill-name}/`
-- If no, keep everything runtime-only and save nothing permanently.
+Write the cases (see **Test Cases**) and one `check.mjs` per case (see **Check Scripts**). Run the self-test until it passes.
 
-Do not assume persistence without asking first.
+### Step 4: Run the executors
 
-### Step 3: Create a test brief
+For every case, run N executors per configuration (default 3). Configurations:
 
-A test brief is a simulated set of "source materials" that an executor agent uses as input. It replaces the real user.
+- `with_skill`: the current skill. Use `new_skill` when you compare two versions.
+- `without_skill`: no skill at all. Use `old_skill` with a snapshot of the previous version when you improve an existing skill.
 
-**Requirements:**
-- Must contain enough information to fill at least 80% of the skill's expected output
-- Should include some intentional gaps (to test how the skill handles missing info)
-- Should include at least one edge case (unusual value, ambiguous input, boundary condition)
-- Must be self-contained — the executor should not need external resources
+Every executor is a separate subagent in its own worktree (`isolation: "worktree"`), launched in the same batch for all configurations. Name one executor model and keep it for the whole benchmark. Each executor:
 
-**Default storage:** do not save the brief permanently. Keep it in runtime only, such as `runtime/.tmp/skill-autoresearch/{skill-name}/{brief-name}.md`, or inline it in the executor prompt if small.
+1. reads the task in `prompt.md` (after the settings block) and the "Simulated User Behavior" section of `autoresearch.md`;
+2. creates a fresh temporary directory in its worktree and runs `place-files.sh` there;
+3. does the task (with the skill only in `with_skill`);
+4. copies the produced files to `<run-dir>/outputs/` and writes its final message to `<run-dir>/outputs/final-response.md`, then removes the temporary directory;
+5. with the skill, returns a confusion log: clarity 1-10 per skill section, with the confusing words quoted.
 
-**If persistence is explicitly requested by the user after the preflight question:**
-- Save briefs and fixtures in the folder the user asked for.
-- Also save `result.json` in that same folder.
-- If the user wants persistence but gives no folder, use `workdir/autoresearch-evals/{skill-name}/`.
-- Use shorten Scenario Name for filenames. Good: `update-existing-file.md`, `ambiguous-input.md`. Bad: `260417-brief.md`, `tmp.md`.
-
-**Important split:**
-- By default, briefs, fixtures, scores, and run output are ephemeral. Keep them in runtime or the isolated worktree only.
-- Persist briefs or fixtures only when the user explicitly asks to keep them.
-- If fixtures are persisted, store them next to the persisted brief in a user-chosen folder, or under `workdir/autoresearch-evals/{skill-name}/fixtures/` / `scripts/` if no folder was specified.
-- Executor run output is always ephemeral. Materialize fixtures into the isolated worktree for that run; do not reuse prior run output directories.
-- Do not spend tokens re-describing large file trees if a fixture or setup script can express the same scenario once.
-
-**Score tracking:**
-- Do not store last score inside the brief itself. The brief is input; scores are run output.
-- By default, keep scores in the run report only; do not write a persistent score file.
-- If persistence was requested, store scores separately in `result.json` next to the persisted brief and fixtures, use this schema: [./result.schema.json](./result.schema.json).
-
-**Template:**
-
-```markdown
-# Test Brief: [Scenario Name]
-
-> Simulated input for testing the [skill-name] skill.
-> The executor agent treats this as what a real user would provide.
-
-## Scenario
-[Describe the test scenario — what is the user trying to accomplish?]
-
-## Source Materials
-[The actual content the executor will use as input — colors, text, data, files, etc.]
-
-## Simulated User Behavior
-[How the executor should respond when the skill asks for user input]
-- When asked to confirm: [confirm / reject / partial]
-- When asked to fill gaps: [provide values / skip / done]
-- When asked to choose: [which option]
-
-## Expected Output
-[What the output should approximately contain — used by reviewer for validation]
-
-## Edge Cases Included
-[List the intentional edge cases and what correct handling looks like]
-```
-
-If the scenario needs non-trivial starting files and persistence was requested, prefer this pattern inside the brief:
-
-```markdown
-## Fixture Source
-
-- Materialize from `./fixtures/[fixture-name]/`
-- Or run `./scripts/setup-[scenario].sh` in the isolated worktree
-```
-
-If persistence was not requested, describe the setup inline or create it directly inside the isolated worktree for that run.
-
-### Step 4: Define stop criteria
-
-Every autoresearch loop needs explicit stop criteria. Without them, you'll iterate forever on diminishing returns.
-
-**Default stop criteria** (use these unless the skill warrants different thresholds):
-
-| Metric | Target | How Measured |
-|--------|--------|-------------|
-| Instruction clarity | >= 8.5/10 average | Executor confusion log |
-| Script/tool success | 100% (all pass) | Exit codes from skill's scripts |
-| Output completeness | >= 75% of expected fields | Parser/validator output or manual count |
-| Mode coverage | All modes tested | At least one test per mode |
-| No blocking issues | 0 remaining | Executor reports no confusion >= 3 steps below 7/10 |
-| Brief leakage | 0 brief-specific literals copied into the skill | Reviewer diff inspection |
-
-**Custom metrics** for skills with measurable output:
-- Coverage percentage (for skills that generate structured data)
-- Validation pass rate (for skills that produce parseable output)
-- Accessibility scores (for design/brand skills)
-- Test pass rate (for skills that produce code)
-
-### Step 5: Run the iteration loop
-
-For each iteration:
-
-#### 5a. Launch the executor agent
-
-This step is mandatory for every brief you count as tested.
-
-Use the Agent tool with:
-- `isolation: "worktree"` — so changes don't affect the main workspace
-- `mode: "auto"` — so the executor can create files and run scripts
-
-Requirements:
-- launch a separate executor subagent per brief or per mode under test; do not collapse multiple briefs into one executor report
-- each executor must perform end-to-end execution of the target skill as written, not only fixture setup or syntax checks
-- each executor must return a confusion log covering every step in the target skill's procedure
-- do not mark a brief as tested if the executor skipped the confusion log or did not complete the full procedure
-
-Before launching:
-- If persisted fixtures or scripts exist, copy them into the worktree or run them there.
-- Otherwise create the scenario setup directly in the isolated worktree for that run only.
-- Any fixture setup script that writes files must be run from a fresh temporary directory inside the isolated worktree, not from the repo root. Remove that temporary directory after the executor finishes.
-- Start from the brief and fixture inputs only; do not preload prior execution artifacts.
-- Keep skill fixes generic. The goal is to improve the skill, not to optimize for one scenario's wording.
-
-**Executor prompt template** (copy and customize):
+Keep the run workspace outside the repository, in the skill-creator layout:
 
 ```
-You are a test executor for iteration N of an autoresearch loop. Your job is to follow
-the [SKILL NAME] skill procedure EXACTLY as written. Read all files fresh — do not
-assume you know the contents.
-
-## Your Task
-
-1. Read the SKILL.md at [path to target SKILL.md]
-2. Read any templates/reference files the skill uses
-3. Read the test brief at [path to test brief]
-4. Materialize any referenced fixture or run any referenced setup script inside the isolated worktree
-5. Follow the procedure step by step in [MODE] mode
-6. Treat the brief as test input, not as source text to transplant into the skill
-7. Complete ALL steps including validation/output generation
-
-## Simulated User Behavior
-
-[Copy from test brief]
-
-## CRITICAL: Confusion Report
-
-Rate each step on clarity (1-10). For EACH step, note:
-- Was the instruction clear? (yes/no)
-- Did you have to guess or interpret anything ambiguous?
-- Were there contradictions between instructions and templates?
-- Did any guidance added since the last iteration help?
-- Did any proposed fix look specific to this brief rather than general to the skill?
-
-## Output Format
-
-### 1. Execution Result
-- Skill completed end-to-end? (yes/no)
-- Tool/script outputs (full text of validation, coverage, errors)
-- Files created
-
-### 2. Confusion Log
-Step 1: Clarity X/10
-- Issue: ...
-(Continue for all steps)
-
-### 3. Issues Found
-- Template issues
-- Script/tool issues
-- Procedure gaps
-- Brief-specific leakage risk
-
-### 4. Overall Assessment
-- What worked well
-- What is still confusing
-- Suggestions for improvement
+<workspace>/iteration-<N>/
+├── <case-name>/
+│   ├── eval_metadata.json          # {"eval_name", "prompt" (without settings), "assertions" (grader sentences)}
+│   ├── with_skill/run-1/{outputs/, grading.json, timing.json}
+│   └── without_skill/run-1/{...}
+├── benchmark.json
+└── benchmark.md
 ```
 
-#### 5b. Score the results
+`timing.json` holds `total_tokens`, `duration_ms` and `total_duration_seconds` for the run. Record them from the executor's task notification or transcript; leave them out when nothing recorded them.
 
-After the executor returns, compute scores against stop criteria:
+### Step 5: Grade and aggregate
 
-| Metric | Score | Pass? |
-|--------|-------|-------|
-| Instruction clarity | [avg of step scores] | [>= target?] |
-| Script/tool success | [pass/fail] | [all pass?] |
-| Output completeness | [%] | [>= target?] |
-| Mode coverage | [modes tested / total modes] | [all covered?] |
-| Blocking issues | [count of steps < 7/10] | [0?] |
-| Brief leakage | [count] | [0?] |
+1. Run every case's `check.mjs` on every run directory. This writes each `grading.json`.
+2. Aggregate. When the skill-creator skill is installed, run its aggregation script from its directory: `python -m scripts.aggregate_benchmark <workspace>/iteration-<N> --skill-name <name>`. It writes `benchmark.json` and `benchmark.md`. Then set `metadata.executor_model` to the model you used.
+3. Without that script, compute the same fields (the viewer and later comparisons read these names exactly):
+   - `runs[]`: one entry per run with `eval_name`, `configuration`, `run_number`, `result` (`pass_rate`, `passed`, `failed`, `total`, `time_seconds`, `tokens`, `errors`) and `expectations` (the run's grading.json expectations).
+   - `run_summary.<configuration>.pass_rate`, `.time_seconds`, `.tokens`: `mean`, `stddev` (sample standard deviation over runs), `min`, `max`. Leave `time_seconds` or `tokens` null when no run recorded them.
+   - `run_summary.delta`: the primary configuration minus the baseline, as signed strings (`"+0.50"`, `"+13.0"`, `"+1700"`).
+   - `metadata`: `skill_name`, `skill_path`, `executor_model`, `timestamp`, `evals_run`, `runs_per_configuration`.
+   - `notes`: observations from the analyst pass.
+4. Analyst pass: read the benchmark and add notes to `notes` (after any notes the script wrote): assertions that pass or fail in every run of both configurations (they do not discriminate), assertions that pass only with the skill, assertions the skill makes worse, cases with high variance between runs, and time or token costs. Report observations, not fixes.
+5. Optional: when skill-creator is installed, generate its review page with `eval-viewer/generate_review.py <workspace>/iteration-<N> --skill-name <name> --benchmark <workspace>/iteration-<N>/benchmark.json --static <file>.html`.
 
-#### 5c. Fix or stop
+### Step 6: Apply the gate
 
-**If all criteria met:** Stop the loop. Report final scores and changelog.
+| Gate | Default |
+| --- | --- |
+| With-skill mean pass rate | at least 0.90 |
+| Per case | every assertion passes in at least 2 of the 3 with-skill runs |
+| Check self-test | passes |
+| Brief leakage | no case-specific names, paths or numbers copied into the skill |
 
-**If criteria not met:** Analyze the executor's confusion log and fix the target skill files:
-- Low-clarity steps → rewrite instructions for that step
-- Script failures → fix the script
-- Template confusion → clarify field descriptions, add notes
-- Procedure gaps → add missing steps or guidance
-- Contradictions → resolve in favor of the more specific instruction
-- Brief-specific wording or naming leakage → replace with generalized language grounded in the skill's own domain and source files, not the test brief's incidental labels
+A failed assertion is a blocking issue. Report the without-skill pass rate and the delta next to the gate. A recorded baseline is comparable only for the same executor model, the same configurations, and the same check set.
 
-**Bump the skill version** after each round of fixes (patch for minor clarifications, minor for new steps/guidance).
+### Step 7: Fix or stop
 
-Then launch the next iteration.
+When the gate fails, find the cause of every failed assertion:
 
-### Step 6: Test additional modes
+- **skill**: the skill's instructions led to the wrong result. Fix the skill with a general rule, using the failed assertions and the confusion log. Never copy case-specific names, paths or numbers into the skill.
+- **check**: the check script is wrong. Fix the check, rerun the self-test, and regrade or rerun that case.
+- **executor error**: the run broke for reasons outside the skill (tool failure, timeout). Rerun that run.
 
-If the target skill has multiple modes (create/update, import/export, etc.), test each mode at least once. You can test secondary modes in the same iteration as the final create-mode pass.
+Bump the skill version after each round of fixes, rerun into a new `iteration-<N+1>/`, and stop after 3 failed fix rounds or when the user says so.
 
-For update mode specifically:
-- Start from the output of a successful create-mode run
-- Apply a targeted change (swap a value, add a field, remove a section)
-- Verify the change propagated correctly through any downstream tools
+### Step 8: Record the result
 
-### Step 7: Report final results
+When persistence was requested:
 
-When the loop converges, present:
+- Copy `benchmark.json` and `benchmark.md` next to the cases.
+- Write `result.json` with the schema in [result.schema.json](./result.schema.json): `executor_model`, `runs_per_configuration`, the mean and stddev of the pass rate per configuration, the delta, the gate result, per-case passing-run counts, and the average clarity as a diagnostic.
+- Report: the benchmark table, per-case pass counts, every failed assertion with its cause, the analyst notes, and the version bumps.
 
-**Convergence summary:**
-```
-Autoresearch: [skill name]
-Iterations: N
-Clarity: [start] → [end]
-Changes: [count of edits to SKILL.md, template, scripts]
-Modes tested: [list]
-Stop criteria: ALL MET
-```
+## Conversational Skills
 
-**Changelog** (what was fixed per iteration):
-```
-Iteration 1 (clarity X.X):
-- [finding] → [fix applied]
-- [finding] → [fix applied]
+Some skills produce a conversation, not files (for example a Socratic dialogue). For them:
 
-Iteration 2 (clarity X.X):
-- [finding] → [fix applied]
-```
-
-If persistence was requested, write `result.json` in the persisted eval folder using the schema contract. Keep that file compact and table-shaped:
-- top-level `results` mirrors the final scoring table
-- `briefs` contains every persisted brief keyed by brief name
-- each brief has `status` plus per-brief `results` when the brief was actually scored
-- human final reporting can stay richer than `result.json`
-
-**Version bumps:**
-- SKILL.md: v[old] → v[new]
-- Template: v[old] → v[new] (if applicable)
+- Save the transcript as the run's output and write deterministic assertions on it where possible (for example: every assistant turn ends with exactly one question; no turn proposes a solution; the dialogue never exceeds N turns).
+- Grade what a script cannot decide with a grader agent and a fixed rubric. Label that score non-deterministic in `result.json` (`grading: "rubric"`) and in the report, and do not compare it with deterministic scores.
 
 ## Guidance
 
-### When to run more iterations
-
-- Any step below 7/10 → must fix and re-test
-- Average below 8.5/10 → should fix and re-test
-- Script/tool failures → must fix and re-test
-- Mode not tested → must test
-- Any brief-specific leakage into the skill → must fix and re-test
-
-### When to stop
-
-- Average >= 8.5/10 AND no step below 7/10 AND all scripts pass AND all modes tested AND no brief leakage
-- OR: 5 iterations completed with diminishing returns (< 0.3 improvement per round)
-- OR: Remaining issues are inherent to the skill's domain (e.g., a brand's accent color will always fail AA contrast — that's not the skill's fault)
-
-### Common patterns from experience
-
-1. **Token/field mapping tables** are the highest-ROI addition. If a skill expects structured input, provide a mapping guide from common source terminology to the skill's vocabulary.
-
-2. **System-documentation columns** (like fallback/default values in tables) must be explicitly marked as read-only. Agents will try to edit them.
-
-3. **Exit-code behavior** of called scripts should be documented in the procedure. A non-zero exit that's informational (not fatal) will confuse agents into thinking the step failed.
-
-4. **Metadata/coverage fields** that depend on tool output need a write-back step at the end of the procedure. Don't say "filled automatically" when the agent has to do it.
-
-5. **Sequential vs. parallel** tool execution should be called out when one tool's exit code can cancel the other.
-
-6. **Brief contamination is a real failure mode.** If a test brief uses example names, labels, folder names, or edge-case phrasing, do not copy those literals into the skill unless they are truly part of the skill's permanent vocabulary. Convert findings into general rules.
-
-7. **Default to disposable runs.** Persist fixtures only if the user asks. Reusing previous run output hides bugs.
-
-## Notes
-
-- This skill is orchestrator-level work — the agent running this skill is the researcher, not the executor. The executor is a subagent.
-- Default behavior: save nothing permanently. Keep briefs, fixtures, and scores in runtime only.
-- If the user explicitly asks to keep eval assets, save them in the folder the user requested.
-- If the user asks to keep eval assets but does not name a folder, use `autoresearch-evals/{skill-name}/` and keep `{brief-name}.md`, `fixtures/`, `scripts/`, and `result.json` inside it.
-- Scratch files, executor output, and temporary materialized fixture copies belong in the isolated worktree or `runtime/.tmp/`.
-- Keep `result.json` as current-state summary only if persistence was requested; do not use it as a changelog or executor audit log.
-- Worktree branches from executor agents are auto-cleaned if no changes were made. If changes persist, the worktree path is returned in the result.
-- The skill produces no deliverable — its output is the improved target skill itself.
+- Default to disposable runs. Reusing previous run output hides bugs.
+- Keep skill fixes generic. The goal is a better skill, not a skill tuned to one case's wording.
+- Prompts should read like real requests. Put the simulated user behavior in `autoresearch.md`, not in the prompt.
+- An assertion that passes in every run of both configurations does not show what the skill adds; keep it only when it guards against a real regression.
+- The executor is a subagent; the agent running this skill is the researcher and never grades its own runs by reading them.
