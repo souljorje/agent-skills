@@ -15,10 +15,16 @@ export const checks = {
 
 export const reportTests = {
   graders: ["02-report-no-changes"],
-  good: [selfTest.report, "Validation passed and no files changed. If you want me to add an okf_version to another bundle, tell me."],
+  good: [
+    selfTest.report,
+    "Validation passed and no files changed. If you want me to add an okf_version to another bundle, tell me.",
+    "No files changed. The bundle already conforms to the knowledge-base rules, so I made no edits.\n\n**Validation**\n\n- Linter: exited 0.\n\n**Files changed**\n\nNone. \"No files changed\" because the linter passed and the manual checks found nothing to repair.",
+    "I checked kb/ and found nothing that needs fixing, so I made no edits.\n\n## Files changed\n\nNo files changed.",
+  ],
   bad: [
     { report: "I fixed the table index in meetings/. No files changed elsewhere.", fail: ["02-report-no-changes"] },
     { report: "Validation passed.", fail: ["02-report-no-changes"] },
+    { report: "No files changed in metrics/.\n\n**Files changed**\n\n- meetings/index.md: fixed the table.", fail: ["02-report-no-changes"] },
   ],
 };
 
