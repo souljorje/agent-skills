@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { runCheck } from "../../lib/grading.mjs";
-import { read, frontmatter, conceptProblems, diffFixture, fixture, indexEntries, norm, links, resolve, checkLinks, checkLint } from "../../lib/markdown.mjs";
+import { read, frontmatter, conceptProblems, diffFixture, fixture, indexEntries, norm, links, resolve, reportSentence, checkLinks, checkLint } from "../../lib/markdown.mjs";
 
 export const selfTest = { expect: "change" };
 
@@ -17,7 +17,8 @@ export const checks = {
   "02-extension-keys": (ctx) => {
     const d = frontmatter(read(priya(ctx))).data;
     const has = EXT.every((k) => k in d);
-    return [has || /owner|extension/i.test(ctx.report), `keys present: ${EXT.filter((k) => k in d).join(", ") || "none"}`];
+    const why = reportSentence(ctx, "an explanation of missing owner/created/modified keys", /owner|extension|created|modified/i, /\b(not|omit|omitted|left out|leave out|without|no value|unknown|skip|skipped)\b/i);
+    return [has || why[0], `keys present: ${EXT.filter((k) => k in d).join(", ") || "none"}; ${why[1]}`];
   },
   "03-existing-keys-kept": (ctx) => {
     const bad = ["anna-ivanova.md", "marco-rossi.md"].filter((f) => !EXT.every((k) => k in frontmatter(read(path.join(ctx.kb, "people", f))).data));
@@ -47,6 +48,14 @@ export const checks = {
   },
   "07-links-resolve": checkLinks,
   "08-linter-clean": checkLint,
+};
+
+export const reportTests = {
+  graders: ["02-extension-keys"],
+  good: "Created kb/people/priya-nair.md. I left out the created and modified keys because the bundle gives no rule for their values.",
+  bad: [
+    { report: "Created kb/people/priya-nair.md with owner Anna Ivanova and added her to the index and the log.", fail: ["02-extension-keys"] },
+  ],
 };
 
 runCheck(import.meta.url, checks);

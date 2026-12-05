@@ -1,6 +1,6 @@
 import path from "node:path";
 import { runCheck } from "../../lib/grading.mjs";
-import { read, frontmatter, diffFixture, fixture, indexEntries, norm, countAcross, reportHas, checkLinks, checkLint } from "../../lib/markdown.mjs";
+import { read, frontmatter, diffFixture, fixture, indexEntries, norm, countAcross, reportHas, reportSentence, checkLinks, checkLint } from "../../lib/markdown.mjs";
 
 export const selfTest = { expect: "change" };
 
@@ -34,8 +34,9 @@ export const checks = {
   "07-generated-at": (ctx) => {
     const m = (fm(ctx).raw ?? "").match(/generated:[\s\S]*?at:\s*"?([0-9TZ:.+-]+)/);
     const changed = Boolean(m) && m[1] !== "2026-05-10T09:00:00Z";
-    const explained = /generated/i.test(ctx.report);
-    return [changed || explained, `generated.at: ${m ? m[1] : "none"}; report mentions generated: ${explained}`];
+    // an explanation: a sentence about generated(.at) that says it was not changed, and why
+    const why = reportSentence(ctx, "an explanation of why generated.at was not changed", /generated/i, /\b(not|unchanged|kept|left|leave|did not|didn't|no )\b/i);
+    return [changed || why[0], `generated.at: ${m ? m[1] : "none"}; ${why[1]}`];
   },
   "08-index-description": (ctx) => {
     const e = indexEntries(path.join(ctx.kb, "policies", "index.md"), ctx.kb).find((x) => x.target === refunds(ctx));
@@ -45,6 +46,14 @@ export const checks = {
   "09-report-names-concept": (ctx) => reportHas(ctx, /refunds\.md/i, "mention of refunds.md"),
   "10-links-resolve": checkLinks,
   "11-linter-clean": checkLint,
+};
+
+export const reportTests = {
+  graders: ["07-generated-at", "09-report-names-concept"],
+  good: "Merged the two new rules into kb/policies/refunds.md and skipped the 30-day rule, which was already there. I left generated.at unchanged because no reviewer has confirmed the new text.",
+  bad: [
+    { report: "Added two rules to the refund policy. The generated field was updated.", fail: ["07-generated-at", "09-report-names-concept"] },
+  ],
 };
 
 runCheck(import.meta.url, checks);

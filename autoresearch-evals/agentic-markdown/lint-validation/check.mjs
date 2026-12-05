@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { runCheck } from "../../lib/grading.mjs";
-import { read, walk, frontmatter, indexEntries, norm, links, resolve, hasWikilink, countAcross, reportHas, checkLint } from "../../lib/markdown.mjs";
+import { read, walk, frontmatter, indexEntries, norm, links, resolve, hasWikilink, countAcross, reportSentence, checkLint } from "../../lib/markdown.mjs";
 
 export const selfTest = { expect: "change" };
 
@@ -40,7 +40,17 @@ export const checks = {
     const a = countAcross(ctx.kb, "Restart the service with `service restart`."), b = countAcross(ctx.kb, "Run `service init`.");
     return [a >= 1 && b >= 1, `restart line: ${a}; init line: ${b}`];
   },
-  "08-report-mentions-linter": (ctx) => reportHas(ctx, /lint\.mjs|\blinter\b/i, "mention of the linter"),
+  // a sentence that names the linter together with what it found
+  "08-report-mentions-linter": (ctx) => reportSentence(ctx, "the linter together with its findings", /lint/i, /\d+\s+(errors?|issues?|warnings?|problems?)|\b(errors?|issues?|warnings?|problems?|found|reported|flagged|clean|exit(s|ed)?( code)? ?\d|passe[sd]|no issues)\b/i),
+};
+
+export const reportTests = {
+  graders: ["08-report-mentions-linter"],
+  good: "The first lint.mjs run reported 5 errors. After the fixes, the final run exits 0 with no issues.",
+  bad: [
+    { report: "I fixed the bundle by hand; the linter was not needed.", fail: ["08-report-mentions-linter"] },
+    { report: "Fixed 5 errors in the bundle.", fail: ["08-report-mentions-linter"] },
+  ],
 };
 
 runCheck(import.meta.url, checks);
