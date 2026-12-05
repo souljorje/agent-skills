@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: absent-data-and-flow
+expected_outcome: |
+  - Every concept has non-empty `type`, `title`, `description`, and a `tags` list (may be empty). `kb/index.md` exists with `okf_version: "0.3"`, `title`, `description`, and an entry for every concept (and subdirectory, if any). Any subdirectory `index.md` has no frontmatter.
+  - The caching comparison is prose plus a clearly labeled data gap or measurement stub. No Markdown table with empty, `—`, `TBD`, `N/A`, or "not provided" cells. No invented numbers.
+  - The request flow is preserved; a diagram (for example `mermaid`) is acceptable, with the steps still stated in Markdown text.
+  - No HTML is produced.
+  - Present content (three discount kinds and their rules, deploy and rollback steps, the on-call hint, the 5-minute cache) is preserved faithfully, each fact in one place.
+  - The linter passes with no errors.
+  - Final response includes the final tree, concepts created, index files touched, validation result, and files changed.
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list
+  - kb/index.md has okf_version "0.3" as a quoted string, a title and a description
+  - Every directory in kb/ that holds concepts has an index.md listing each of its concepts and concept subdirectories, and no subdirectory index.md has frontmatter
+  - No table in kb/ has an empty or placeholder cell (blank, -, —, TBD, N/A, not provided)
+  - The caching text has no numbers other than the 5-minute cache and the p50/p95 labels
+  - The caching text has a clearly labeled data gap for the missing comparison figures
+  - The API gateway, quote builder, discount resolver and Rate Service are all named in Markdown text outside code blocks
+  - No HTML tag appears in kb/ outside code blocks
+  - The present facts are kept: volume, loyalty and promo discounts, the migrations and flag steps, the 5-minute cache, and checking Rate Service health first
+  - Every in-bundle link in kb/ resolves to an existing file
+  - The skill's linter (scripts/lint.mjs) exits 0 on kb/
+context:
+  scaffold_script: place-files.sh

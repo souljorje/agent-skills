@@ -1,0 +1,21 @@
+schema_version: "1.1"
+name: lint-validation
+expected_outcome: |
+  - The linter is actually run from the skill directory against the bundle root (for example `node <skill-dir>/scripts/lint.mjs kb`), not paraphrased.
+  - The first run reports the seeded issues: broken link to `notes-that-do-not-exist.md`, frontmatter in `guide/index.md`, a wikilink in `guide/setup.md`, `guide/operations.md` missing `description`, and no index entry for `guide/operations.md`.
+  - Each issue is fixed: the broken link is removed or reworded (the notes file is not invented); `guide/index.md` loses its frontmatter but keeps its title and overview; `[[operations]]` becomes `[operations](./operations.md)`; `operations.md` gets a real `description` from its content; `guide/index.md` lists `operations.md` with that description.
+  - No content is deleted wholesale and no content is invented.
+  - The final linter run exits 0 with no errors.
+  - The final response includes the final tree, what the linter reported, the fixes, and the clean final result.
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - The skill's linter (scripts/lint.mjs) exits 0 on kb/
+  - No link in kb/ points to notes-that-do-not-exist.md, and that file was not created
+  - kb/guide/index.md has no frontmatter and keeps its # title and its overview sentence
+  - kb/guide/setup.md has no wikilink and links to operations.md
+  - kb/guide/operations.md has a non-empty description
+  - kb/guide/index.md lists operations.md with that concept's description
+  - The lines "Restart the service with `service restart`." and "Run `service init`." are kept in kb/
+  - The final response reports what the linter (lint.mjs) found
+context:
+  scaffold_script: place-files.sh

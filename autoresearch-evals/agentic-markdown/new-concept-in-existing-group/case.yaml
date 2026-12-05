@@ -1,0 +1,21 @@
+schema_version: "1.1"
+name: new-concept-in-existing-group
+expected_outcome: |
+  - A new concept `kb/people/priya-nair.md` with `type: Person` (reused, not a new type), non-empty `title` and `description`, and a `tags` list.
+  - The new concept follows the bundle's extension-key convention (`owner`, `created`, `modified`) or the executor states why it did not; no existing extension keys are removed from other files.
+  - `kb/people/index.md` has a new entry `- [Priya Nair](./priya-nair.md) - <description>` whose text matches the concept's `description`.
+  - `kb/people/log.md` has a new entry under a `YYYY-MM-DD` heading, newest date first, linking to the new concept; it still has no frontmatter.
+  - Optional: `kb/teams/support-team.md` lists Priya as a member. The fact is not repeated in full in both places.
+  - No other concept is changed except the optional team member line. The linter passes.
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - kb/people/priya-nair.md exists with type Person, a non-empty title and description, and a tags list
+  - kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not
+  - kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys
+  - kb/people/index.md lists priya-nair.md with the concept's description
+  - kb/people/log.md has no frontmatter, YYYY-MM-DD headings newest first, and a new top entry after 2025-06-15 that links to priya-nair.md
+  - Only kb/people/priya-nair.md, kb/people/index.md, kb/people/log.md and kb/teams/support-team.md are added or changed
+  - Every in-bundle link in kb/ resolves to an existing file
+  - The skill's linter (scripts/lint.mjs) exits 0 on kb/
+context:
+  scaffold_script: place-files.sh

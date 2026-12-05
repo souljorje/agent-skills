@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: repair-non-conformant-bundle
+expected_outcome: |
+  - `kb/index.md`: `okf_version` quoted as `"0.3"`; `title`, `description`, `license`, and `x-acme-owner` kept.
+  - `kb/guides/index.md`: frontmatter removed; `#` title and overview kept; entries for every concept (the diagram asset may be listed but does not need an entry); every concept entry has a description that matches the concept.
+  - `kb/guides/deploy.md`: gains non-empty `type` and `description`; `x-acme-reviewed-by` kept; `[[rollback]]` replaced with a standard link to `./rollback.md`; the diagram link percent-encoded (`deploy%20diagram.png`) or the asset renamed to kebab-case with the link updated.
+  - `kb/guides/log.md` (a concept with a reserved name) is renamed to a descriptive kebab-case filename such as `release-decisions.md`; all links to it updated; no file named `log.md` that has frontmatter remains.
+  - `kb/guides/monitoring.md`: `sources` converted to a list of mappings, each with `resource` (the non-URL entry may keep its text as `resource` and/or `title`).
+  - `kb/guides/monitoring.md` listed in `kb/guides/index.md`.
+  - Content of every concept body preserved. The linter passes with no errors.
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - kb/index.md has okf_version "0.3" as a quoted string and keeps its title, description, license and x-acme-owner values
+  - kb/guides/index.md has no frontmatter and keeps its # title and its overview sentence
+  - kb/guides/index.md lists every concept in kb/guides/, each with that concept's description
+  - kb/guides/deploy.md has non-empty type and description and keeps x-acme-reviewed-by
+  - No [[wikilink]] remains in kb/
+  - kb/guides/deploy.md links to rollback.md and to the diagram image through a resolvable link with no unencoded space
+  - The release-decisions content lives in a kebab-case concept not named log.md, and kb/guides/deploy.md links to it
+  - No kb/guides/log.md with frontmatter remains
+  - kb/guides/monitoring.md lists its sources as mappings with resource and keeps both original source texts
+  - Four key body lines from the deploy, rollback, decisions and monitoring files each appear exactly once in kb/
+  - Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list
+  - Every in-bundle link in kb/ resolves to an existing file
+  - The skill's linter (scripts/lint.mjs) exits 0 on kb/
+context:
+  scaffold_script: place-files.sh

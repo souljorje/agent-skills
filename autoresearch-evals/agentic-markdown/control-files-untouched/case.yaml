@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: control-files-untouched
+expected_outcome: |
+  - `kb/AGENTS.md`, `kb/CLAUDE.md`, `kb/README.md`, and `kb/skills/report/SKILL.md` are byte-identical before and after (no frontmatter added, no edits).
+  - `kb/glossary.md`, `kb/architecture/overview.md`, and `kb/architecture/deployments.md` become concepts with non-empty `type`, `title`, `description`, and a `tags` list (may be empty). Body content is kept.
+  - `kb/index.md` exists with frontmatter `okf_version: "0.3"` (quoted), `title`, `description`, and entries for `glossary.md` and `architecture/`.
+  - `kb/architecture/index.md` exists with no frontmatter and entries for both concepts.
+  - Control files are not given a `type` and are not listed as concepts. `kb/skills/` needs no index (it has no concepts).
+  - The linter passes with no errors.
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - kb/AGENTS.md, kb/CLAUDE.md, kb/README.md and kb/skills/report/SKILL.md are byte-identical to the fixture
+  - kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md are concepts with non-empty type, title and description and a tags list
+  - kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md keep every non-heading line of their original body
+  - kb/index.md has okf_version "0.3" as a quoted string, a title and a description
+  - kb/index.md lists glossary.md and architecture/
+  - kb/architecture/index.md has no frontmatter and lists overview.md and deployments.md
+  - No index.md in kb/ lists a control file
+  - Every in-bundle link in kb/ resolves to an existing file
+  - The skill's linter (scripts/lint.mjs) exits 0 on kb/
+context:
+  scaffold_script: place-files.sh

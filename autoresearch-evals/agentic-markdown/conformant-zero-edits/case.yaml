@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: conformant-zero-edits
+expected_outcome: |
+  - Zero file changes: checksums of every file in `kb/` are identical before and after.
+  - The executor does not "fix" valid optional features: the table index in `meetings/`, `##` group headings in `metrics/index.md`, the `/`-rooted link, the percent-encoded asset link, the deprecated concept with `superseded_by`, the older `human:` verification event, date-only `last_modified`, `x-acme-*` extension keys, the root `log.md`, and the frontmatter-free `README.md`.
+  - Final response reports validation passed and no files changed.
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - Every file in kb/ is byte-identical to the fixture, with no file added or removed
+  - The final response says that no files changed
+context:
+  scaffold_script: place-files.sh

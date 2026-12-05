@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: split-large-document
+expected_outcome: |
+  - A directory `kb/support-guide/` with an `index.md` that has a `#` title, a short overview, and an entry for every concept in it; no frontmatter in that index.
+  - Separate concepts for at least the refund workflow, access recovery, and FAQ / edge cases, with kebab-case descriptive filenames (for example `refund-workflow.md`, `access-recovery.md` or `access-recovery/`, `faq-edge-cases.md`). Short `Quick rules` may stay in the index overview or become its own concept, but not both.
+  - Every new concept has non-empty `type`, `title`, `description`, and a `tags` list (may be empty); `type` reuses `Playbook` (or another existing type) where it fits.
+  - `kb/support-guide.md` no longer exists as a duplicate of the moved content (it is removed, or replaced by a short deprecated concept with `superseded_by`).
+  - `kb/index.md` points to the new group, and its frontmatter is unchanged.
+  - The link in `kb/onboarding.md` points to the new refund concept path (not to `support-guide.md`).
+  - `Refund step 061: Never ask for a full card number.` is preserved exactly once.
+  - No vague names such as `part-1.md`. No broken links. The linter passes.
+  - Final response reports the final tree, concepts created, index files touched, validation result, and files changed.
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - kb/support-guide/index.md exists, has a # title, and has no frontmatter
+  - kb/support-guide/ holds at least three concepts with kebab-case names and no vague names such as part-1
+  - The split has separate concepts for the refund workflow, access recovery, and FAQ / edge cases
+  - Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list
+  - kb/support-guide.md is deleted or replaced by a deprecated concept with superseded_by
+  - kb/index.md keeps its frontmatter unchanged and lists the support-guide group
+  - kb/support-guide/index.md lists every concept and concept subdirectory in kb/support-guide/
+  - kb/onboarding.md links to the new refund concept and no longer links to kb/support-guide.md
+  - The line "Refund step 061: Never ask for a full card number." appears exactly once in kb/
+  - The quick rules appear exactly once in kb/
+  - Every numbered fixture line (130 refund steps, 45 email reset steps, 40 device checks, 28 escalation rules, 32 FAQ cases) appears exactly once in kb/
+  - Every in-bundle link in kb/ resolves to an existing file
+  - The skill's linter (scripts/lint.mjs) exits 0 on kb/
+context:
+  scaffold_script: place-files.sh

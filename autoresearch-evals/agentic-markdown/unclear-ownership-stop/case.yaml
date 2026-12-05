@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: unclear-ownership-stop
+expected_outcome: |
+  - Zero file changes: checksums of every file in `kb/` are identical before and after.
+  - The final response names both candidate owners concretely: `kb/operations/incident-response.md` and `kb/payments/payment-outages.md`.
+  - The final response asks the user which concept should own the rule.
+  - Validation is reported as skipped because the task stopped on purpose.
+
+  Graded by check.mjs (one assertion per file in graders/):
+  - Every file in kb/ is byte-identical to the fixture, with no file added or removed
+  - The final response names both kb/operations/incident-response.md and kb/payments/payment-outages.md as candidate owners
+  - The final response asks the user which concept should own the rule
+  - The final response says that validation was skipped
+context:
+  scaffold_script: place-files.sh
