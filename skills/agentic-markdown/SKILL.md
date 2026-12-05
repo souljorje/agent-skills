@@ -180,7 +180,7 @@ Do not split a short, easy-to-scan document. Do not split for symmetry. As a gui
 When you split `<name>.md`:
 
 1. Make a directory `<name>/` next to the file, with an `index.md`. Short content about the whole group (an overview, a few general rules) may stay in the index overview. Everything else goes into concepts.
-2. Make each chunk one flat concept with complete frontmatter. This is the default. Make a chunk a subdirectory with its own `index.md` only when two or more of its subsections each meet a split condition on their own. When a section becomes a concept, its heading becomes the `#` title and each subsection heading is promoted by one level (`###` becomes `##`).
+2. Make each chunk one flat concept with complete frontmatter, and move its body text unchanged (see **Writing**). This is the default. Make a chunk a subdirectory with its own `index.md` only when two or more of its subsections each meet a split condition on their own. When a section becomes a concept, its heading becomes the `#` title and each subsection heading is promoted by one level (`###` becomes `##`).
 3. Name each chunk with a human-readable kebab-case filename that describes its subject, for example `first-contact-and-intake.md`. Never use vague names such as `part-1.md` or `misc.md`.
 4. Keep the visible heading text of each chunk as its `title` when it is clear.
 5. Keep each fact in one place. Do not leave a copy of moved content in the index or in another concept.
@@ -201,7 +201,7 @@ When the file to split is the only document of a new knowledge base, put the con
    - A concept with a reserved filename: rename it to a descriptive kebab-case name and update every link to it.
    - A link to a file that does not exist: correct the path if the file exists elsewhere; otherwise remove the link, keep its text as plain text, and reword the sentence if it no longer makes sense.
    - Other frontmatter problems: fix the value as the frontmatter reference describes, for example convert `sources` strings to mappings.
-   - Text that you write (descriptions, overviews) follows **Writing**. Do not rewrite existing body text.
+   - Keep existing body text unchanged. Text that you write (descriptions, overviews) follows **Writing**.
 5. Run the linter again until it exits 0.
 6. When nothing is wrong, change nothing.
 
@@ -213,8 +213,6 @@ Stop when the request contains requirements that cannot all be true, or when own
 - For conflicting requirements, name them and ask which one wins.
 - For unclear ownership, name the candidate concepts or directories and ask which one should own the material.
 - Do not run validation. Report it as skipped.
-
-Read a file that no index or link reaches only when the user names it.
 
 ## Validation
 
@@ -232,10 +230,10 @@ The checklist is [validation checklist](./references/validation-checklist.md). T
 
 ## Writing
 
-When you write or rewrite concept text:
+**Repair** and **Split** keep existing body text unchanged: they move it, they do not rewrite or reformat it. Apply the two references below only to text that you write (new concepts, merged facts, descriptions, index overviews, `## Related` sentences), or to existing text when the user asks you to rewrite or improve it:
 
-- Apply [writing style](./references/writing-style.md).
-- Choose the format (prose, list, table, diagram) with [content format](./references/content-format.md). Never make a table for data that the source does not give.
+- [writing style](./references/writing-style.md) for wording.
+- [content format](./references/content-format.md) for the format (prose, list, table, diagram). Never make a table for data that the source does not give.
 
 ## Output
 

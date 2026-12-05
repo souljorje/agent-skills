@@ -1,6 +1,6 @@
 # Writing Style
 
-Apply these rules to text that you write or rewrite: concept text, index overviews, descriptions, and `## Related` sentences. Do not rewrite text that you only move or check.
+Apply these rules only to text that you write (new concepts, merged facts, descriptions, index overviews, `## Related` sentences), or to existing text when the user asks you to rewrite or improve it. Existing body text that you move (split) or check (repair) stays unchanged.
 
 - Keep wording short and plain: one idea per sentence, everyday words, active voice.
 - Write what readers need to know or do first. Keep research details in sources, not in the body.

@@ -1,5 +1,7 @@
 # Content Format
 
+Use this reference only for content that you write, or for existing content when the user asks you to rewrite or improve it. Existing body text that you move (split) or check (repair) keeps its current format.
+
 Pick the simplest format that makes the content easier to scan, compare, or reuse.
 
 | Need | Use | Good for | Avoid when |
