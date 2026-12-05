@@ -10,7 +10,7 @@ A collection of [Agent Skills](https://agentskills.io/home) crafted by [Georgii 
 | skill-autoresearch | - | Use when building or revising a skill and you need repeated executor runs with and without the skill, script-graded test cases in the skill-creator format, a pass-rate benchmark, targeted fixes, and reruns until the gate passes. |
 | socratic-mode | 9.5† | Use for clarification through Socratic dialogue: neutral, one-question-at-a-time exploration with no solutions until motives, assumptions, constraints, or goals are clearer. |
 
-\* [Skill Autoresearch](#skill-autoresearch) with-skill pass rate: the share of assertions that each case's deterministic check script passes, averaged over 3 runs per case (`claude-haiku-5-5` executors). agentic-markdown scores 75.5% on the same cases without the skill.
+\* [Skill Autoresearch](#skill-autoresearch) with-skill pass rate: the share of assertions that each case's deterministic check script passes, averaged over 3 runs per case (`claude-haiku-5-5` executors). agentic-markdown scores 74.3% on the same cases without the skill.
 
 † Legacy score from the earlier method: average executor clarity (1-10), not comparable with pass rates.
 
