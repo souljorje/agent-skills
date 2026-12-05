@@ -6,7 +6,7 @@ A collection of [Agent Skills](https://agentskills.io/home) crafted by [Georgii 
 
 | Name | Score* | Description |
 | --- | --- | --- |
-| agentic-markdown | 99.7% | Use when creating, updating, splitting, checking, or searching Markdown knowledge bases as OKF v0.3 bundles: concepts with `type`/`title`/`description`/`tags` frontmatter, `index.md` listings, `## Related` links, merge-before-create updates, progressive disclosure, and a dependency-free linter. |
+| agentic-markdown | 100% | Use when creating, updating, splitting, checking, or searching Markdown knowledge bases as OKF v0.3 bundles: concepts with `type`/`title`/`description`/`tags` frontmatter, `index.md` listings, `## Related` links, merge-before-create updates, progressive disclosure, and a dependency-free linter. |
 | skill-autoresearch | - | Use when building or revising a skill and you need repeated executor runs with and without the skill, script-graded test cases in the skill-creator format, a pass-rate benchmark, targeted fixes, and reruns until the gate passes. |
 | socratic-mode | 9.5† | Use for clarification through Socratic dialogue: neutral, one-question-at-a-time exploration with no solutions until motives, assumptions, constraints, or goals are clearer. |
 
