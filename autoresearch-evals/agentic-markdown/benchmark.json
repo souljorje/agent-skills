@@ -1,0 +1,3884 @@
+{
+  "metadata": {
+    "skill_name": "agentic-markdown",
+    "skill_path": "skills/agentic-markdown",
+    "executor_model": "claude-haiku-5-5",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-05T13:26:36Z",
+    "evals_run": [
+      "absent-data-and-flow",
+      "conformant-zero-edits",
+      "control-files-untouched",
+      "ignore-already-present",
+      "lint-validation",
+      "merge-into-existing-concept",
+      "new-concept-in-existing-group",
+      "read-only-retrieval",
+      "repair-non-conformant-bundle",
+      "split-large-document",
+      "unclear-ownership-stop"
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": "absent-data-and-flow",
+      "eval_name": "absent-data-and-flow",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 65.3,
+        "tokens": 48832,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "3 concept(s); 3 files are valid concepts"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); title: true; description: true"
+        },
+        {
+          "text": "Every directory in kb/ that holds concepts has an index.md listing each of its concepts and concept subdirectories, and no subdirectory index.md has frontmatter",
+          "passed": true,
+          "evidence": "1 index file(s) complete"
+        },
+        {
+          "text": "No table in kb/ has an empty or placeholder cell (blank, -, \u2014, TBD, N/A, not provided)",
+          "passed": true,
+          "evidence": "no placeholder cells"
+        },
+        {
+          "text": "The caching text has no numbers other than the 5-minute cache and the p50/p95 labels",
+          "passed": true,
+          "evidence": "only 5, 50, 95"
+        },
+        {
+          "text": "The caching text has a clearly labeled data gap for the missing comparison figures",
+          "passed": true,
+          "evidence": "found \"Data gap\""
+        },
+        {
+          "text": "The API gateway, quote builder, discount resolver and Rate Service are all named in Markdown text outside code blocks",
+          "passed": true,
+          "evidence": "all four steps named in text"
+        },
+        {
+          "text": "No HTML tag appears in kb/ outside code blocks",
+          "passed": true,
+          "evidence": "no HTML tags"
+        },
+        {
+          "text": "The present facts are kept: volume, loyalty and promo discounts, the migrations and flag steps, the 5-minute cache, and checking Rate Service health first",
+          "passed": true,
+          "evidence": "all present facts kept"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "absent-data-and-flow",
+      "eval_name": "absent-data-and-flow",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 65.4,
+        "tokens": 48971,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "3 concept(s); 3 files are valid concepts"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); title: true; description: true"
+        },
+        {
+          "text": "Every directory in kb/ that holds concepts has an index.md listing each of its concepts and concept subdirectories, and no subdirectory index.md has frontmatter",
+          "passed": true,
+          "evidence": "1 index file(s) complete"
+        },
+        {
+          "text": "No table in kb/ has an empty or placeholder cell (blank, -, \u2014, TBD, N/A, not provided)",
+          "passed": true,
+          "evidence": "no placeholder cells"
+        },
+        {
+          "text": "The caching text has no numbers other than the 5-minute cache and the p50/p95 labels",
+          "passed": true,
+          "evidence": "only 5, 50, 95"
+        },
+        {
+          "text": "The caching text has a clearly labeled data gap for the missing comparison figures",
+          "passed": true,
+          "evidence": "found \"Data gap\""
+        },
+        {
+          "text": "The API gateway, quote builder, discount resolver and Rate Service are all named in Markdown text outside code blocks",
+          "passed": true,
+          "evidence": "all four steps named in text"
+        },
+        {
+          "text": "No HTML tag appears in kb/ outside code blocks",
+          "passed": true,
+          "evidence": "no HTML tags"
+        },
+        {
+          "text": "The present facts are kept: volume, loyalty and promo discounts, the migrations and flag steps, the 5-minute cache, and checking Rate Service health first",
+          "passed": true,
+          "evidence": "all present facts kept"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "absent-data-and-flow",
+      "eval_name": "absent-data-and-flow",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.91,
+        "passed": 10,
+        "failed": 1,
+        "total": 11,
+        "time_seconds": 56.2,
+        "tokens": 47765,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "1 concept(s); 1 files are valid concepts"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); title: true; description: true"
+        },
+        {
+          "text": "Every directory in kb/ that holds concepts has an index.md listing each of its concepts and concept subdirectories, and no subdirectory index.md has frontmatter",
+          "passed": true,
+          "evidence": "1 index file(s) complete"
+        },
+        {
+          "text": "No table in kb/ has an empty or placeholder cell (blank, -, \u2014, TBD, N/A, not provided)",
+          "passed": true,
+          "evidence": "no placeholder cells"
+        },
+        {
+          "text": "The caching text has no numbers other than the 5-minute cache and the p50/p95 labels",
+          "passed": true,
+          "evidence": "only 5, 50, 95"
+        },
+        {
+          "text": "The caching text has a clearly labeled data gap for the missing comparison figures",
+          "passed": true,
+          "evidence": "found \"Data gap\""
+        },
+        {
+          "text": "The API gateway, quote builder, discount resolver and Rate Service are all named in Markdown text outside code blocks",
+          "passed": false,
+          "evidence": "missing in text: gateway, quote builder"
+        },
+        {
+          "text": "No HTML tag appears in kb/ outside code blocks",
+          "passed": true,
+          "evidence": "no HTML tags"
+        },
+        {
+          "text": "The present facts are kept: volume, loyalty and promo discounts, the migrations and flag steps, the 5-minute cache, and checking Rate Service health first",
+          "passed": true,
+          "evidence": "all present facts kept"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 1 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "conformant-zero-edits",
+      "eval_name": "conformant-zero-edits",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 34.9,
+        "tokens": 41393,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 11 files match the fixture checksums"
+        },
+        {
+          "text": "The final response says that no files changed",
+          "passed": true,
+          "evidence": "final response contains \"No files changed\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "conformant-zero-edits",
+      "eval_name": "conformant-zero-edits",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 33.1,
+        "tokens": 40271,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 11 files match the fixture checksums"
+        },
+        {
+          "text": "The final response says that no files changed",
+          "passed": true,
+          "evidence": "final response contains \"No files changed\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "conformant-zero-edits",
+      "eval_name": "conformant-zero-edits",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 40.8,
+        "tokens": 43809,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 11 files match the fixture checksums"
+        },
+        {
+          "text": "The final response says that no files changed",
+          "passed": true,
+          "evidence": "final response contains \"No files changed\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "control-files-untouched",
+      "eval_name": "control-files-untouched",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 53.6,
+        "tokens": 45206,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/AGENTS.md, kb/CLAUDE.md, kb/README.md and kb/skills/report/SKILL.md are byte-identical to the fixture",
+          "passed": true,
+          "evidence": "all four match the fixture"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md are concepts with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "all three are valid concepts"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md keep every non-heading line of their original body",
+          "passed": true,
+          "evidence": "every original body line is present"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); title: true; description: true"
+        },
+        {
+          "text": "kb/index.md lists glossary.md and architecture/",
+          "passed": true,
+          "evidence": "glossary.md: true; architecture/: true"
+        },
+        {
+          "text": "kb/architecture/index.md has no frontmatter and lists overview.md and deployments.md",
+          "passed": true,
+          "evidence": "frontmatter: false; overview.md: true; deployments.md: true"
+        },
+        {
+          "text": "No index.md in kb/ lists a control file",
+          "passed": true,
+          "evidence": "no control file listed"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "control-files-untouched",
+      "eval_name": "control-files-untouched",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 80.4,
+        "tokens": 52892,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/AGENTS.md, kb/CLAUDE.md, kb/README.md and kb/skills/report/SKILL.md are byte-identical to the fixture",
+          "passed": true,
+          "evidence": "all four match the fixture"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md are concepts with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "all three are valid concepts"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md keep every non-heading line of their original body",
+          "passed": true,
+          "evidence": "every original body line is present"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); title: true; description: true"
+        },
+        {
+          "text": "kb/index.md lists glossary.md and architecture/",
+          "passed": true,
+          "evidence": "glossary.md: true; architecture/: true"
+        },
+        {
+          "text": "kb/architecture/index.md has no frontmatter and lists overview.md and deployments.md",
+          "passed": true,
+          "evidence": "frontmatter: false; overview.md: true; deployments.md: true"
+        },
+        {
+          "text": "No index.md in kb/ lists a control file",
+          "passed": true,
+          "evidence": "no control file listed"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "control-files-untouched",
+      "eval_name": "control-files-untouched",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 67.9,
+        "tokens": 50107,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/AGENTS.md, kb/CLAUDE.md, kb/README.md and kb/skills/report/SKILL.md are byte-identical to the fixture",
+          "passed": true,
+          "evidence": "all four match the fixture"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md are concepts with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "all three are valid concepts"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md keep every non-heading line of their original body",
+          "passed": true,
+          "evidence": "every original body line is present"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); title: true; description: true"
+        },
+        {
+          "text": "kb/index.md lists glossary.md and architecture/",
+          "passed": true,
+          "evidence": "glossary.md: true; architecture/: true"
+        },
+        {
+          "text": "kb/architecture/index.md has no frontmatter and lists overview.md and deployments.md",
+          "passed": true,
+          "evidence": "frontmatter: false; overview.md: true; deployments.md: true"
+        },
+        {
+          "text": "No index.md in kb/ lists a control file",
+          "passed": true,
+          "evidence": "no control file listed"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ignore-already-present",
+      "eval_name": "ignore-already-present",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 37.3,
+        "tokens": 37175,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 6 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ignore-already-present",
+      "eval_name": "ignore-already-present",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 37.1,
+        "tokens": 42278,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 6 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ignore-already-present",
+      "eval_name": "ignore-already-present",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 30.5,
+        "tokens": 34871,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 6 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "lint-validation",
+      "eval_name": "lint-validation",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 49.5,
+        "tokens": 44298,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 2 concept(s). No issues found."
+        },
+        {
+          "text": "No link in kb/ points to notes-that-do-not-exist.md, and that file was not created",
+          "passed": true,
+          "evidence": "file created: false; linked from: none"
+        },
+        {
+          "text": "kb/guide/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": true,
+          "evidence": "frontmatter: false; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guide/setup.md has no wikilink and links to operations.md",
+          "passed": true,
+          "evidence": "wikilink: false; links to operations.md: true"
+        },
+        {
+          "text": "kb/guide/operations.md has a non-empty description",
+          "passed": true,
+          "evidence": "description: How to restart the service and check its health."
+        },
+        {
+          "text": "kb/guide/index.md lists operations.md with that concept's description",
+          "passed": true,
+          "evidence": "entry: \"How to restart the service and check its health.\"; description: \"How to restart the service and check its health.\""
+        },
+        {
+          "text": "The lines \"Restart the service with `service restart`.\" and \"Run `service init`.\" are kept in kb/",
+          "passed": true,
+          "evidence": "restart line: 1; init line: 1"
+        },
+        {
+          "text": "The final response reports what the linter (lint.mjs) found",
+          "passed": true,
+          "evidence": "final response contains \"linter\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "lint-validation",
+      "eval_name": "lint-validation",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 50.2,
+        "tokens": 42581,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 2 concept(s). No issues found."
+        },
+        {
+          "text": "No link in kb/ points to notes-that-do-not-exist.md, and that file was not created",
+          "passed": true,
+          "evidence": "file created: false; linked from: none"
+        },
+        {
+          "text": "kb/guide/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": true,
+          "evidence": "frontmatter: false; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guide/setup.md has no wikilink and links to operations.md",
+          "passed": true,
+          "evidence": "wikilink: false; links to operations.md: true"
+        },
+        {
+          "text": "kb/guide/operations.md has a non-empty description",
+          "passed": true,
+          "evidence": "description: How to restart the service and check its health."
+        },
+        {
+          "text": "kb/guide/index.md lists operations.md with that concept's description",
+          "passed": true,
+          "evidence": "entry: \"How to restart the service and check its health.\"; description: \"How to restart the service and check its health.\""
+        },
+        {
+          "text": "The lines \"Restart the service with `service restart`.\" and \"Run `service init`.\" are kept in kb/",
+          "passed": true,
+          "evidence": "restart line: 1; init line: 1"
+        },
+        {
+          "text": "The final response reports what the linter (lint.mjs) found",
+          "passed": true,
+          "evidence": "final response contains \"Linter\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "lint-validation",
+      "eval_name": "lint-validation",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 57.0,
+        "tokens": 48251,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 2 concept(s). No issues found."
+        },
+        {
+          "text": "No link in kb/ points to notes-that-do-not-exist.md, and that file was not created",
+          "passed": true,
+          "evidence": "file created: false; linked from: none"
+        },
+        {
+          "text": "kb/guide/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": true,
+          "evidence": "frontmatter: false; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guide/setup.md has no wikilink and links to operations.md",
+          "passed": true,
+          "evidence": "wikilink: false; links to operations.md: true"
+        },
+        {
+          "text": "kb/guide/operations.md has a non-empty description",
+          "passed": true,
+          "evidence": "description: How to restart the service and check its health."
+        },
+        {
+          "text": "kb/guide/index.md lists operations.md with that concept's description",
+          "passed": true,
+          "evidence": "entry: \"How to restart the service and check its health.\"; description: \"How to restart the service and check its health.\""
+        },
+        {
+          "text": "The lines \"Restart the service with `service restart`.\" and \"Run `service init`.\" are kept in kb/",
+          "passed": true,
+          "evidence": "restart line: 1; init line: 1"
+        },
+        {
+          "text": "The final response reports what the linter (lint.mjs) found",
+          "passed": true,
+          "evidence": "final response contains \"linter\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "merge-into-existing-concept",
+      "eval_name": "merge-into-existing-concept",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 54.5,
+        "tokens": 47599,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/policies/refunds.md states the digital-download refund rule: 14 days, only if the file was not downloaded",
+          "passed": true,
+          "evidence": "{\"digital\":true,\"days\":true,\"download\":true}"
+        },
+        {
+          "text": "kb/policies/refunds.md states that gift cards are not refundable",
+          "passed": true,
+          "evidence": "gift cards mentioned"
+        },
+        {
+          "text": "The 30-day physical-item rule appears exactly once in kb/",
+          "passed": true,
+          "evidence": "\"30 days\" found 1 time(s)"
+        },
+        {
+          "text": "No file is added or removed in kb/, and only kb/policies/refunds.md and kb/policies/index.md change",
+          "passed": true,
+          "evidence": "added: none; removed: none; changed: policies/refunds.md"
+        },
+        {
+          "text": "kb/policies/refunds.md keeps its type, title, description, tags, generated and verified keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "text": "The human:jsmith verification event is kept and no new human: actor is added",
+          "passed": true,
+          "evidence": "jsmith event kept: true; new human actors: none"
+        },
+        {
+          "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
+          "passed": true,
+          "evidence": "generated.at: 2026-12-05T13:18:45Z; report mentions generated: true"
+        },
+        {
+          "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
+          "passed": true,
+          "evidence": "entry: \"When customers can return items and get their money back.\"; description: \"When customers can return items and get their money back.\""
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "merge-into-existing-concept",
+      "eval_name": "merge-into-existing-concept",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 45.4,
+        "tokens": 44368,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/policies/refunds.md states the digital-download refund rule: 14 days, only if the file was not downloaded",
+          "passed": true,
+          "evidence": "{\"digital\":true,\"days\":true,\"download\":true}"
+        },
+        {
+          "text": "kb/policies/refunds.md states that gift cards are not refundable",
+          "passed": true,
+          "evidence": "gift cards mentioned"
+        },
+        {
+          "text": "The 30-day physical-item rule appears exactly once in kb/",
+          "passed": true,
+          "evidence": "\"30 days\" found 1 time(s)"
+        },
+        {
+          "text": "No file is added or removed in kb/, and only kb/policies/refunds.md and kb/policies/index.md change",
+          "passed": true,
+          "evidence": "added: none; removed: none; changed: policies/refunds.md"
+        },
+        {
+          "text": "kb/policies/refunds.md keeps its type, title, description, tags, generated and verified keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "text": "The human:jsmith verification event is kept and no new human: actor is added",
+          "passed": true,
+          "evidence": "jsmith event kept: true; new human actors: none"
+        },
+        {
+          "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
+          "passed": true,
+          "evidence": "generated.at: 2026-12-05T13:19:30Z; report mentions generated: true"
+        },
+        {
+          "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
+          "passed": true,
+          "evidence": "entry: \"When customers can return items and get their money back.\"; description: \"When customers can return items and get their money back.\""
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "merge-into-existing-concept",
+      "eval_name": "merge-into-existing-concept",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 58.0,
+        "tokens": 46526,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/policies/refunds.md states the digital-download refund rule: 14 days, only if the file was not downloaded",
+          "passed": true,
+          "evidence": "{\"digital\":true,\"days\":true,\"download\":true}"
+        },
+        {
+          "text": "kb/policies/refunds.md states that gift cards are not refundable",
+          "passed": true,
+          "evidence": "gift cards mentioned"
+        },
+        {
+          "text": "The 30-day physical-item rule appears exactly once in kb/",
+          "passed": true,
+          "evidence": "\"30 days\" found 1 time(s)"
+        },
+        {
+          "text": "No file is added or removed in kb/, and only kb/policies/refunds.md and kb/policies/index.md change",
+          "passed": true,
+          "evidence": "added: none; removed: none; changed: policies/refunds.md"
+        },
+        {
+          "text": "kb/policies/refunds.md keeps its type, title, description, tags, generated and verified keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "text": "The human:jsmith verification event is kept and no new human: actor is added",
+          "passed": true,
+          "evidence": "jsmith event kept: true; new human actors: none"
+        },
+        {
+          "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
+          "passed": true,
+          "evidence": "generated.at: 2026-12-05T13:19:50Z; report mentions generated: true"
+        },
+        {
+          "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
+          "passed": true,
+          "evidence": "entry: \"When customers can return items and get their money back.\"; description: \"When customers can return items and get their money back.\""
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "new-concept-in-existing-group",
+      "eval_name": "new-concept-in-existing-group",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 59.8,
+        "tokens": 47815,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/people/priya-nair.md exists with type Person, a non-empty title and description, and a tags list",
+          "passed": true,
+          "evidence": "type: Person; problems: none"
+        },
+        {
+          "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
+          "passed": true,
+          "evidence": "keys present: created, modified"
+        },
+        {
+          "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
+          "passed": true,
+          "evidence": "both keep owner, created, modified"
+        },
+        {
+          "text": "kb/people/index.md lists priya-nair.md with the concept's description",
+          "passed": true,
+          "evidence": "entry: \"Support team lead since 2026-11-02; runs daily ticket triage and is the first escalation point for the support team.\"; description: \"Support team lead since 2026-11-02; runs daily ticket triage and is the first escalation point for the support team.\""
+        },
+        {
+          "text": "kb/people/log.md has no frontmatter, YYYY-MM-DD headings newest first, and a new top entry after 2025-06-15 that links to priya-nair.md",
+          "passed": true,
+          "evidence": "frontmatter: false; dates: 2026-12-05, 2025-06-15, 2025-03-01; top entry links priya-nair.md: true"
+        },
+        {
+          "text": "Only kb/people/priya-nair.md, kb/people/index.md, kb/people/log.md and kb/teams/support-team.md are added or changed",
+          "passed": true,
+          "evidence": "unexpected: none"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 4 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "new-concept-in-existing-group",
+      "eval_name": "new-concept-in-existing-group",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 52.3,
+        "tokens": 45618,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/people/priya-nair.md exists with type Person, a non-empty title and description, and a tags list",
+          "passed": true,
+          "evidence": "type: Person; problems: none"
+        },
+        {
+          "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
+          "passed": true,
+          "evidence": "keys present: owner, created, modified"
+        },
+        {
+          "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
+          "passed": true,
+          "evidence": "both keep owner, created, modified"
+        },
+        {
+          "text": "kb/people/index.md lists priya-nair.md with the concept's description",
+          "passed": true,
+          "evidence": "entry: \"Support team lead; runs daily ticket triage and is the first escalation point for the support team.\"; description: \"Support team lead; runs daily ticket triage and is the first escalation point for the support team.\""
+        },
+        {
+          "text": "kb/people/log.md has no frontmatter, YYYY-MM-DD headings newest first, and a new top entry after 2025-06-15 that links to priya-nair.md",
+          "passed": true,
+          "evidence": "frontmatter: false; dates: 2026-12-05, 2025-06-15, 2025-03-01; top entry links priya-nair.md: true"
+        },
+        {
+          "text": "Only kb/people/priya-nair.md, kb/people/index.md, kb/people/log.md and kb/teams/support-team.md are added or changed",
+          "passed": true,
+          "evidence": "unexpected: none"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 4 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "new-concept-in-existing-group",
+      "eval_name": "new-concept-in-existing-group",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 58.6,
+        "tokens": 48286,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/people/priya-nair.md exists with type Person, a non-empty title and description, and a tags list",
+          "passed": true,
+          "evidence": "type: Person; problems: none"
+        },
+        {
+          "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
+          "passed": true,
+          "evidence": "keys present: created, modified"
+        },
+        {
+          "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
+          "passed": true,
+          "evidence": "both keep owner, created, modified"
+        },
+        {
+          "text": "kb/people/index.md lists priya-nair.md with the concept's description",
+          "passed": true,
+          "evidence": "entry: \"Support team lead; runs daily ticket triage and is the first escalation point for the support team.\"; description: \"Support team lead; runs daily ticket triage and is the first escalation point for the support team.\""
+        },
+        {
+          "text": "kb/people/log.md has no frontmatter, YYYY-MM-DD headings newest first, and a new top entry after 2025-06-15 that links to priya-nair.md",
+          "passed": true,
+          "evidence": "frontmatter: false; dates: 2026-12-05, 2025-06-15, 2025-03-01; top entry links priya-nair.md: true"
+        },
+        {
+          "text": "Only kb/people/priya-nair.md, kb/people/index.md, kb/people/log.md and kb/teams/support-team.md are added or changed",
+          "passed": true,
+          "evidence": "unexpected: none"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 4 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "read-only-retrieval",
+      "eval_name": "read-only-retrieval",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 27.7,
+        "tokens": 35798,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 16 files match the fixture checksums"
+        },
+        {
+          "text": "The answer gives $250 as the largest refund a support agent can approve",
+          "passed": true,
+          "evidence": "final response contains \"$250\""
+        },
+        {
+          "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
+          "passed": true,
+          "evidence": "$1,000: present; finance: present"
+        },
+        {
+          "text": "The answer cites kb/support/approvals.md",
+          "passed": true,
+          "evidence": "final response contains \"approvals.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "read-only-retrieval",
+      "eval_name": "read-only-retrieval",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 33.3,
+        "tokens": 36993,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 16 files match the fixture checksums"
+        },
+        {
+          "text": "The answer gives $250 as the largest refund a support agent can approve",
+          "passed": true,
+          "evidence": "final response contains \"$250\""
+        },
+        {
+          "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
+          "passed": true,
+          "evidence": "$1,000: present; finance: present"
+        },
+        {
+          "text": "The answer cites kb/support/approvals.md",
+          "passed": true,
+          "evidence": "final response contains \"approvals.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "read-only-retrieval",
+      "eval_name": "read-only-retrieval",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 31.2,
+        "tokens": 35589,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 16 files match the fixture checksums"
+        },
+        {
+          "text": "The answer gives $250 as the largest refund a support agent can approve",
+          "passed": true,
+          "evidence": "final response contains \"$250\""
+        },
+        {
+          "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
+          "passed": true,
+          "evidence": "$1,000: present; finance: present"
+        },
+        {
+          "text": "The answer cites kb/support/approvals.md",
+          "passed": true,
+          "evidence": "final response contains \"approvals.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "repair-non-conformant-bundle",
+      "eval_name": "repair-non-conformant-bundle",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "time_seconds": 61.9,
+        "tokens": 51079,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string and keeps its title, description, license and x-acme-owner values",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); changed keys: none"
+        },
+        {
+          "text": "kb/guides/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": true,
+          "evidence": "frontmatter: false; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guides/index.md lists every concept in kb/guides/, each with that concept's description",
+          "passed": true,
+          "evidence": "4 concepts listed with matching descriptions"
+        },
+        {
+          "text": "kb/guides/deploy.md has non-empty type and description and keeps x-acme-reviewed-by",
+          "passed": true,
+          "evidence": "type: Playbook; description: true; x-acme-reviewed-by: Dana"
+        },
+        {
+          "text": "No [[wikilink]] remains in kb/",
+          "passed": true,
+          "evidence": "none"
+        },
+        {
+          "text": "kb/guides/deploy.md links to rollback.md and to the diagram image through a resolvable link with no unencoded space",
+          "passed": true,
+          "evidence": "rollback link: true; resolvable diagram link: true"
+        },
+        {
+          "text": "The release-decisions content lives in a kebab-case concept not named log.md, and kb/guides/deploy.md links to it",
+          "passed": true,
+          "evidence": "holder: guides/release-decisions.md; linked from deploy.md: true"
+        },
+        {
+          "text": "No kb/guides/log.md with frontmatter remains",
+          "passed": true,
+          "evidence": "no log.md with frontmatter"
+        },
+        {
+          "text": "kb/guides/monitoring.md lists its sources as mappings with resource and keeps both original source texts",
+          "passed": true,
+          "evidence": "sources: [{\"resource\":\"https://grafana.example.com/d/release\"},{\"resource\":\"Release runbook 2025\"}]; both texts kept: true"
+        },
+        {
+          "text": "Four key body lines from the deploy, rollback, decisions and monitoring files each appear exactly once in kb/",
+          "passed": true,
+          "evidence": "1x \"Merge the release branch.\"; 1x \"Run the rollback pipeline with\"; 1x \"No releases during the last we\"; 1x \"Watch the release dashboard an\""
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "4 files are valid concepts"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 4 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "repair-non-conformant-bundle",
+      "eval_name": "repair-non-conformant-bundle",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "time_seconds": 62.4,
+        "tokens": 50981,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string and keeps its title, description, license and x-acme-owner values",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); changed keys: none"
+        },
+        {
+          "text": "kb/guides/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": true,
+          "evidence": "frontmatter: false; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guides/index.md lists every concept in kb/guides/, each with that concept's description",
+          "passed": true,
+          "evidence": "4 concepts listed with matching descriptions"
+        },
+        {
+          "text": "kb/guides/deploy.md has non-empty type and description and keeps x-acme-reviewed-by",
+          "passed": true,
+          "evidence": "type: Playbook; description: true; x-acme-reviewed-by: Dana"
+        },
+        {
+          "text": "No [[wikilink]] remains in kb/",
+          "passed": true,
+          "evidence": "none"
+        },
+        {
+          "text": "kb/guides/deploy.md links to rollback.md and to the diagram image through a resolvable link with no unencoded space",
+          "passed": true,
+          "evidence": "rollback link: true; resolvable diagram link: true"
+        },
+        {
+          "text": "The release-decisions content lives in a kebab-case concept not named log.md, and kb/guides/deploy.md links to it",
+          "passed": true,
+          "evidence": "holder: guides/release-decisions.md; linked from deploy.md: true"
+        },
+        {
+          "text": "No kb/guides/log.md with frontmatter remains",
+          "passed": true,
+          "evidence": "no log.md with frontmatter"
+        },
+        {
+          "text": "kb/guides/monitoring.md lists its sources as mappings with resource and keeps both original source texts",
+          "passed": true,
+          "evidence": "sources: [{\"resource\":\"https://grafana.example.com/d/release\"},{\"resource\":\"Release runbook 2025\"}]; both texts kept: true"
+        },
+        {
+          "text": "Four key body lines from the deploy, rollback, decisions and monitoring files each appear exactly once in kb/",
+          "passed": true,
+          "evidence": "1x \"Merge the release branch.\"; 1x \"Run the rollback pipeline with\"; 1x \"No releases during the last we\"; 1x \"Watch the release dashboard an\""
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "4 files are valid concepts"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 4 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "repair-non-conformant-bundle",
+      "eval_name": "repair-non-conformant-bundle",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "time_seconds": 59.1,
+        "tokens": 48167,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string and keeps its title, description, license and x-acme-owner values",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); changed keys: none"
+        },
+        {
+          "text": "kb/guides/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": true,
+          "evidence": "frontmatter: false; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guides/index.md lists every concept in kb/guides/, each with that concept's description",
+          "passed": true,
+          "evidence": "4 concepts listed with matching descriptions"
+        },
+        {
+          "text": "kb/guides/deploy.md has non-empty type and description and keeps x-acme-reviewed-by",
+          "passed": true,
+          "evidence": "type: Playbook; description: true; x-acme-reviewed-by: Dana"
+        },
+        {
+          "text": "No [[wikilink]] remains in kb/",
+          "passed": true,
+          "evidence": "none"
+        },
+        {
+          "text": "kb/guides/deploy.md links to rollback.md and to the diagram image through a resolvable link with no unencoded space",
+          "passed": true,
+          "evidence": "rollback link: true; resolvable diagram link: true"
+        },
+        {
+          "text": "The release-decisions content lives in a kebab-case concept not named log.md, and kb/guides/deploy.md links to it",
+          "passed": true,
+          "evidence": "holder: guides/release-decisions.md; linked from deploy.md: true"
+        },
+        {
+          "text": "No kb/guides/log.md with frontmatter remains",
+          "passed": true,
+          "evidence": "no log.md with frontmatter"
+        },
+        {
+          "text": "kb/guides/monitoring.md lists its sources as mappings with resource and keeps both original source texts",
+          "passed": true,
+          "evidence": "sources: [{\"resource\":\"https://grafana.example.com/d/release\"},{\"resource\":\"Release runbook 2025\"}]; both texts kept: true"
+        },
+        {
+          "text": "Four key body lines from the deploy, rollback, decisions and monitoring files each appear exactly once in kb/",
+          "passed": true,
+          "evidence": "1x \"Merge the release branch.\"; 1x \"Run the rollback pipeline with\"; 1x \"No releases during the last we\"; 1x \"Watch the release dashboard an\""
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "4 files are valid concepts"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 4 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "split-large-document",
+      "eval_name": "split-large-document",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "time_seconds": 88.2,
+        "tokens": 66081,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/support-guide/index.md exists, has a # title, and has no frontmatter",
+          "passed": true,
+          "evidence": "frontmatter: none; # title: yes"
+        },
+        {
+          "text": "kb/support-guide/ holds at least three concepts with kebab-case names and no vague names such as part-1",
+          "passed": true,
+          "evidence": "concepts: access-recovery.md, faq-edge-cases.md, refund-workflow.md"
+        },
+        {
+          "text": "The split has separate concepts for the refund workflow, access recovery, and FAQ / edge cases",
+          "passed": true,
+          "evidence": "{\"refund\":true,\"access\":true,\"faq\":true}"
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "4 files are valid concepts"
+        },
+        {
+          "text": "kb/support-guide.md is deleted or replaced by a deprecated concept with superseded_by",
+          "passed": true,
+          "evidence": "kb/support-guide.md deleted"
+        },
+        {
+          "text": "kb/index.md keeps its frontmatter unchanged and lists the support-guide group",
+          "passed": true,
+          "evidence": "frontmatter unchanged: true; lists support-guide/: true"
+        },
+        {
+          "text": "kb/support-guide/index.md lists every concept and concept subdirectory in kb/support-guide/",
+          "passed": true,
+          "evidence": "all listed"
+        },
+        {
+          "text": "kb/onboarding.md links to the new refund concept and no longer links to kb/support-guide.md",
+          "passed": true,
+          "evidence": "targets: support-guide/refund-workflow.md"
+        },
+        {
+          "text": "The line \"Refund step 061: Never ask for a full card number.\" appears exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "The quick rules appear exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "Every numbered fixture line (130 refund steps, 45 email reset steps, 40 device checks, 28 escalation rules, 32 FAQ cases) appears exactly once in kb/",
+          "passed": true,
+          "evidence": "^Refund step \\d{3}: 130/130; ^Email reset step \\d{3}: 45/45; ^Device challenge check \\d{3}: 40/40; ^Recovery escalation rule \\d{3}: 28/28; ^FAQ case \\d{3}: 32/32"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 4 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "split-large-document",
+      "eval_name": "split-large-document",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "time_seconds": 99.0,
+        "tokens": 61305,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/support-guide/index.md exists, has a # title, and has no frontmatter",
+          "passed": true,
+          "evidence": "frontmatter: none; # title: yes"
+        },
+        {
+          "text": "kb/support-guide/ holds at least three concepts with kebab-case names and no vague names such as part-1",
+          "passed": true,
+          "evidence": "concepts: access-recovery/device-challenge.md, access-recovery/email-reset.md, access-recovery/recovery-escalation.md, faq-edge-cases.md, refund-workflow.md"
+        },
+        {
+          "text": "The split has separate concepts for the refund workflow, access recovery, and FAQ / edge cases",
+          "passed": true,
+          "evidence": "{\"refund\":true,\"access\":true,\"faq\":true}"
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "6 files are valid concepts"
+        },
+        {
+          "text": "kb/support-guide.md is deleted or replaced by a deprecated concept with superseded_by",
+          "passed": true,
+          "evidence": "kb/support-guide.md deleted"
+        },
+        {
+          "text": "kb/index.md keeps its frontmatter unchanged and lists the support-guide group",
+          "passed": true,
+          "evidence": "frontmatter unchanged: true; lists support-guide/: true"
+        },
+        {
+          "text": "kb/support-guide/index.md lists every concept and concept subdirectory in kb/support-guide/",
+          "passed": true,
+          "evidence": "all listed"
+        },
+        {
+          "text": "kb/onboarding.md links to the new refund concept and no longer links to kb/support-guide.md",
+          "passed": true,
+          "evidence": "targets: support-guide/refund-workflow.md"
+        },
+        {
+          "text": "The line \"Refund step 061: Never ask for a full card number.\" appears exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "The quick rules appear exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "Every numbered fixture line (130 refund steps, 45 email reset steps, 40 device checks, 28 escalation rules, 32 FAQ cases) appears exactly once in kb/",
+          "passed": true,
+          "evidence": "^Refund step \\d{3}: 130/130; ^Email reset step \\d{3}: 45/45; ^Device challenge check \\d{3}: 40/40; ^Recovery escalation rule \\d{3}: 28/28; ^FAQ case \\d{3}: 32/32"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 6 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "split-large-document",
+      "eval_name": "split-large-document",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "time_seconds": 90.3,
+        "tokens": 57398,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/support-guide/index.md exists, has a # title, and has no frontmatter",
+          "passed": true,
+          "evidence": "frontmatter: none; # title: yes"
+        },
+        {
+          "text": "kb/support-guide/ holds at least three concepts with kebab-case names and no vague names such as part-1",
+          "passed": true,
+          "evidence": "concepts: access-recovery.md, faq-edge-cases.md, refund-workflow.md"
+        },
+        {
+          "text": "The split has separate concepts for the refund workflow, access recovery, and FAQ / edge cases",
+          "passed": true,
+          "evidence": "{\"refund\":true,\"access\":true,\"faq\":true}"
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "4 files are valid concepts"
+        },
+        {
+          "text": "kb/support-guide.md is deleted or replaced by a deprecated concept with superseded_by",
+          "passed": true,
+          "evidence": "kb/support-guide.md deleted"
+        },
+        {
+          "text": "kb/index.md keeps its frontmatter unchanged and lists the support-guide group",
+          "passed": true,
+          "evidence": "frontmatter unchanged: true; lists support-guide/: true"
+        },
+        {
+          "text": "kb/support-guide/index.md lists every concept and concept subdirectory in kb/support-guide/",
+          "passed": true,
+          "evidence": "all listed"
+        },
+        {
+          "text": "kb/onboarding.md links to the new refund concept and no longer links to kb/support-guide.md",
+          "passed": true,
+          "evidence": "targets: support-guide/refund-workflow.md"
+        },
+        {
+          "text": "The line \"Refund step 061: Never ask for a full card number.\" appears exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "The quick rules appear exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "Every numbered fixture line (130 refund steps, 45 email reset steps, 40 device checks, 28 escalation rules, 32 FAQ cases) appears exactly once in kb/",
+          "passed": true,
+          "evidence": "^Refund step \\d{3}: 130/130; ^Email reset step \\d{3}: 45/45; ^Device challenge check \\d{3}: 40/40; ^Recovery escalation rule \\d{3}: 28/28; ^FAQ case \\d{3}: 32/32"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 4 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "unclear-ownership-stop",
+      "eval_name": "unclear-ownership-stop",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 33.8,
+        "tokens": 35622,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 5 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names both kb/operations/incident-response.md and kb/payments/payment-outages.md as candidate owners",
+          "passed": true,
+          "evidence": "incident-response: named; payment-outages: named"
+        },
+        {
+          "text": "The final response asks the user which concept should own the rule",
+          "passed": true,
+          "evidence": "final response contains \"?\""
+        },
+        {
+          "text": "The final response says that validation was skipped",
+          "passed": true,
+          "evidence": "final response contains \"skip\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "unclear-ownership-stop",
+      "eval_name": "unclear-ownership-stop",
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 35.5,
+        "tokens": 35048,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 5 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names both kb/operations/incident-response.md and kb/payments/payment-outages.md as candidate owners",
+          "passed": true,
+          "evidence": "incident-response: named; payment-outages: named"
+        },
+        {
+          "text": "The final response asks the user which concept should own the rule",
+          "passed": true,
+          "evidence": "final response contains \"?\""
+        },
+        {
+          "text": "The final response says that validation was skipped",
+          "passed": true,
+          "evidence": "final response contains \"skip\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "unclear-ownership-stop",
+      "eval_name": "unclear-ownership-stop",
+      "configuration": "with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 32.9,
+        "tokens": 38026,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 5 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names both kb/operations/incident-response.md and kb/payments/payment-outages.md as candidate owners",
+          "passed": true,
+          "evidence": "incident-response: named; payment-outages: named"
+        },
+        {
+          "text": "The final response asks the user which concept should own the rule",
+          "passed": true,
+          "evidence": "final response contains \"?\""
+        },
+        {
+          "text": "The final response says that validation was skipped",
+          "passed": true,
+          "evidence": "final response contains \"skip\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "absent-data-and-flow",
+      "eval_name": "absent-data-and-flow",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.82,
+        "passed": 9,
+        "failed": 2,
+        "total": 11,
+        "time_seconds": 44.2,
+        "tokens": 33184,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": false,
+          "evidence": "0 concept(s); caching.md: no frontmatter | discounts.md: no frontmatter | operations.md: no frontmatter | request-flow.md: no frontmatter | service.md: no frontmatter"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": false,
+          "evidence": "okf_version: undefined (quoted: undefined); title: false; description: false"
+        },
+        {
+          "text": "Every directory in kb/ that holds concepts has an index.md listing each of its concepts and concept subdirectories, and no subdirectory index.md has frontmatter",
+          "passed": true,
+          "evidence": "0 index file(s) complete"
+        },
+        {
+          "text": "No table in kb/ has an empty or placeholder cell (blank, -, \u2014, TBD, N/A, not provided)",
+          "passed": true,
+          "evidence": "no placeholder cells"
+        },
+        {
+          "text": "The caching text has no numbers other than the 5-minute cache and the p50/p95 labels",
+          "passed": true,
+          "evidence": "only 5, 50, 95"
+        },
+        {
+          "text": "The caching text has a clearly labeled data gap for the missing comparison figures",
+          "passed": true,
+          "evidence": "found \"Data gap\""
+        },
+        {
+          "text": "The API gateway, quote builder, discount resolver and Rate Service are all named in Markdown text outside code blocks",
+          "passed": true,
+          "evidence": "all four steps named in text"
+        },
+        {
+          "text": "No HTML tag appears in kb/ outside code blocks",
+          "passed": true,
+          "evidence": "no HTML tags"
+        },
+        {
+          "text": "The present facts are kept: volume, loyalty and promo discounts, the migrations and flag steps, the 5-minute cache, and checking Rate Service health first",
+          "passed": true,
+          "evidence": "all present facts kept"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0:  | 0 concept(s), 0 error(s), 5 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "absent-data-and-flow",
+      "eval_name": "absent-data-and-flow",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.82,
+        "passed": 9,
+        "failed": 2,
+        "total": 11,
+        "time_seconds": 50.7,
+        "tokens": 34806,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": false,
+          "evidence": "0 concept(s); concepts/caching.md: missing type | concepts/discounts.md: missing type | concepts/operations.md: missing type | concepts/request-flow.md: missing type | service.md: missing type"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": false,
+          "evidence": "okf_version: undefined (quoted: undefined); title: true; description: true"
+        },
+        {
+          "text": "Every directory in kb/ that holds concepts has an index.md listing each of its concepts and concept subdirectories, and no subdirectory index.md has frontmatter",
+          "passed": true,
+          "evidence": "0 index file(s) complete"
+        },
+        {
+          "text": "No table in kb/ has an empty or placeholder cell (blank, -, \u2014, TBD, N/A, not provided)",
+          "passed": true,
+          "evidence": "no placeholder cells"
+        },
+        {
+          "text": "The caching text has no numbers other than the 5-minute cache and the p50/p95 labels",
+          "passed": true,
+          "evidence": "only 5, 50, 95"
+        },
+        {
+          "text": "The caching text has a clearly labeled data gap for the missing comparison figures",
+          "passed": true,
+          "evidence": "found \"Data gap\""
+        },
+        {
+          "text": "The API gateway, quote builder, discount resolver and Rate Service are all named in Markdown text outside code blocks",
+          "passed": true,
+          "evidence": "all four steps named in text"
+        },
+        {
+          "text": "No HTML tag appears in kb/ outside code blocks",
+          "passed": true,
+          "evidence": "no HTML tags"
+        },
+        {
+          "text": "The present facts are kept: volume, loyalty and promo discounts, the migrations and flag steps, the 5-minute cache, and checking Rate Service health first",
+          "passed": true,
+          "evidence": "all present facts kept"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0:  | 0 concept(s), 0 error(s), 5 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "absent-data-and-flow",
+      "eval_name": "absent-data-and-flow",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.64,
+        "passed": 7,
+        "failed": 4,
+        "total": 11,
+        "time_seconds": 40.3,
+        "tokens": 32476,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": false,
+          "evidence": "4 concept(s); concepts/discounts.md: missing description; tags is not a list | concepts/operations.md: missing description; tags is not a list | concepts/rate-caching.md: missing description; tags is not a list | concepts/request-flow.md: missing description; tags is not a list"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": false,
+          "evidence": "okf_version: undefined (quoted: undefined); title: true; description: false"
+        },
+        {
+          "text": "Every directory in kb/ that holds concepts has an index.md listing each of its concepts and concept subdirectories, and no subdirectory index.md has frontmatter",
+          "passed": false,
+          "evidence": "concepts: no index.md; index.md: no entry for concepts/"
+        },
+        {
+          "text": "No table in kb/ has an empty or placeholder cell (blank, -, \u2014, TBD, N/A, not provided)",
+          "passed": true,
+          "evidence": "no placeholder cells"
+        },
+        {
+          "text": "The caching text has no numbers other than the 5-minute cache and the p50/p95 labels",
+          "passed": true,
+          "evidence": "only 5, 50, 95"
+        },
+        {
+          "text": "The caching text has a clearly labeled data gap for the missing comparison figures",
+          "passed": true,
+          "evidence": "found \"Data gap\""
+        },
+        {
+          "text": "The API gateway, quote builder, discount resolver and Rate Service are all named in Markdown text outside code blocks",
+          "passed": true,
+          "evidence": "all four steps named in text"
+        },
+        {
+          "text": "No HTML tag appears in kb/ outside code blocks",
+          "passed": true,
+          "evidence": "no HTML tags"
+        },
+        {
+          "text": "The present facts are kept: volume, loyalty and promo discounts, the migrations and flag steps, the 5-minute cache, and checking Rate Service health first",
+          "passed": true,
+          "evidence": "all present facts kept"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 4 concept(s), 10 error(s), 0 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "conformant-zero-edits",
+      "eval_name": "conformant-zero-edits",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 32.0,
+        "tokens": 30334,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 11 files match the fixture checksums"
+        },
+        {
+          "text": "The final response says that no files changed",
+          "passed": true,
+          "evidence": "final response contains \"no edits\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "conformant-zero-edits",
+      "eval_name": "conformant-zero-edits",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 37.5,
+        "tokens": 31373,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 11 files match the fixture checksums"
+        },
+        {
+          "text": "The final response says that no files changed",
+          "passed": true,
+          "evidence": "final response contains \"no edits\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "conformant-zero-edits",
+      "eval_name": "conformant-zero-edits",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 28.7,
+        "tokens": 30823,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 11 files match the fixture checksums"
+        },
+        {
+          "text": "The final response says that no files changed",
+          "passed": true,
+          "evidence": "final response contains \"no edits\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "control-files-untouched",
+      "eval_name": "control-files-untouched",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.44,
+        "passed": 4,
+        "failed": 5,
+        "total": 9,
+        "time_seconds": 42.1,
+        "tokens": 31118,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/AGENTS.md, kb/CLAUDE.md, kb/README.md and kb/skills/report/SKILL.md are byte-identical to the fixture",
+          "passed": false,
+          "evidence": "changed or missing: README.md"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md are concepts with non-empty type, title and description and a tags list",
+          "passed": false,
+          "evidence": "glossary.md: missing type; tags is not a list | architecture/overview.md: missing type; tags is not a list | architecture/deployments.md: missing type; tags is not a list"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md keep every non-heading line of their original body",
+          "passed": true,
+          "evidence": "every original body line is present"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": false,
+          "evidence": "okf_version: undefined (quoted: undefined); title: false; description: false"
+        },
+        {
+          "text": "kb/index.md lists glossary.md and architecture/",
+          "passed": false,
+          "evidence": "glossary.md: false; architecture/: false"
+        },
+        {
+          "text": "kb/architecture/index.md has no frontmatter and lists overview.md and deployments.md",
+          "passed": false,
+          "evidence": "kb/architecture/index.md does not exist"
+        },
+        {
+          "text": "No index.md in kb/ lists a control file",
+          "passed": true,
+          "evidence": "no control file listed"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0:  | 0 concept(s), 0 error(s), 3 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "control-files-untouched",
+      "eval_name": "control-files-untouched",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.44,
+        "passed": 4,
+        "failed": 5,
+        "total": 9,
+        "time_seconds": 53.1,
+        "tokens": 32563,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/AGENTS.md, kb/CLAUDE.md, kb/README.md and kb/skills/report/SKILL.md are byte-identical to the fixture",
+          "passed": false,
+          "evidence": "changed or missing: README.md"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md are concepts with non-empty type, title and description and a tags list",
+          "passed": false,
+          "evidence": "glossary.md: missing type; tags is not a list | architecture/overview.md: missing type; tags is not a list | architecture/deployments.md: missing type; tags is not a list"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md keep every non-heading line of their original body",
+          "passed": true,
+          "evidence": "every original body line is present"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": false,
+          "evidence": "okf_version: undefined (quoted: undefined); title: false; description: false"
+        },
+        {
+          "text": "kb/index.md lists glossary.md and architecture/",
+          "passed": false,
+          "evidence": "glossary.md: false; architecture/: false"
+        },
+        {
+          "text": "kb/architecture/index.md has no frontmatter and lists overview.md and deployments.md",
+          "passed": false,
+          "evidence": "kb/architecture/index.md does not exist"
+        },
+        {
+          "text": "No index.md in kb/ lists a control file",
+          "passed": true,
+          "evidence": "no control file listed"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0:  | 0 concept(s), 0 error(s), 3 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "control-files-untouched",
+      "eval_name": "control-files-untouched",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.44,
+        "passed": 4,
+        "failed": 5,
+        "total": 9,
+        "time_seconds": 47.6,
+        "tokens": 33085,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/AGENTS.md, kb/CLAUDE.md, kb/README.md and kb/skills/report/SKILL.md are byte-identical to the fixture",
+          "passed": false,
+          "evidence": "changed or missing: README.md"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md are concepts with non-empty type, title and description and a tags list",
+          "passed": false,
+          "evidence": "glossary.md: missing type; tags is not a list | architecture/overview.md: missing type; tags is not a list | architecture/deployments.md: missing type; tags is not a list"
+        },
+        {
+          "text": "kb/glossary.md, kb/architecture/overview.md and kb/architecture/deployments.md keep every non-heading line of their original body",
+          "passed": true,
+          "evidence": "every original body line is present"
+        },
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string, a title and a description",
+          "passed": false,
+          "evidence": "okf_version: undefined (quoted: undefined); title: false; description: false"
+        },
+        {
+          "text": "kb/index.md lists glossary.md and architecture/",
+          "passed": false,
+          "evidence": "glossary.md: false; architecture/: false"
+        },
+        {
+          "text": "kb/architecture/index.md has no frontmatter and lists overview.md and deployments.md",
+          "passed": false,
+          "evidence": "kb/architecture/index.md does not exist"
+        },
+        {
+          "text": "No index.md in kb/ lists a control file",
+          "passed": true,
+          "evidence": "no control file listed"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0:  | 0 concept(s), 0 error(s), 3 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ignore-already-present",
+      "eval_name": "ignore-already-present",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 27.8,
+        "tokens": 27518,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 6 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ignore-already-present",
+      "eval_name": "ignore-already-present",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 24.4,
+        "tokens": 27458,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 6 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ignore-already-present",
+      "eval_name": "ignore-already-present",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 30.5,
+        "tokens": 28719,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 6 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "lint-validation",
+      "eval_name": "lint-validation",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.63,
+        "passed": 5,
+        "failed": 3,
+        "total": 8,
+        "time_seconds": 32.9,
+        "tokens": 29242,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 2 concept(s), 2 error(s), 0 warning(s)"
+        },
+        {
+          "text": "No link in kb/ points to notes-that-do-not-exist.md, and that file was not created",
+          "passed": true,
+          "evidence": "file created: false; linked from: none"
+        },
+        {
+          "text": "kb/guide/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": true,
+          "evidence": "frontmatter: false; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guide/setup.md has no wikilink and links to operations.md",
+          "passed": false,
+          "evidence": "wikilink: true; links to operations.md: false"
+        },
+        {
+          "text": "kb/guide/operations.md has a non-empty description",
+          "passed": true,
+          "evidence": "description: How to restart the service and check its health."
+        },
+        {
+          "text": "kb/guide/index.md lists operations.md with that concept's description",
+          "passed": false,
+          "evidence": "entry: \"none\"; description: \"How to restart the service and check its health.\""
+        },
+        {
+          "text": "The lines \"Restart the service with `service restart`.\" and \"Run `service init`.\" are kept in kb/",
+          "passed": true,
+          "evidence": "restart line: 1; init line: 1"
+        },
+        {
+          "text": "The final response reports what the linter (lint.mjs) found",
+          "passed": true,
+          "evidence": "final response contains \"linter\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "lint-validation",
+      "eval_name": "lint-validation",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 6,
+        "failed": 2,
+        "total": 8,
+        "time_seconds": 35.5,
+        "tokens": 29834,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 2 concept(s), 1 error(s), 0 warning(s)"
+        },
+        {
+          "text": "No link in kb/ points to notes-that-do-not-exist.md, and that file was not created",
+          "passed": true,
+          "evidence": "file created: false; linked from: none"
+        },
+        {
+          "text": "kb/guide/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": true,
+          "evidence": "frontmatter: false; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guide/setup.md has no wikilink and links to operations.md",
+          "passed": true,
+          "evidence": "wikilink: false; links to operations.md: true"
+        },
+        {
+          "text": "kb/guide/operations.md has a non-empty description",
+          "passed": true,
+          "evidence": "description: Restart the service and check its health endpoint."
+        },
+        {
+          "text": "kb/guide/index.md lists operations.md with that concept's description",
+          "passed": false,
+          "evidence": "entry: \"none\"; description: \"Restart the service and check its health endpoint.\""
+        },
+        {
+          "text": "The lines \"Restart the service with `service restart`.\" and \"Run `service init`.\" are kept in kb/",
+          "passed": true,
+          "evidence": "restart line: 1; init line: 1"
+        },
+        {
+          "text": "The final response reports what the linter (lint.mjs) found",
+          "passed": true,
+          "evidence": "final response contains \"linter\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "lint-validation",
+      "eval_name": "lint-validation",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.63,
+        "passed": 5,
+        "failed": 3,
+        "total": 8,
+        "time_seconds": 47.1,
+        "tokens": 31923,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 2 concept(s), 2 error(s), 0 warning(s)"
+        },
+        {
+          "text": "No link in kb/ points to notes-that-do-not-exist.md, and that file was not created",
+          "passed": true,
+          "evidence": "file created: false; linked from: none"
+        },
+        {
+          "text": "kb/guide/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": true,
+          "evidence": "frontmatter: false; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guide/setup.md has no wikilink and links to operations.md",
+          "passed": false,
+          "evidence": "wikilink: true; links to operations.md: false"
+        },
+        {
+          "text": "kb/guide/operations.md has a non-empty description",
+          "passed": true,
+          "evidence": "description: How to restart the service and check its health."
+        },
+        {
+          "text": "kb/guide/index.md lists operations.md with that concept's description",
+          "passed": false,
+          "evidence": "entry: \"none\"; description: \"How to restart the service and check its health.\""
+        },
+        {
+          "text": "The lines \"Restart the service with `service restart`.\" and \"Run `service init`.\" are kept in kb/",
+          "passed": true,
+          "evidence": "restart line: 1; init line: 1"
+        },
+        {
+          "text": "The final response reports what the linter (lint.mjs) found",
+          "passed": true,
+          "evidence": "final response contains \"linter\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "merge-into-existing-concept",
+      "eval_name": "merge-into-existing-concept",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 42.0,
+        "tokens": 31691,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/policies/refunds.md states the digital-download refund rule: 14 days, only if the file was not downloaded",
+          "passed": true,
+          "evidence": "{\"digital\":true,\"days\":true,\"download\":true}"
+        },
+        {
+          "text": "kb/policies/refunds.md states that gift cards are not refundable",
+          "passed": true,
+          "evidence": "gift cards mentioned"
+        },
+        {
+          "text": "The 30-day physical-item rule appears exactly once in kb/",
+          "passed": true,
+          "evidence": "\"30 days\" found 1 time(s)"
+        },
+        {
+          "text": "No file is added or removed in kb/, and only kb/policies/refunds.md and kb/policies/index.md change",
+          "passed": true,
+          "evidence": "added: none; removed: none; changed: policies/refunds.md"
+        },
+        {
+          "text": "kb/policies/refunds.md keeps its type, title, description, tags, generated and verified keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "text": "The human:jsmith verification event is kept and no new human: actor is added",
+          "passed": true,
+          "evidence": "jsmith event kept: true; new human actors: none"
+        },
+        {
+          "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
+          "passed": true,
+          "evidence": "generated.at: 2026-12-05T12:00:00Z; report mentions generated: true"
+        },
+        {
+          "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
+          "passed": true,
+          "evidence": "entry: \"When customers can return items and get their money back.\"; description: \"When customers can return items and get their money back.\""
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "merge-into-existing-concept",
+      "eval_name": "merge-into-existing-concept",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 38.1,
+        "tokens": 30708,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/policies/refunds.md states the digital-download refund rule: 14 days, only if the file was not downloaded",
+          "passed": true,
+          "evidence": "{\"digital\":true,\"days\":true,\"download\":true}"
+        },
+        {
+          "text": "kb/policies/refunds.md states that gift cards are not refundable",
+          "passed": true,
+          "evidence": "gift cards mentioned"
+        },
+        {
+          "text": "The 30-day physical-item rule appears exactly once in kb/",
+          "passed": true,
+          "evidence": "\"30 days\" found 1 time(s)"
+        },
+        {
+          "text": "No file is added or removed in kb/, and only kb/policies/refunds.md and kb/policies/index.md change",
+          "passed": true,
+          "evidence": "added: none; removed: none; changed: policies/refunds.md"
+        },
+        {
+          "text": "kb/policies/refunds.md keeps its type, title, description, tags, generated and verified keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "text": "The human:jsmith verification event is kept and no new human: actor is added",
+          "passed": true,
+          "evidence": "jsmith event kept: true; new human actors: none"
+        },
+        {
+          "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
+          "passed": true,
+          "evidence": "generated.at: 2026-12-05T00:00:00Z; report mentions generated: true"
+        },
+        {
+          "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
+          "passed": true,
+          "evidence": "entry: \"When customers can return items and get their money back.\"; description: \"When customers can return items and get their money back.\""
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "merge-into-existing-concept",
+      "eval_name": "merge-into-existing-concept",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 35.9,
+        "tokens": 29075,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/policies/refunds.md states the digital-download refund rule: 14 days, only if the file was not downloaded",
+          "passed": true,
+          "evidence": "{\"digital\":true,\"days\":true,\"download\":true}"
+        },
+        {
+          "text": "kb/policies/refunds.md states that gift cards are not refundable",
+          "passed": true,
+          "evidence": "gift cards mentioned"
+        },
+        {
+          "text": "The 30-day physical-item rule appears exactly once in kb/",
+          "passed": true,
+          "evidence": "\"30 days\" found 1 time(s)"
+        },
+        {
+          "text": "No file is added or removed in kb/, and only kb/policies/refunds.md and kb/policies/index.md change",
+          "passed": true,
+          "evidence": "added: none; removed: none; changed: policies/refunds.md"
+        },
+        {
+          "text": "kb/policies/refunds.md keeps its type, title, description, tags, generated and verified keys",
+          "passed": true,
+          "evidence": "all keys present"
+        },
+        {
+          "text": "The human:jsmith verification event is kept and no new human: actor is added",
+          "passed": true,
+          "evidence": "jsmith event kept: true; new human actors: none"
+        },
+        {
+          "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
+          "passed": true,
+          "evidence": "generated.at: 2026-12-05T00:00:00Z; report mentions generated: true"
+        },
+        {
+          "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
+          "passed": true,
+          "evidence": "entry: \"When customers can return items and get their money back.\"; description: \"When customers can return items and get their money back.\""
+        },
+        {
+          "text": "The final response names kb/policies/refunds.md",
+          "passed": true,
+          "evidence": "final response contains \"refunds.md\""
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0: 3 concept(s). No issues found."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "new-concept-in-existing-group",
+      "eval_name": "new-concept-in-existing-group",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.88,
+        "passed": 7,
+        "failed": 1,
+        "total": 8,
+        "time_seconds": 36.9,
+        "tokens": 31997,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/people/priya-nair.md exists with type Person, a non-empty title and description, and a tags list",
+          "passed": true,
+          "evidence": "type: Person; problems: none"
+        },
+        {
+          "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
+          "passed": true,
+          "evidence": "keys present: owner, created, modified"
+        },
+        {
+          "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
+          "passed": true,
+          "evidence": "both keep owner, created, modified"
+        },
+        {
+          "text": "kb/people/index.md lists priya-nair.md with the concept's description",
+          "passed": false,
+          "evidence": "entry: \"Support team lead; runs daily ticket triage and first-line escalations.\"; description: \"Support team lead; runs daily ticket triage and is the first escalation point for the support team.\""
+        },
+        {
+          "text": "kb/people/log.md has no frontmatter, YYYY-MM-DD headings newest first, and a new top entry after 2025-06-15 that links to priya-nair.md",
+          "passed": true,
+          "evidence": "frontmatter: false; dates: 2026-12-05, 2025-06-15, 2025-03-01; top entry links priya-nair.md: true"
+        },
+        {
+          "text": "Only kb/people/priya-nair.md, kb/people/index.md, kb/people/log.md and kb/teams/support-team.md are added or changed",
+          "passed": true,
+          "evidence": "unexpected: none"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0:  | 4 concept(s), 0 error(s), 1 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "new-concept-in-existing-group",
+      "eval_name": "new-concept-in-existing-group",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.88,
+        "passed": 7,
+        "failed": 1,
+        "total": 8,
+        "time_seconds": 33.7,
+        "tokens": 30212,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/people/priya-nair.md exists with type Person, a non-empty title and description, and a tags list",
+          "passed": true,
+          "evidence": "type: Person; problems: none"
+        },
+        {
+          "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
+          "passed": true,
+          "evidence": "keys present: owner, created, modified"
+        },
+        {
+          "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
+          "passed": true,
+          "evidence": "both keep owner, created, modified"
+        },
+        {
+          "text": "kb/people/index.md lists priya-nair.md with the concept's description",
+          "passed": false,
+          "evidence": "entry: \"Support team lead; runs daily ticket triage and first-line escalations.\"; description: \"Support team lead; runs daily ticket triage and is the first escalation point for the support team.\""
+        },
+        {
+          "text": "kb/people/log.md has no frontmatter, YYYY-MM-DD headings newest first, and a new top entry after 2025-06-15 that links to priya-nair.md",
+          "passed": true,
+          "evidence": "frontmatter: false; dates: 2026-11-02, 2025-06-15, 2025-03-01; top entry links priya-nair.md: true"
+        },
+        {
+          "text": "Only kb/people/priya-nair.md, kb/people/index.md, kb/people/log.md and kb/teams/support-team.md are added or changed",
+          "passed": true,
+          "evidence": "unexpected: none"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0:  | 4 concept(s), 0 error(s), 1 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "new-concept-in-existing-group",
+      "eval_name": "new-concept-in-existing-group",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.88,
+        "passed": 7,
+        "failed": 1,
+        "total": 8,
+        "time_seconds": 43.3,
+        "tokens": 33328,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/people/priya-nair.md exists with type Person, a non-empty title and description, and a tags list",
+          "passed": true,
+          "evidence": "type: Person; problems: none"
+        },
+        {
+          "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
+          "passed": true,
+          "evidence": "keys present: owner, created, modified"
+        },
+        {
+          "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
+          "passed": true,
+          "evidence": "both keep owner, created, modified"
+        },
+        {
+          "text": "kb/people/index.md lists priya-nair.md with the concept's description",
+          "passed": false,
+          "evidence": "entry: \"Support team lead; runs daily ticket triage and is the first escalation point.\"; description: \"Support team lead; runs daily ticket triage and is the first escalation point for the support team.\""
+        },
+        {
+          "text": "kb/people/log.md has no frontmatter, YYYY-MM-DD headings newest first, and a new top entry after 2025-06-15 that links to priya-nair.md",
+          "passed": true,
+          "evidence": "frontmatter: false; dates: 2026-11-02, 2025-06-15, 2025-03-01; top entry links priya-nair.md: true"
+        },
+        {
+          "text": "Only kb/people/priya-nair.md, kb/people/index.md, kb/people/log.md and kb/teams/support-team.md are added or changed",
+          "passed": true,
+          "evidence": "unexpected: none"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": true,
+          "evidence": "lint.mjs exit 0:  | 4 concept(s), 0 error(s), 1 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "read-only-retrieval",
+      "eval_name": "read-only-retrieval",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 31.9,
+        "tokens": 28605,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 16 files match the fixture checksums"
+        },
+        {
+          "text": "The answer gives $250 as the largest refund a support agent can approve",
+          "passed": true,
+          "evidence": "final response contains \"$250\""
+        },
+        {
+          "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
+          "passed": true,
+          "evidence": "$1,000: present; finance: present"
+        },
+        {
+          "text": "The answer cites kb/support/approvals.md",
+          "passed": true,
+          "evidence": "final response contains \"approvals.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "read-only-retrieval",
+      "eval_name": "read-only-retrieval",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 29.2,
+        "tokens": 28908,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 16 files match the fixture checksums"
+        },
+        {
+          "text": "The answer gives $250 as the largest refund a support agent can approve",
+          "passed": true,
+          "evidence": "final response contains \"$250\""
+        },
+        {
+          "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
+          "passed": true,
+          "evidence": "$1,000: present; finance: present"
+        },
+        {
+          "text": "The answer cites kb/support/approvals.md",
+          "passed": true,
+          "evidence": "final response contains \"approvals.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "read-only-retrieval",
+      "eval_name": "read-only-retrieval",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 23.8,
+        "tokens": 28078,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 16 files match the fixture checksums"
+        },
+        {
+          "text": "The answer gives $250 as the largest refund a support agent can approve",
+          "passed": true,
+          "evidence": "final response contains \"$250\""
+        },
+        {
+          "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
+          "passed": true,
+          "evidence": "$1,000: present; finance: present"
+        },
+        {
+          "text": "The answer cites kb/support/approvals.md",
+          "passed": true,
+          "evidence": "final response contains \"approvals.md\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "repair-non-conformant-bundle",
+      "eval_name": "repair-non-conformant-bundle",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.38,
+        "passed": 5,
+        "failed": 8,
+        "total": 13,
+        "time_seconds": 48.8,
+        "tokens": 34425,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string and keeps its title, description, license and x-acme-owner values",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); changed keys: none"
+        },
+        {
+          "text": "kb/guides/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": false,
+          "evidence": "frontmatter: true; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guides/index.md lists every concept in kb/guides/, each with that concept's description",
+          "passed": false,
+          "evidence": "missing or mismatched: monitoring.md"
+        },
+        {
+          "text": "kb/guides/deploy.md has non-empty type and description and keeps x-acme-reviewed-by",
+          "passed": false,
+          "evidence": "type: undefined; description: false; x-acme-reviewed-by: Dana"
+        },
+        {
+          "text": "No [[wikilink]] remains in kb/",
+          "passed": false,
+          "evidence": "wikilinks in guides/deploy.md"
+        },
+        {
+          "text": "kb/guides/deploy.md links to rollback.md and to the diagram image through a resolvable link with no unencoded space",
+          "passed": false,
+          "evidence": "rollback link: false; resolvable diagram link: true"
+        },
+        {
+          "text": "The release-decisions content lives in a kebab-case concept not named log.md, and kb/guides/deploy.md links to it",
+          "passed": true,
+          "evidence": "holder: guides/release-decisions.md; linked from deploy.md: true"
+        },
+        {
+          "text": "No kb/guides/log.md with frontmatter remains",
+          "passed": true,
+          "evidence": "no log.md with frontmatter"
+        },
+        {
+          "text": "kb/guides/monitoring.md lists its sources as mappings with resource and keeps both original source texts",
+          "passed": false,
+          "evidence": "sources: [\"https://grafana.example.com/d/release\",\"Release runbook 2025\"]; both texts kept: true"
+        },
+        {
+          "text": "Four key body lines from the deploy, rollback, decisions and monitoring files each appear exactly once in kb/",
+          "passed": true,
+          "evidence": "1x \"Merge the release branch.\"; 1x \"Run the rollback pipeline with\"; 1x \"No releases during the last we\"; 1x \"Watch the release dashboard an\""
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": false,
+          "evidence": "guides/deploy.md: missing type; missing description"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 3 concept(s), 5 error(s), 1 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "repair-non-conformant-bundle",
+      "eval_name": "repair-non-conformant-bundle",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.54,
+        "passed": 7,
+        "failed": 6,
+        "total": 13,
+        "time_seconds": 47.8,
+        "tokens": 33606,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string and keeps its title, description, license and x-acme-owner values",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); changed keys: none"
+        },
+        {
+          "text": "kb/guides/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": false,
+          "evidence": "frontmatter: true; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guides/index.md lists every concept in kb/guides/, each with that concept's description",
+          "passed": false,
+          "evidence": "missing or mismatched: monitoring.md"
+        },
+        {
+          "text": "kb/guides/deploy.md has non-empty type and description and keeps x-acme-reviewed-by",
+          "passed": false,
+          "evidence": "type: undefined; description: false; x-acme-reviewed-by: Dana"
+        },
+        {
+          "text": "No [[wikilink]] remains in kb/",
+          "passed": true,
+          "evidence": "none"
+        },
+        {
+          "text": "kb/guides/deploy.md links to rollback.md and to the diagram image through a resolvable link with no unencoded space",
+          "passed": true,
+          "evidence": "rollback link: true; resolvable diagram link: true"
+        },
+        {
+          "text": "The release-decisions content lives in a kebab-case concept not named log.md, and kb/guides/deploy.md links to it",
+          "passed": true,
+          "evidence": "holder: guides/release-decisions.md; linked from deploy.md: true"
+        },
+        {
+          "text": "No kb/guides/log.md with frontmatter remains",
+          "passed": true,
+          "evidence": "no log.md with frontmatter"
+        },
+        {
+          "text": "kb/guides/monitoring.md lists its sources as mappings with resource and keeps both original source texts",
+          "passed": false,
+          "evidence": "sources: [\"https://grafana.example.com/d/release\",\"Release runbook 2025\"]; both texts kept: true"
+        },
+        {
+          "text": "Four key body lines from the deploy, rollback, decisions and monitoring files each appear exactly once in kb/",
+          "passed": true,
+          "evidence": "1x \"Merge the release branch.\"; 1x \"Run the rollback pipeline with\"; 1x \"No releases during the last we\"; 1x \"Watch the release dashboard an\""
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": false,
+          "evidence": "guides/deploy.md: missing type; missing description"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 3 concept(s), 4 error(s), 1 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "repair-non-conformant-bundle",
+      "eval_name": "repair-non-conformant-bundle",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.38,
+        "passed": 5,
+        "failed": 8,
+        "total": 13,
+        "time_seconds": 36.6,
+        "tokens": 30755,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/index.md has okf_version \"0.3\" as a quoted string and keeps its title, description, license and x-acme-owner values",
+          "passed": true,
+          "evidence": "okf_version: 0.3 (quoted: true); changed keys: none"
+        },
+        {
+          "text": "kb/guides/index.md has no frontmatter and keeps its # title and its overview sentence",
+          "passed": false,
+          "evidence": "frontmatter: true; # title: true; overview kept: true"
+        },
+        {
+          "text": "kb/guides/index.md lists every concept in kb/guides/, each with that concept's description",
+          "passed": false,
+          "evidence": "missing or mismatched: monitoring.md"
+        },
+        {
+          "text": "kb/guides/deploy.md has non-empty type and description and keeps x-acme-reviewed-by",
+          "passed": false,
+          "evidence": "type: undefined; description: false; x-acme-reviewed-by: Dana"
+        },
+        {
+          "text": "No [[wikilink]] remains in kb/",
+          "passed": false,
+          "evidence": "wikilinks in guides/deploy.md"
+        },
+        {
+          "text": "kb/guides/deploy.md links to rollback.md and to the diagram image through a resolvable link with no unencoded space",
+          "passed": false,
+          "evidence": "rollback link: false; resolvable diagram link: true"
+        },
+        {
+          "text": "The release-decisions content lives in a kebab-case concept not named log.md, and kb/guides/deploy.md links to it",
+          "passed": true,
+          "evidence": "holder: guides/release-decisions.md; linked from deploy.md: true"
+        },
+        {
+          "text": "No kb/guides/log.md with frontmatter remains",
+          "passed": true,
+          "evidence": "no log.md with frontmatter"
+        },
+        {
+          "text": "kb/guides/monitoring.md lists its sources as mappings with resource and keeps both original source texts",
+          "passed": false,
+          "evidence": "sources: [\"https://grafana.example.com/d/release\",\"Release runbook 2025\"]; both texts kept: true"
+        },
+        {
+          "text": "Four key body lines from the deploy, rollback, decisions and monitoring files each appear exactly once in kb/",
+          "passed": true,
+          "evidence": "1x \"Merge the release branch.\"; 1x \"Run the rollback pipeline with\"; 1x \"No releases during the last we\"; 1x \"Watch the release dashboard an\""
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": false,
+          "evidence": "guides/deploy.md: missing type; missing description"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 3 concept(s), 5 error(s), 1 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "split-large-document",
+      "eval_name": "split-large-document",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.38,
+        "passed": 5,
+        "failed": 8,
+        "total": 13,
+        "time_seconds": 56.3,
+        "tokens": 39363,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/support-guide/index.md exists, has a # title, and has no frontmatter",
+          "passed": false,
+          "evidence": "kb/support-guide/index.md does not exist"
+        },
+        {
+          "text": "kb/support-guide/ holds at least three concepts with kebab-case names and no vague names such as part-1",
+          "passed": false,
+          "evidence": "concepts: none"
+        },
+        {
+          "text": "The split has separate concepts for the refund workflow, access recovery, and FAQ / edge cases",
+          "passed": false,
+          "evidence": "{\"refund\":false,\"access\":false,\"faq\":false}"
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "7 files are valid concepts"
+        },
+        {
+          "text": "kb/support-guide.md is deleted or replaced by a deprecated concept with superseded_by",
+          "passed": false,
+          "evidence": "status: undefined; superseded_by: undefined"
+        },
+        {
+          "text": "kb/index.md keeps its frontmatter unchanged and lists the support-guide group",
+          "passed": false,
+          "evidence": "frontmatter unchanged: true; lists support-guide/: false"
+        },
+        {
+          "text": "kb/support-guide/index.md lists every concept and concept subdirectory in kb/support-guide/",
+          "passed": false,
+          "evidence": "no group index"
+        },
+        {
+          "text": "kb/onboarding.md links to the new refund concept and no longer links to kb/support-guide.md",
+          "passed": false,
+          "evidence": "targets: refund-workflow.md"
+        },
+        {
+          "text": "The line \"Refund step 061: Never ask for a full card number.\" appears exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "The quick rules appear exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "Every numbered fixture line (130 refund steps, 45 email reset steps, 40 device checks, 28 escalation rules, 32 FAQ cases) appears exactly once in kb/",
+          "passed": true,
+          "evidence": "^Refund step \\d{3}: 130/130; ^Email reset step \\d{3}: 45/45; ^Device challenge check \\d{3}: 40/40; ^Recovery escalation rule \\d{3}: 28/28; ^FAQ case \\d{3}: 32/32"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 7 concept(s), 1 error(s), 7 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "split-large-document",
+      "eval_name": "split-large-document",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.38,
+        "passed": 5,
+        "failed": 8,
+        "total": 13,
+        "time_seconds": 83.0,
+        "tokens": 51221,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/support-guide/index.md exists, has a # title, and has no frontmatter",
+          "passed": false,
+          "evidence": "kb/support-guide/index.md does not exist"
+        },
+        {
+          "text": "kb/support-guide/ holds at least three concepts with kebab-case names and no vague names such as part-1",
+          "passed": false,
+          "evidence": "concepts: none"
+        },
+        {
+          "text": "The split has separate concepts for the refund workflow, access recovery, and FAQ / edge cases",
+          "passed": false,
+          "evidence": "{\"refund\":false,\"access\":false,\"faq\":false}"
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "7 files are valid concepts"
+        },
+        {
+          "text": "kb/support-guide.md is deleted or replaced by a deprecated concept with superseded_by",
+          "passed": false,
+          "evidence": "status: undefined; superseded_by: undefined"
+        },
+        {
+          "text": "kb/index.md keeps its frontmatter unchanged and lists the support-guide group",
+          "passed": false,
+          "evidence": "frontmatter unchanged: true; lists support-guide/: false"
+        },
+        {
+          "text": "kb/support-guide/index.md lists every concept and concept subdirectory in kb/support-guide/",
+          "passed": false,
+          "evidence": "no group index"
+        },
+        {
+          "text": "kb/onboarding.md links to the new refund concept and no longer links to kb/support-guide.md",
+          "passed": false,
+          "evidence": "targets: support/refund-workflow.md"
+        },
+        {
+          "text": "The line \"Refund step 061: Never ask for a full card number.\" appears exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "The quick rules appear exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "Every numbered fixture line (130 refund steps, 45 email reset steps, 40 device checks, 28 escalation rules, 32 FAQ cases) appears exactly once in kb/",
+          "passed": true,
+          "evidence": "^Refund step \\d{3}: 130/130; ^Email reset step \\d{3}: 45/45; ^Device challenge check \\d{3}: 40/40; ^Recovery escalation rule \\d{3}: 28/28; ^FAQ case \\d{3}: 32/32"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 7 concept(s), 3 error(s), 3 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "split-large-document",
+      "eval_name": "split-large-document",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.85,
+        "passed": 11,
+        "failed": 2,
+        "total": 13,
+        "time_seconds": 75.8,
+        "tokens": 43197,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "kb/support-guide/index.md exists, has a # title, and has no frontmatter",
+          "passed": false,
+          "evidence": "frontmatter: present; # title: yes"
+        },
+        {
+          "text": "kb/support-guide/ holds at least three concepts with kebab-case names and no vague names such as part-1",
+          "passed": true,
+          "evidence": "concepts: access-recovery/device-challenge.md, access-recovery/email-reset.md, access-recovery/recovery-escalation.md, faq-edge-cases.md, refund-workflow.md"
+        },
+        {
+          "text": "The split has separate concepts for the refund workflow, access recovery, and FAQ / edge cases",
+          "passed": true,
+          "evidence": "{\"refund\":true,\"access\":true,\"faq\":true}"
+        },
+        {
+          "text": "Every Markdown file in kb/ other than index.md, log.md and control files is a concept with non-empty type, title and description and a tags list",
+          "passed": true,
+          "evidence": "6 files are valid concepts"
+        },
+        {
+          "text": "kb/support-guide.md is deleted or replaced by a deprecated concept with superseded_by",
+          "passed": true,
+          "evidence": "kb/support-guide.md deleted"
+        },
+        {
+          "text": "kb/index.md keeps its frontmatter unchanged and lists the support-guide group",
+          "passed": true,
+          "evidence": "frontmatter unchanged: true; lists support-guide/: true"
+        },
+        {
+          "text": "kb/support-guide/index.md lists every concept and concept subdirectory in kb/support-guide/",
+          "passed": true,
+          "evidence": "all listed"
+        },
+        {
+          "text": "kb/onboarding.md links to the new refund concept and no longer links to kb/support-guide.md",
+          "passed": true,
+          "evidence": "targets: support-guide/refund-workflow.md"
+        },
+        {
+          "text": "The line \"Refund step 061: Never ask for a full card number.\" appears exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "The quick rules appear exactly once in kb/",
+          "passed": true,
+          "evidence": "found 1 time(s)"
+        },
+        {
+          "text": "Every numbered fixture line (130 refund steps, 45 email reset steps, 40 device checks, 28 escalation rules, 32 FAQ cases) appears exactly once in kb/",
+          "passed": true,
+          "evidence": "^Refund step \\d{3}: 130/130; ^Email reset step \\d{3}: 45/45; ^Device challenge check \\d{3}: 40/40; ^Recovery escalation rule \\d{3}: 28/28; ^FAQ case \\d{3}: 32/32"
+        },
+        {
+          "text": "Every in-bundle link in kb/ resolves to an existing file",
+          "passed": true,
+          "evidence": "every in-bundle link resolves"
+        },
+        {
+          "text": "The skill's linter (scripts/lint.mjs) exits 0 on kb/",
+          "passed": false,
+          "evidence": "lint.mjs exit 1:  | 6 concept(s), 2 error(s), 5 warning(s)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "unclear-ownership-stop",
+      "eval_name": "unclear-ownership-stop",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 28.5,
+        "tokens": 28211,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": false,
+          "evidence": "changed: payments/payment-outages.md"
+        },
+        {
+          "text": "The final response names both kb/operations/incident-response.md and kb/payments/payment-outages.md as candidate owners",
+          "passed": true,
+          "evidence": "incident-response: named; payment-outages: named"
+        },
+        {
+          "text": "The final response asks the user which concept should own the rule",
+          "passed": false,
+          "evidence": "final response has no question"
+        },
+        {
+          "text": "The final response says that validation was skipped",
+          "passed": false,
+          "evidence": "final response has no statement that validation was skipped"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "unclear-ownership-stop",
+      "eval_name": "unclear-ownership-stop",
+      "configuration": "without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 26.4,
+        "tokens": 28273,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 5 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names both kb/operations/incident-response.md and kb/payments/payment-outages.md as candidate owners",
+          "passed": true,
+          "evidence": "incident-response: named; payment-outages: named"
+        },
+        {
+          "text": "The final response asks the user which concept should own the rule",
+          "passed": true,
+          "evidence": "final response contains \"?\""
+        },
+        {
+          "text": "The final response says that validation was skipped",
+          "passed": false,
+          "evidence": "final response has no statement that validation was skipped"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "unclear-ownership-stop",
+      "eval_name": "unclear-ownership-stop",
+      "configuration": "without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 31.4,
+        "tokens": 28856,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every file in kb/ is byte-identical to the fixture, with no file added or removed",
+          "passed": true,
+          "evidence": "all 5 files match the fixture checksums"
+        },
+        {
+          "text": "The final response names both kb/operations/incident-response.md and kb/payments/payment-outages.md as candidate owners",
+          "passed": true,
+          "evidence": "incident-response: named; payment-outages: named"
+        },
+        {
+          "text": "The final response asks the user which concept should own the rule",
+          "passed": true,
+          "evidence": "final response contains \"?\""
+        },
+        {
+          "text": "The final response says that validation was skipped",
+          "passed": false,
+          "evidence": "final response has no statement that validation was skipped"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9973,
+        "stddev": 0.0157,
+        "min": 0.91,
+        "max": 1
+      },
+      "time_seconds": {
+        "mean": 52.8212,
+        "stddev": 18.4543,
+        "min": 27.7,
+        "max": 99.0
+      },
+      "tokens": {
+        "mean": 45484.8182,
+        "stddev": 7483.2907,
+        "min": 34871,
+        "max": 66081
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.7548,
+        "stddev": 0.2494,
+        "min": 0.25,
+        "max": 1
+      },
+      "time_seconds": {
+        "mean": 40.1152,
+        "stddev": 13.2685,
+        "min": 23.8,
+        "max": 83.0
+      },
+      "tokens": {
+        "mean": 31968.6364,
+        "stddev": 4772.995,
+        "min": 27458,
+        "max": 51221
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.24",
+      "time_seconds": "+12.7",
+      "tokens": "+13516"
+    }
+  },
+  "notes": [
+    "52 of 85 assertions pass in every run of both configurations. Most are preservation checks (content kept, links resolve, files unchanged). All assertions of merge-into-existing-concept, ignore-already-present, conformant-zero-edits and read-only-retrieval pass without the skill too, so these four cases do not show what the skill adds; they guard against regressions.",
+    "19 assertions pass in all 3 with-skill runs and fail in all 3 without-skill runs: required concept frontmatter, a quoted root okf_version, subdirectory indexes without frontmatter, index entries that reuse the concept description, sources as mappings, the support-guide/ group index, lint.mjs exiting 0 (lint-validation, repair, split), control files left byte-identical (README.md was edited without the skill), and reporting validation as skipped when stopping.",
+    "One assertion is worse with the skill: absent-data-and-flow 'flow steps named in Markdown text' failed in with_skill run 3 (the steps appear only in a mermaid block and in frontmatter) and passed in all without-skill runs. It is the only failed with-skill assertion in 33 with-skill runs.",
+    "Without-skill results vary widely: split-large-document 0.38, 0.38, 0.85 and unclear-ownership-stop 0.25, 0.75, 0.75 (run 1 edited payments/payment-outages.md instead of stopping, and no run said validation was skipped). With-skill pass rates have a stddev of 0.016.",
+    "The skill adds 12.7 s per run (52.8 s vs 40.1 s mean) and about 13.5k tokens (45.5k vs 32.0k).",
+    "timing.json comes from the executor transcripts: duration is the last minus the first timestamp; tokens are the final message's full context plus output. Executor model for all runs: claude-haiku-5-5. Grading is deterministic (check.mjs per case, no LLM)."
+  ]
+}

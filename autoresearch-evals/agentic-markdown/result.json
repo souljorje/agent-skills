@@ -1,366 +1,102 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "skill": "agentic-markdown",
   "skill_path": "skills/agentic-markdown/SKILL.md",
   "skill_version_tested": "3.0.0",
   "updated_at": "2026-12-05",
-  "latest_average": 7.51,
-  "results": {
-    "instruction_clarity": {
-      "score": 7.51,
-      "pass": true
+  "grading": "deterministic",
+  "executor_model": "claude-haiku-5-5",
+  "runs_per_configuration": 3,
+  "configurations": {
+    "with_skill": {
+      "pass_rate_mean": 0.9973,
+      "pass_rate_stddev": 0.0157
     },
-    "script_tool_success": {
-      "score": 1.0,
-      "pass": true
-    },
-    "output_completeness": {
-      "score": 98.5,
-      "pass": true
-    },
-    "mode_coverage": {
-      "score": 1.0,
-      "pass": true
-    },
-    "blocking_issues": {
-      "score": 29,
-      "pass": false
-    },
-    "brief_specific_leakage": {
-      "score": 0,
-      "pass": true
+    "without_skill": {
+      "pass_rate_mean": 0.7548,
+      "pass_rate_stddev": 0.2494
     }
   },
-  "briefs": {
-    "split-large-document": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 7.93,
-          "pass": true
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 2,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
+  "delta_pass_rate": 0.2425,
+  "gate": {
+    "min_pass_rate": 0.9,
+    "min_passing_runs": 2,
+    "pass": true
+  },
+  "clarity_mean": 7.61,
+  "cases": {
+    "absent-data-and-flow": {
+      "passing_runs": {
+        "with_skill": 2,
+        "without_skill": 0
       },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
-    },
-    "merge-into-existing-concept": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 7.36,
-          "pass": false
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 4,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
+      "failed_assertions": [
+        {
+          "text": "The API gateway, quote builder, discount resolver and Rate Service are all named in Markdown text outside code blocks",
+          "runs": 1,
+          "cause": "skill"
         }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
-    },
-    "ignore-already-present": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 7.5,
-          "pass": true
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 3,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
-    },
-    "new-concept-in-existing-group": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 7.93,
-          "pass": true
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 2,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
-    },
-    "unclear-ownership-stop": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 7.36,
-          "pass": false
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 2,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
-    },
-    "control-files-untouched": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 7.36,
-          "pass": false
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 1,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
-    },
-    "repair-non-conformant-bundle": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 7.36,
-          "pass": false
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 2,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
+      ]
     },
     "conformant-zero-edits": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 7.64,
-          "pass": true
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 2,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 3
+      }
     },
-    "read-only-retrieval": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 8.07,
-          "pass": true
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 2,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
+    "control-files-untouched": {
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 0
+      }
     },
-    "absent-data-and-flow": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 6.79,
-          "pass": false
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 100,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 6,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (100% expected items, checker exit 0)."
+    "ignore-already-present": {
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 3
+      }
     },
     "lint-validation": {
-      "status": "pass",
-      "results": {
-        "instruction_clarity": {
-          "score": 7.36,
-          "pass": false
-        },
-        "script_tool_success": {
-          "score": 1.0,
-          "pass": true
-        },
-        "output_completeness": {
-          "score": 83,
-          "pass": true
-        },
-        "mode_coverage": {
-          "score": 1.0,
-          "pass": true
-        },
-        "blocking_issues": {
-          "score": 3,
-          "pass": false
-        },
-        "brief_specific_leakage": {
-          "score": 0,
-          "pass": true
-        }
-      },
-      "notes": "claude-haiku-5-5 executor. Gate: like-for-like Haiku baseline = 2.1.0 skill with its 11 v2 briefs, average clarity 7.39. Outcome pass (83% expected items, checker exit 0)."
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 0
+      }
+    },
+    "merge-into-existing-concept": {
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 3
+      }
+    },
+    "new-concept-in-existing-group": {
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 0
+      }
+    },
+    "read-only-retrieval": {
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 3
+      }
+    },
+    "repair-non-conformant-bundle": {
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 0
+      }
+    },
+    "split-large-document": {
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 0
+      }
+    },
+    "unclear-ownership-stop": {
+      "passing_runs": {
+        "with_skill": 3,
+        "without_skill": 0
+      }
     }
   }
 }
