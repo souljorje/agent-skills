@@ -344,3 +344,35 @@ export function reportHas(ctx, regex, label) {
   const m = ctx.report.match(regex);
   return [Boolean(m), m ? `final response contains "${m[0]}"` : `final response has no ${label}`];
 }
+
+// ------------------------------------------------------------------ report sentences
+
+/** Split a report into sentences (also at line breaks and list items). Each keeps its end mark. */
+export function sentences(text) {
+  return String(text ?? "")
+    .replace(/`([^`]*)`/g, "$1")
+    .split(/\n+|(?<=[.!?])\s+/)
+    .map((s) => s.replace(/^\s*([-*+]|\d+[.)])\s+/, "").trim())
+    .filter(Boolean);
+}
+
+/** First sentence that matches every regex, or null. */
+export function sentenceWith(text, ...regexes) {
+  return sentences(text).find((s) => regexes.every((re) => re.test(s))) ?? null;
+}
+
+/** [passed, evidence] for "some sentence matches all regexes". */
+export function reportSentence(ctx, label, ...regexes) {
+  const s = sentenceWith(ctx.report, ...regexes);
+  return [Boolean(s), s ? `final response: "${s.slice(0, 160)}"` : `final response has no sentence with ${label}`];
+}
+
+const NEGATION = /\b(no|not|nothing|none|zero|without|never|didn't|did not|wasn't|was not|weren't|were not)\b|n't\b/i;
+const EDIT_VERB = /\b(fixed|updated|edited|renamed|added|removed|deleted|created|modified|rewrote|rewritten|changed|merged|moved|converted|split)\b/i;
+
+const CONDITIONAL = /\b(if|would|will|could|should|can|may|might|want|wants|wanted|unless|tell me|let me know)\b|\?\s*$/i;
+
+/** Sentences that claim an edit: an edit verb, no negation, and not a conditional, offer, or question. */
+export function claimedEdits(text) {
+  return sentences(text).filter((s) => EDIT_VERB.test(s) && !NEGATION.test(s) && !CONDITIONAL.test(s));
+}

@@ -10,14 +10,18 @@
 //   - selfTest.expect "unchanged": every grader must pass on the untouched fixture
 //     (with selfTest.report as the final response), and at least one must fail
 //     after one fixture file is changed.
-// Each grader file must have a check and each check a grader file. Temporary
-// directories are removed. Exit 0 only when every case passes.
+// When check.mjs exports reportTests ({ graders, good, bad: [{ report, fail }] }),
+// the report assertions are also tested on the untouched fixture: every listed
+// grader must pass with each good report (good may be a list), and each bad report must make every
+// grader in its fail list fail. Each grader file must have a check and each
+// check a grader file. Temporary directories are removed. Exit 0 only when
+// every case passes.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { grade } from "./grading.mjs";
+import { grade, graderSentences } from "./grading.mjs";
 
 const evalDir = path.resolve(process.argv[2] ?? ".");
 const cases = fs
@@ -74,6 +78,29 @@ for (const name of cases) {
       if (g1.summary.failed) detail += `; failing: ${g1.expectations.filter((e) => !e.passed).map((e) => `${e.text} [${e.evidence}]`).join(" | ")}`;
     } else {
       detail = "check.mjs exports no selfTest.expect of 'change' or 'unchanged'";
+    }
+    const rt = mod.reportTests;
+    if (ok && rt) {
+      const files = graderSentences(caseDir).map((x) => x.file);
+      const byText = (g) => Object.fromEntries(g.expectations.map((e, i) => [files[i], e]));
+      const goodFails = [];
+      for (const [i, report] of (Array.isArray(rt.good) ? rt.good : [rt.good]).entries()) {
+        const goodRun = freshRun(caseDir, report);
+        tmp.push(goodRun);
+        const good = byText(grade(caseDir, goodRun, mod.checks, { write: false }));
+        for (const k of rt.graders) if (!good[k]?.passed) goodFails.push(`good report ${i + 1}: ${k}`);
+      }
+      const badMisses = [];
+      for (const [i, b] of rt.bad.entries()) {
+        const run = freshRun(caseDir, b.report);
+        tmp.push(run);
+        const res = byText(grade(caseDir, run, mod.checks, { write: false }));
+        for (const k of b.fail) if (res[k]?.passed !== false) badMisses.push(`bad report ${i + 1} passes ${k}`);
+      }
+      ok = goodFails.length === 0 && badMisses.length === 0;
+      detail += `; report tests: ${(Array.isArray(rt.good) ? rt.good : [rt.good]).length} good report(s) pass: ${goodFails.length === 0}, ${rt.bad.length} bad report(s) fail as required: ${badMisses.length === 0}`;
+      if (goodFails.length) detail += `; failing on good reports: ${goodFails.join(", ")}`;
+      if (badMisses.length) detail += `; ${badMisses.join(", ")}`;
     }
   } catch (err) {
     detail = `error: ${err.message}`;
