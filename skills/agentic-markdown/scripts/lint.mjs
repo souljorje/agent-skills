@@ -20,7 +20,8 @@
  *                   parses as a YAML mapping with no duplicate keys
  *   concept         every concept (a non-reserved .md file whose frontmatter has a
  *                   non-empty `type`) has non-empty string `type`, `title`,
- *                   `description`, and a non-empty `tags` list; `sources` entries are
+ *                   `description`, and a `tags` key whose value is a list (may be
+ *                   empty); `sources` entries are
  *                   mappings with `resource`; top `#` heading matches `title` (warn)
  *   not-a-concept   (warn) a .md file without `type` that is not reserved and not a
  *                   control file
@@ -536,8 +537,8 @@ for (const file of files.filter((f) => f.endsWith(".md"))) {
       addIssue("error", "concept", file, 1, `Concept needs a non-empty string \`${key}\`.`);
     }
   }
-  if (!Array.isArray(fm.tags) || fm.tags.length === 0) {
-    addIssue("error", "concept", file, 1, "Concept needs `tags` as a list with at least one item.");
+  if (!Array.isArray(fm.tags)) {
+    addIssue("error", "concept", file, 1, "Concept needs a `tags` key whose value is a list (`tags: []` is valid).");
   }
   if (fm.sources !== undefined && fm.sources !== null) {
     const list = Array.isArray(fm.sources) ? fm.sources : [fm.sources];

@@ -27,7 +27,7 @@ To gate a docs build in CI, fail the step on a non-zero exit, for example in Git
 ## Frontmatter
 
 - every frontmatter block starts with a line that is exactly `---`, ends at the next `---` line, and parses as a YAML mapping
-- every concept has non-empty `type`, `title`, `description`, and `tags` (a list with at least one item)
+- every concept has non-empty `type`, `title`, and `description`, and a `tags` key whose value is a list (`tags: []` is valid)
 - `type` reuses an existing type of the bundle when one fits
 - no frontmatter block has duplicate keys
 - text values that look like numbers or booleans are quoted; timestamps follow the form that the bundle already uses (quoted in a new bundle)

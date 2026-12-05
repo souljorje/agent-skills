@@ -13,7 +13,7 @@ Organize Markdown knowledge so that humans and agents find what they need withou
 ## Terms
 
 - **bundle**: a directory tree of knowledge. Its top directory is the **bundle root**.
-- **concept**: one Markdown file with frontmatter that has a non-empty `type` (the OKF test). One concept covers one subject. This skill also requires `title`, `description`, and `tags` (see **Concept Document**).
+- **concept**: one Markdown file with frontmatter that has a non-empty `type` (the OKF test). One concept covers one subject. This skill also requires `title`, `description`, and the `tags` key (see **Concept Document**).
 - **index file**: `index.md`. It lists the contents of its directory. It is never a concept.
 - **log file**: `log.md`. It records the history of changes in its directory. It is never a concept.
 - **directory**: a group of related concepts. The directory tree is the only parent/child structure.
@@ -67,7 +67,7 @@ Required frontmatter (this skill requires all four, OKF requires only `type`):
 - `type`: a short name for the kind of concept, for example `Playbook`, `Reference`, `Policy`, `Person`, `Meeting`, `Glossary`. Reuse a type that the bundle already uses before you make a new one. In a bundle without types, pick the plainest name for what the document is.
 - `title`: the human-readable subject.
 - `description`: one navigational sentence that tells what the concept contains, why it matters, or when to read it.
-- `tags`: a YAML list with at least one short retrieval term. An empty list counts as missing.
+- `tags`: a YAML list of short retrieval terms. The key is required; an empty list (`tags: []`) is valid when no term fits.
 
 If an existing concept lacks a required field, fill it from that concept's own content: for `description`, one sentence that says what the body covers, with no facts that the body does not state; for `type`, a type that the bundle already uses for similar concepts, or else a short name for the kind of document. Never invent facts. Fill an extension key (for example `owner`) only with a value that you know (from the user or the bundle); otherwise leave it out.
 
