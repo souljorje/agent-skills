@@ -177,7 +177,7 @@ Read a file that no index or link reaches only when the user names it.
 
 ## Validation
 
-Read and apply [validation checklist](./references/validation-checklist.md). This is the required final pass after every create, update, or split. Do not finish without it.
+Read and apply [validation checklist](./references/validation-checklist.md), including its linter run (`scripts/lint.mjs`). This is the required final pass after every create, update, or split. Do not finish without it.
 
 ## Writing
 

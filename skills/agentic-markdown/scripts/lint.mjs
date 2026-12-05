@@ -1,37 +1,44 @@
 #!/usr/bin/env node
 /**
- * agentic-markdown linter — structural validation for a Markdown context tree.
+ * agentic-markdown linter: structural validation for an OKF v0.3 knowledge bundle.
  *
- * No dependencies, location-agnostic: run it from anywhere and pass the wiki to
- * check. It mechanizes the structural half of the validation checklist; meaning
- * (contradictions, stale claims, duplicated facts) still needs a human/agent read.
+ * No dependencies, location-agnostic: run it from anywhere and pass the bundle
+ * root. It mechanizes the structural half of the validation checklist; meaning
+ * (duplicated facts, contradictions, stale claims) still needs a human or agent read.
  *
  * Usage:
- *   node lint.mjs [root-entrypoint] [--check-unreferenced] [--check-all-entrypoints]
+ *   node lint.mjs [bundle-root]
  *   node lint.mjs --help
  *
- *   root-entrypoint           Root of the wiki to check (default: ./index.md). The
- *                             script scans that file's directory recursively.
- *   --check-unreferenced      Also warn about .md files with no inbound links.
- *   --check-all-entrypoints   Validate every .md file, not only those reachable
- *                             from the root via Source: links.
+ *   bundle-root   Top directory of the bundle (default: current directory).
+ *                 A path to the root index.md is also accepted.
  *
- * Exit code is non-zero when any error-level issue is found (warnings do not fail).
+ * Exit code: 0 = no errors (warnings allowed), 1 = errors found, 2 = bad usage.
  *
- * Checks:
- *   frontmatter           required `title` + `tags` (list; may be empty), exactly one
- *                         top-level `#`, title vs heading match (warn). Agent-control
- *                         files (SKILL.md, AGENTS.md, CLAUDE.md, GEMINI.md, …) are
- *                         exempt from frontmatter.
- *   source                every `Source:` sits under a section heading, has a one/two
- *                         line description, and points to a relative Markdown entrypoint.
- *   dead-link             broken relative links and broken `#anchors` (incl. in Source:).
- *   source-cycle          cycles in the `Source:` graph.
- *   duplicate-entrypoint  both `name.md` and `name/index.md` exist for one unit.
- *   context-table         `Dependencies` / `Related` are two-column `Document | Purpose`.
- *   unreferenced-file     (with --check-unreferenced) .md with no inbound links.
+ * Checks (error unless marked warn):
+ *   frontmatter     a block that starts with `---` ends at the next `---` line and
+ *                   parses as a YAML mapping with no duplicate keys
+ *   concept         every concept (a non-reserved .md file whose frontmatter has a
+ *                   non-empty `type`) has non-empty string `type`, `title`,
+ *                   `description`, and a non-empty `tags` list; `sources` entries are
+ *                   mappings with `resource`; top `#` heading matches `title` (warn)
+ *   not-a-concept   (warn) a .md file without `type` that is not reserved and not a
+ *                   control file
+ *   reserved        `index.md` and `log.md` are never concepts: no frontmatter in any
+ *                   `log.md` or subdirectory `index.md`; root `okf_version` is a
+ *                   quoted string; `log.md` date headings use YYYY-MM-DD
+ *   index           every directory that holds concepts (directly or below) has an
+ *                   `index.md` with a `#` title and one entry for each concept, asset,
+ *                   and subdirectory; concept list entries carry a description (warn)
+ *   link            every in-bundle link target exists (relative to the file, or from
+ *                   the bundle root when it starts with `/`); targets are
+ *                   percent-encoded; no [[wikilinks]]; `#fragment` exists (warn);
+ *                   links that leave the bundle root (warn)
+ *
+ * Control files (SKILL.md, AGENTS.md, CLAUDE.md, GEMINI.md, README.md, ...) and
+ * paths that start with `.` are exempt from every check.
  */
-import fs from "node:fs/promises";
+import fs from "node:fs";
 import path from "node:path";
 
 const args = process.argv.slice(2);
@@ -39,671 +46,612 @@ const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
   console.log(
     [
-      "agentic-markdown linter",
+      "agentic-markdown linter (OKF v0.3 bundles)",
       "",
-      "Usage: node lint.mjs [root-entrypoint] [--check-unreferenced] [--check-all-entrypoints]",
+      "Usage: node lint.mjs [bundle-root]",
       "",
-      "  root-entrypoint           wiki root to check (default: ./index.md)",
-      "  --check-unreferenced      warn about .md files with no inbound links",
-      "  --check-all-entrypoints   validate every .md file, not just those reachable from root",
-      "  -h, --help                show this help",
+      "  bundle-root   top directory of the bundle (default: .); a path to its index.md also works",
+      "  -h, --help    show this help",
       "",
-      "Exits non-zero if any error is found. Checks: frontmatter, Source: tree,",
-      "dead links/anchors, Source cycles, duplicate entrypoints, context tables.",
+      "Exits 1 if any error is found, 0 otherwise. Checks: frontmatter, concept fields,",
+      "reserved files (index.md, log.md), index coverage, links. Control files are exempt.",
     ].join("\n"),
   );
   process.exit(0);
 }
 
-const rootArg = args.find((arg) => !arg.startsWith("--")) ?? "index.md";
+const positional = args.filter((arg) => !arg.startsWith("-"));
+const unknownFlags = args.filter((arg) => arg.startsWith("-"));
+if (unknownFlags.length || positional.length > 1) {
+  console.error(`Unknown arguments: ${[...unknownFlags, ...positional.slice(1)].join(" ")}. Run with --help.`);
+  process.exit(2);
+}
 
-const checkUnreferenced = args.includes("--check-unreferenced");
-const checkAllEntrypoints = args.includes("--check-all-entrypoints");
+let root = path.resolve(process.cwd(), positional[0] ?? ".");
+if (fs.existsSync(root) && fs.statSync(root).isFile()) root = path.dirname(root);
+if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
+  console.error(`Bundle root does not exist: ${positional[0] ?? "."}`);
+  process.exit(2);
+}
 
-const rootFile = path.resolve(process.cwd(), rootArg);
-const scanDir = path.dirname(rootFile);
-
-const EXTERNAL_LINK = /^(https?:|mailto:|tel:|urn:|data:|ftp:)/i;
-const AGENT_CONTROL_FILES = new Set([
+const CONTROL_FILES = new Set([
   "SKILL.md",
   "AGENTS.md",
   "CLAUDE.md",
   "GEMINI.md",
   "CURSOR.md",
-  ".cursorrules",
+  "README.md",
+  "CONTRIBUTING.md",
+  "CHANGELOG.md",
+  "LICENSE.md",
 ]);
+const SKIP_DIRS = new Set(["node_modules"]);
+const SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 
-/**
- * @typedef {{
- *   severity: "error" | "warn",
- *   rule: string,
- *   file: string,
- *   line: number,
- *   message: string
- * }} Issue
- */
-
-/** @type {Issue[]} */
 const issues = [];
+const addIssue = (severity, rule, file, line, message) => issues.push({ severity, rule, file, line, message });
+const rel = (file) => path.relative(root, file) || ".";
 
-/** @type {Map<string, string>} */
-const contentsByFile = new Map();
+// ---------------------------------------------------------------- YAML subset
 
-/** @type {Map<string, string[]>} */
-const sourceEdges = new Map();
-
-/** @type {Map<string, Set<string>>} */
-const localInbound = new Map();
-
-function rel(file) {
-  return path.relative(process.cwd(), file) || ".";
-}
-
-function addIssue(severity, rule, file, line, message) {
-  issues.push({ severity, rule, file, line, message });
-}
-
-async function exists(file) {
-  try {
-    await fs.access(file);
-    return true;
-  } catch {
-    return false;
+class YamlError extends Error {
+  constructor(message, line) {
+    super(message);
+    this.line = line;
   }
 }
+class YamlUnsupported extends Error {}
 
-async function statMaybe(file) {
-  try {
-    return await fs.stat(file);
-  } catch {
-    return null;
-  }
-}
-
-async function walk(dir) {
-  const out = [];
-
-  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
-    if (
-      entry.name === ".git" ||
-      entry.name === "node_modules" ||
-      entry.name === "dist" ||
-      entry.name === "build" ||
-      entry.name === ".next" ||
-      entry.name === "coverage"
-    ) {
-      continue;
-    }
-
-    const full = path.join(dir, entry.name);
-
-    if (entry.isDirectory()) {
-      out.push(...(await walk(full)));
-    } else if (entry.isFile() && entry.name.endsWith(".md")) {
-      out.push(full);
+function stripComment(text) {
+  let quote = null;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quote) {
+      if (quote === '"' && c === "\\") i++;
+      else if (c === quote) quote = null;
+    } else if (c === '"' || c === "'") {
+      if (i === 0 || /[\s\[{,:]/.test(text[i - 1])) quote = c;
+    } else if (c === "#" && (i === 0 || /\s/.test(text[i - 1]))) {
+      return text.slice(0, i).trimEnd();
     }
   }
-
-  return out;
+  return text.trimEnd();
 }
 
-function stripCodeFencesKeepingLines(text) {
-  let inFence = false;
+function resolvePlain(s) {
+  if (s === "" || s === "~" || s === "null" || s === "Null" || s === "NULL") return null;
+  if (/^(true|True|TRUE)$/.test(s)) return true;
+  if (/^(false|False|FALSE)$/.test(s)) return false;
+  if (/^[-+]?(0|[1-9][0-9]*)$/.test(s) || /^0x[0-9a-fA-F]+$/.test(s) || /^0o[0-7]+$/.test(s)) return Number(s);
+  if (/^[-+]?(\.[0-9]+|[0-9]+(\.[0-9]*)?)([eE][-+]?[0-9]+)?$/.test(s)) return Number(s);
+  if (/^[-+]?\.(inf|Inf|INF)$/.test(s) || /^\.(nan|NaN|NAN)$/.test(s)) return Number.NaN;
+  return s;
+}
 
-  return text
-    .split(/\r?\n/)
-    .map((line) => {
-      if (/^\s*(```|~~~)/.test(line)) {
-        inFence = !inFence;
-        return "";
+// Flow parser for one inline value: [..], {..}, quoted scalar, or plain scalar.
+function parseFlow(src, lineNo) {
+  let i = 0;
+  const ws = () => {
+    while (i < src.length && /\s/.test(src[i])) i++;
+  };
+  const value = (inFlow) => {
+    ws();
+    const c = src[i];
+    if (c === "[") {
+      i++;
+      const arr = [];
+      ws();
+      if (src[i] === "]") {
+        i++;
+        return arr;
       }
-
-      return inFence ? "" : line;
-    })
-    .join("\n");
-}
-
-function stripInlineCode(line) {
-  // Blank out inline code spans (`x`, ``x``) so link-looking text inside them is
-  // not parsed as a real link. Replace with equal-length spaces to keep columns.
-  return line.replace(/(`+)(?:(?!\1).)*\1/g, (match) => " ".repeat(match.length));
-}
-
-function normalizeInlineText(text) {
-  // Strip inline Markdown formatting so a `# `code` heading` compares equal to a
-  // plain frontmatter title. Backticks, bold/italic, strikethrough markers.
-  return text
-    .replace(/`+/g, "")
-    .replace(/\*\*|\*|__|_|~~/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function parseFrontmatter(text) {
-  const match = text.replace(/^\uFEFF/, "").match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-  if (!match) return null;
-
-  const data = {};
-  const lines = match[1].split(/\r?\n/);
-
-  for (let i = 0; i < lines.length; i++) {
-    const field = lines[i].match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
-    if (!field) continue;
-
-    let value = field[2].trim();
-
-    // Normalize a block-style list (key:\n  - a\n  - b) to inline [a, b].
-    if (value === "") {
-      const items = [];
-      let j = i + 1;
-      while (j < lines.length && /^\s+-\s+/.test(lines[j])) {
-        items.push(lines[j].replace(/^\s+-\s+/, "").trim());
-        j++;
-      }
-      if (items.length) {
-        value = `[${items.join(", ")}]`;
-        i = j - 1;
+      for (;;) {
+        arr.push(value(true));
+        ws();
+        if (src[i] === ",") {
+          i++;
+          ws();
+          if (src[i] === "]") {
+            i++;
+            return arr;
+          }
+          continue;
+        }
+        if (src[i] === "]") {
+          i++;
+          return arr;
+        }
+        throw new YamlError("unterminated flow sequence", lineNo);
       }
     }
-
-    data[field[1]] = value;
-  }
-
-  return data;
+    if (c === "{") {
+      i++;
+      const obj = {};
+      const seen = new Set();
+      ws();
+      if (src[i] === "}") {
+        i++;
+        return obj;
+      }
+      for (;;) {
+        ws();
+        const key = keyToken();
+        ws();
+        if (src[i] !== ":") throw new YamlError("expected ':' in flow mapping", lineNo);
+        i++;
+        if (seen.has(key)) throw new YamlError(`duplicate key: ${key}`, lineNo);
+        seen.add(key);
+        ws();
+        obj[key] = src[i] === "," || src[i] === "}" ? null : value(true);
+        ws();
+        if (src[i] === ",") {
+          i++;
+          ws();
+          if (src[i] === "}") {
+            i++;
+            return obj;
+          }
+          continue;
+        }
+        if (src[i] === "}") {
+          i++;
+          return obj;
+        }
+        throw new YamlError("unterminated flow mapping", lineNo);
+      }
+    }
+    if (c === '"' || c === "'") return quoted();
+    if (c === "&" || c === "*" || c === "!") throw new YamlUnsupported("anchors, aliases, and tags");
+    const start = i;
+    while (i < src.length) {
+      if (inFlow && /[,\]}]/.test(src[i])) break;
+      if (inFlow && src[i] === ":" && (i + 1 >= src.length || /[\s,\]}]/.test(src[i + 1]))) break;
+      i++;
+    }
+    return resolvePlain(src.slice(start, i).trim());
+  };
+  const quoted = () => {
+    const q = src[i++];
+    let out = "";
+    while (i < src.length) {
+      const c = src[i++];
+      if (q === "'" && c === "'") {
+        if (src[i] === "'") {
+          out += "'";
+          i++;
+          continue;
+        }
+        return out;
+      }
+      if (q === '"' && c === "\\") {
+        const e = src[i++];
+        out += { n: "\n", t: "\t", '"': '"', "\\": "\\", "/": "/", r: "\r", "0": "\0" }[e] ?? e;
+        continue;
+      }
+      if (q === '"' && c === '"') return out;
+      out += c;
+    }
+    throw new YamlError("unterminated quoted string", lineNo);
+  };
+  const keyToken = () => {
+    if (src[i] === '"' || src[i] === "'") return quoted();
+    const start = i;
+    while (i < src.length && !(src[i] === ":" && (i + 1 >= src.length || /[\s,}]/.test(src[i + 1]))) && !/[,}]/.test(src[i])) i++;
+    return src.slice(start, i).trim();
+  };
+  const v = value(false);
+  ws();
+  if (i < src.length) throw new YamlError(`unexpected text after value: ${src.slice(i)}`, lineNo);
+  return v;
 }
 
-function slugifyHeading(text) {
+const KEY_RE = /^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^\s#'"{}\[\],&*!|>%@`-][^:]*?|-[^\s:][^:]*?)\s*:(?:\s+(.*))?$/;
+
+function parseYaml(text, firstLine) {
+  const lines = [];
+  text.split(/\r?\n/).forEach((raw, idx) => {
+    const lineNo = firstLine + idx;
+    if (/^[ \t]*\t/.test(raw) && raw.trim()) throw new YamlError("tab used for indentation", lineNo);
+    const body = stripComment(raw);
+    if (!body.trim()) {
+      lines.push({ blank: true, raw, lineNo });
+      return;
+    }
+    const indent = body.match(/^ */)[0].length;
+    lines.push({ indent, text: body.slice(indent), raw, lineNo });
+  });
+  let pos = 0;
+  const skipBlank = () => {
+    while (pos < lines.length && lines[pos].blank) pos++;
+  };
+
+  const unquoteKey = (k) => {
+    if (k.startsWith('"')) return parseFlow(k, 0);
+    if (k.startsWith("'")) return k.slice(1, -1).replace(/''/g, "'");
+    return k;
+  };
+
+  function blockScalar(parentIndent) {
+    const parts = [];
+    while (pos < lines.length && (lines[pos].blank || lines[pos].indent > parentIndent)) {
+      parts.push(lines[pos].blank ? "" : lines[pos].raw.trim());
+      pos++;
+    }
+    return parts.join("\n");
+  }
+
+  function inlineValue(rest, indent, lineNo) {
+    if (/^[|>][-+0-9]*$/.test(rest)) return blockScalar(indent);
+    if (/^[&*!]/.test(rest)) throw new YamlUnsupported("anchors, aliases, and tags");
+    let src = rest;
+    // Plain or flow values may continue on more-indented lines.
+    while (pos < lines.length && !lines[pos].blank && lines[pos].indent > indent) {
+      src += " " + lines[pos].text;
+      pos++;
+    }
+    return parseFlow(src, lineNo);
+  }
+
+  function parseNode(indent) {
+    skipBlank();
+    if (pos >= lines.length) return null;
+    const line = lines[pos];
+    if (line.indent < indent) return null;
+    if (/^-( |$)/.test(line.text)) return parseSeq(line.indent);
+    if (KEY_RE.test(line.text)) return parseMap(line.indent);
+    pos++;
+    return inlineValue(line.text, line.indent - 1, line.lineNo);
+  }
+
+  function valueAfterKey(rest, indent, lineNo) {
+    if (rest === undefined || rest === "") {
+      skipBlank();
+      if (pos >= lines.length) return null;
+      const next = lines[pos];
+      if (next.indent > indent) return parseNode(next.indent);
+      if (next.indent === indent && /^-( |$)/.test(next.text)) return parseSeq(indent);
+      return null;
+    }
+    return inlineValue(rest, indent, lineNo);
+  }
+
+  function parseMap(indent) {
+    const obj = {};
+    const seen = new Set();
+    for (;;) {
+      skipBlank();
+      if (pos >= lines.length) break;
+      const line = lines[pos];
+      if (line.indent < indent) break;
+      if (line.indent > indent) throw new YamlError("unexpected indentation", line.lineNo);
+      if (/^-( |$)/.test(line.text)) break;
+      const m = line.text.match(KEY_RE);
+      if (!m) throw new YamlError(`expected 'key: value', found: ${line.text}`, line.lineNo);
+      const key = String(unquoteKey(m[1].trim()));
+      if (seen.has(key)) throw new YamlError(`duplicate key: ${key}`, line.lineNo);
+      seen.add(key);
+      pos++;
+      obj[key] = valueAfterKey(m[2], indent, line.lineNo);
+    }
+    return obj;
+  }
+
+  function parseSeq(indent) {
+    const arr = [];
+    for (;;) {
+      skipBlank();
+      if (pos >= lines.length) break;
+      const line = lines[pos];
+      if (line.indent !== indent || !/^-( |$)/.test(line.text)) {
+        if (line.indent > indent) throw new YamlError("unexpected indentation", line.lineNo);
+        break;
+      }
+      const rest = line.text.replace(/^-\s*/, "");
+      const offset = line.text.length - rest.length;
+      if (!rest) {
+        pos++;
+        arr.push(valueAfterKey("", indent, line.lineNo));
+      } else if (KEY_RE.test(rest) && !/^[\[{"']/.test(rest)) {
+        lines[pos] = { indent: indent + offset, text: rest, raw: line.raw, lineNo: line.lineNo };
+        arr.push(parseMap(indent + offset));
+      } else if (/^-( |$)/.test(rest)) {
+        lines[pos] = { indent: indent + offset, text: rest, raw: line.raw, lineNo: line.lineNo };
+        arr.push(parseSeq(indent + offset));
+      } else {
+        pos++;
+        arr.push(inlineValue(rest, indent, line.lineNo));
+      }
+    }
+    return arr;
+  }
+
+  skipBlank();
+  if (pos >= lines.length) return {};
+  const first = lines[pos];
+  if (first.indent !== 0) throw new YamlError("frontmatter must start at column 0", first.lineNo);
+  const result = parseNode(0);
+  skipBlank();
+  if (pos < lines.length) throw new YamlError(`unexpected content: ${lines[pos].text}`, lines[pos].lineNo);
+  return result;
+}
+
+// ---------------------------------------------------------------- Markdown
+
+function splitFrontmatter(text) {
+  const lines = text.replace(/^﻿/, "").split(/\r?\n/);
+  if (lines[0] !== "---") return { present: false, body: text, bodyStart: 1 };
+  for (let i = 1; i < lines.length; i++) {
+    if (lines[i] === "---") {
+      return { present: true, yaml: lines.slice(1, i).join("\n"), body: lines.slice(i + 1).join("\n"), bodyStart: i + 2 };
+    }
+  }
+  return { present: true, unterminated: true, body: "", bodyStart: lines.length + 1 };
+}
+
+function maskCode(body) {
+  let fence = false;
+  return body.split(/\r?\n/).map((line) => {
+    if (/^\s*(```|~~~)/.test(line)) {
+      fence = !fence;
+      return "";
+    }
+    return fence ? "" : line.replace(/(`+)(?:(?!\1).)*\1/g, (m) => " ".repeat(m.length));
+  });
+}
+
+function slugify(text) {
   return text
     .trim()
     .toLowerCase()
     .replace(/`([^`]+)`/g, "$1")
     .replace(/[^\p{L}\p{N}\s-]/gu, "")
-    .replace(/\s+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/\s+/g, "-");
 }
 
-function headingAnchors(text) {
+function anchorsOf(body) {
   const anchors = new Set();
   const counts = new Map();
-  const clean = stripCodeFencesKeepingLines(text);
-
-  for (const line of clean.split(/\r?\n/)) {
-    const match = line.match(/^#{1,6}\s+(.+)$/);
-    if (!match) continue;
-
-    // Match GitHub: duplicate headings get -1, -2, ... suffixes.
-    const base = slugifyHeading(match[1]);
-    const seen = counts.get(base) ?? 0;
-    counts.set(base, seen + 1);
-    anchors.add(seen === 0 ? base : `${base}-${seen}`);
+  for (const line of maskCode(body)) {
+    const m = line.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);
+    if (!m) continue;
+    const base = slugify(m[1]);
+    const n = counts.get(base) ?? 0;
+    counts.set(base, n + 1);
+    anchors.add(n ? `${base}-${n}` : base);
   }
-
   return anchors;
 }
 
-function parseMarkdownLinks(line) {
-  const links = [];
-  const regex = /(!?)\[([^\]\n]+)\]\(([^)\n]+)\)/g;
-
-  let match;
-  while ((match = regex.exec(line))) {
-    if (match[1] === "!") continue;
-
-    links.push({
-      label: match[2].trim(),
-      target: match[3].trim(),
-      column: match.index + 1,
-    });
-  }
-
-  return links;
-}
-
-function splitTarget(rawTarget) {
-  const trimmed = rawTarget.trim().replace(/^<|>$/g, "");
-  const hashIndex = trimmed.indexOf("#");
-
-  let pathPart = hashIndex === -1 ? trimmed : trimmed.slice(0, hashIndex);
-  const anchor = hashIndex === -1 ? "" : trimmed.slice(hashIndex + 1);
-
-  pathPart = pathPart.split("?")[0];
-
-  try {
-    pathPart = decodeURIComponent(pathPart);
-  } catch {
-    // Keep raw path if decoding fails.
-  }
-
-  return { pathPart, anchor };
-}
-
-async function resolveLocalTarget(fromFile, rawTarget) {
-  const { pathPart, anchor } = splitTarget(rawTarget);
-
-  if (EXTERNAL_LINK.test(pathPart)) {
-    return { kind: "external" };
-  }
-
-  if (!pathPart && !anchor) {
-    return { kind: "empty" };
-  }
-
-  const base = pathPart ? path.resolve(path.dirname(fromFile), pathPart) : fromFile;
-  const stat = await statMaybe(base);
-
-  let targetFile = null;
-
-  if (stat?.isFile()) {
-    targetFile = base;
-  } else if (stat?.isDirectory()) {
-    const indexFile = path.join(base, "index.md");
-    if (await exists(indexFile)) {
-      targetFile = indexFile;
+// Returns [{target, raw, after, line}] for inline links and images.
+function linksOf(lines, bodyStart) {
+  const out = [];
+  lines.forEach((line, idx) => {
+    const re = /!?\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)]*)\)/g;
+    let m;
+    while ((m = re.exec(line))) {
+      let raw = m[2].trim();
+      if (raw.startsWith("<") && raw.includes(">")) raw = raw.slice(1, raw.indexOf(">"));
+      else raw = raw.replace(/\s+"[^"]*"$|\s+'[^']*'$/, "");
+      out.push({ raw, line: bodyStart + idx, after: line.slice(m.index + m[0].length) });
     }
-  } else if (!path.extname(base)) {
-    const mdFile = `${base}.md`;
-    if (await exists(mdFile)) {
-      targetFile = mdFile;
-    }
-  }
-
-  if (!targetFile) {
-    return { kind: "missing", pathPart, anchor, attemptedPath: base };
-  }
-
-  if (anchor && targetFile.endsWith(".md")) {
-    let targetText = contentsByFile.get(targetFile);
-
-    if (!targetText) {
-      targetText = await fs.readFile(targetFile, "utf8");
-      contentsByFile.set(targetFile, targetText);
-    }
-
-    const anchors = headingAnchors(targetText);
-    const normalizedAnchor = slugifyHeading(anchor);
-
-    if (!anchors.has(normalizedAnchor)) {
-      return { kind: "missing-anchor", pathPart, anchor, targetFile };
-    }
-  }
-
-  return { kind: "ok", pathPart, anchor, targetFile };
+  });
+  return out;
 }
 
-function previousNonEmptyLine(lines, index) {
-  for (let i = index - 1; i >= 0; i--) {
-    if (lines[i].trim()) {
-      return { text: lines[i], index: i };
-    }
+const isEmpty = (v) => v === null || v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
+
+// ---------------------------------------------------------------- scan
+
+const files = [];
+const dirs = [];
+(function walk(dir) {
+  dirs.push(dir);
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (entry.name.startsWith(".") || SKIP_DIRS.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.isFile()) files.push(full);
   }
+})(root);
 
-  return null;
-}
+const docs = new Map(); // file -> {fm, body, bodyStart, kind}
+const concepts = new Set();
+const rootIndex = path.join(root, "index.md");
 
-function hasSectionHeaderBefore(lines, index) {
-  for (let i = index - 1; i >= 0; i--) {
-    const line = lines[i].trim();
+for (const file of files.filter((f) => f.endsWith(".md"))) {
+  const name = path.basename(file);
+  if (CONTROL_FILES.has(name)) continue;
+  const text = fs.readFileSync(file, "utf8");
+  const split = splitFrontmatter(text);
+  const doc = { body: split.body, bodyStart: split.bodyStart, fm: null };
+  docs.set(file, doc);
+  const reserved = name === "index.md" || name === "log.md";
 
-    if (!line) continue;
-    if (/^#{2,6}\s+/.test(line)) return true;
-    if (/^#\s+/.test(line)) return false;
+  if (split.unterminated) {
+    addIssue("error", "frontmatter", file, 1, "Frontmatter starts with `---` but has no closing `---` line.");
+    continue;
   }
-
-  return false;
-}
-
-function isAgentControlFile(file) {
-  return AGENT_CONTROL_FILES.has(path.basename(file));
-}
-
-function checkFrontmatterAndHeading(file, text) {
-  const clean = stripCodeFencesKeepingLines(text);
-  const h1s = [...clean.matchAll(/^#\s+(.+)$/gm)];
-
-  if (!isAgentControlFile(file)) {
-    const frontmatter = parseFrontmatter(text);
-
-    if (!frontmatter) {
-      addIssue("error", "frontmatter", file, 1, "Missing leading frontmatter block.");
-    } else {
-      const titleValue = (frontmatter.title ?? "").replace(/^["']|["']$/g, "").trim();
-      if (!titleValue) {
-        addIssue("error", "frontmatter", file, 1, "Missing required `title`.");
+  if (split.present) {
+    try {
+      const value = parseYaml(split.yaml, 2);
+      if (value === null || typeof value !== "object" || Array.isArray(value)) {
+        addIssue("error", "frontmatter", file, 1, "Frontmatter is not a YAML mapping.");
+        continue;
       }
-
-      if (!("tags" in frontmatter)) {
-        addIssue("error", "frontmatter", file, 1, "Missing required `tags`.");
-      } else if (frontmatter.tags !== "" && !/^\[.*\]$/.test(frontmatter.tags)) {
-        addIssue(
-          "error",
-          "frontmatter",
-          file,
-          1,
-          "`tags` must be a list, for example `tags: [docs, guide]` (may be empty)."
-        );
+      doc.fm = value;
+    } catch (error) {
+      if (error instanceof YamlUnsupported) {
+        addIssue("warn", "frontmatter", file, 1, `Frontmatter uses YAML ${error.message}; the linter cannot check it. Check it by hand.`);
+        doc.unsupported = true;
+      } else {
+        addIssue("error", "frontmatter", file, error.line ?? 1, `Frontmatter does not parse as YAML: ${error.message}.`);
       }
-
-      if (frontmatter.title && h1s.length === 1) {
-        const heading = h1s[0][1].trim();
-        const title = frontmatter.title.replace(/^["']|["']$/g, "").trim();
-
-        if (normalizeInlineText(heading) !== normalizeInlineText(title)) {
-          addIssue(
-            "warn",
-            "heading",
-            file,
-            1,
-            `Frontmatter title and # heading differ: "${title}" vs "${heading}".`
-          );
-        }
-      }
-    }
-  }
-
-  if (h1s.length !== 1) {
-    addIssue("error", "heading", file, 1, `Expected exactly one top-level # heading, found ${h1s.length}.`);
-  }
-}
-
-function tableRowCells(row) {
-  let r = row.trim();
-  if (r.startsWith("|")) r = r.slice(1);
-  if (r.endsWith("|")) r = r.slice(0, -1);
-  return r.split("|").map((c) => c.trim());
-}
-
-function checkContextTables(file, text) {
-  const lines = stripCodeFencesKeepingLines(text).split(/\r?\n/);
-
-  for (let i = 0; i < lines.length; i++) {
-    const heading = lines[i].match(/^##\s+(Dependencies|Related)\s*$/);
-    if (!heading) continue;
-
-    const name = heading[1];
-
-    let j = i + 1;
-    while (j < lines.length && !lines[j].trim()) j++;
-
-    if (j >= lines.length || !lines[j].includes("|")) {
-      addIssue("warn", "context-table", file, i + 1, `\`${name}\` section has no table.`);
       continue;
     }
-
-    const header = tableRowCells(lines[j]);
-    const separator = tableRowCells(lines[j + 1] ?? "");
-    const validSeparator =
-      separator.length === header.length && separator.every((c) => /^:?-+:?$/.test(c));
-
-    if (header.length !== 2 || header[0] !== "Document" || header[1] !== "Purpose") {
-      addIssue("error", "context-table", file, j + 1, `\`${name}\` must be a two-column table with \`Document\` and \`Purpose\` headers.`);
-    } else if (!validSeparator) {
-      addIssue("error", "context-table", file, j + 2, `\`${name}\` table needs a \`|---|---|\` separator row.`);
-    }
-  }
-}
-
-async function checkDeadLinksAndSource(file, text) {
-  const clean = stripCodeFencesKeepingLines(text);
-  const lines = clean.split(/\r?\n/);
-  const sourceTargets = [];
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    const lineNo = i + 1;
-
-    for (const link of parseMarkdownLinks(stripInlineCode(line))) {
-      const resolved = await resolveLocalTarget(file, link.target);
-
-      if (resolved.kind === "missing") {
-        addIssue("error", "dead-link", file, lineNo, `Broken link to "${link.target}".`);
-      }
-
-      if (resolved.kind === "missing-anchor") {
-        addIssue("error", "dead-link", file, lineNo, `Broken anchor in "${link.target}".`);
-      }
-
-      if (resolved.kind === "ok" && resolved.targetFile.endsWith(".md") && resolved.targetFile !== file) {
-        if (!localInbound.has(resolved.targetFile)) {
-          localInbound.set(resolved.targetFile, new Set());
-        }
-
-        localInbound.get(resolved.targetFile).add(file);
-      }
-    }
-
-    const sourceMatch = line.match(/^\s*Source:\s*(.*)$/);
-    if (!sourceMatch) continue;
-
-    const sourceBody = sourceMatch[1].trim();
-    const sourceLinks = parseMarkdownLinks(sourceBody);
-
-    if (sourceLinks.length !== 1) {
-      addIssue("error", "source", file, lineNo, "`Source:` must contain exactly one readable Markdown link.");
-      continue;
-    }
-
-    if (!hasSectionHeaderBefore(lines, i)) {
-      addIssue("error", "source", file, lineNo, "`Source:` must appear under a section heading.");
-    }
-
-    const previous = previousNonEmptyLine(lines, i);
-    if (!previous || /^#{1,6}\s+/.test(previous.text.trim()) || previous.text.trim().length < 8) {
-      addIssue("warn", "source", file, lineNo, "`Source:` should have a useful one- or two-line description before it.");
-    }
-
-    const target = sourceLinks[0].target;
-    const { pathPart, anchor } = splitTarget(target);
-
-    if (!pathPart || EXTERNAL_LINK.test(pathPart) || anchor) {
-      addIssue("error", "source", file, lineNo, "`Source:` must point to a relative Markdown entrypoint, not a URL or anchor.");
-      continue;
-    }
-
-    const resolved = await resolveLocalTarget(file, target);
-
-    if (resolved.kind !== "ok") {
-      continue;
-    }
-
-    if (!resolved.targetFile.endsWith(".md")) {
-      addIssue("error", "source", file, lineNo, "`Source:` must point to a Markdown unit entrypoint.");
-      continue;
-    }
-
-    sourceTargets.push(resolved.targetFile);
   }
 
-  sourceEdges.set(file, sourceTargets);
-}
-
-function unitKeyFor(file) {
-  const parsed = path.parse(file);
-
-  if (parsed.base === "index.md") {
-    return parsed.dir;
-  }
-
-  return path.join(parsed.dir, parsed.name);
-}
-
-function checkDuplicateEntrypoints(files) {
-  const byUnitKey = new Map();
-
-  for (const file of files) {
-    const key = unitKeyFor(file);
-
-    if (!byUnitKey.has(key)) {
-      byUnitKey.set(key, []);
-    }
-
-    byUnitKey.get(key).push(file);
-  }
-
-  for (const group of byUnitKey.values()) {
-    if (group.length <= 1) continue;
-
-    const names = group.map(rel).join(", ");
-
-    for (const file of group) {
+  if (reserved) {
+    if (split.present && file !== rootIndex) {
       addIssue(
         "error",
-        "duplicate-entrypoint",
+        "reserved",
         file,
         1,
-        `Duplicate unit entrypoints detected: ${names}. Keep exactly one of name.md or name/index.md.`
+        name === "log.md"
+          ? "`log.md` is reserved and has no frontmatter. If this is a concept, rename it."
+          : "A subdirectory `index.md` has no frontmatter. `index.md` is never a concept.",
       );
     }
+    if (file === rootIndex && doc.fm && "okf_version" in doc.fm && typeof doc.fm.okf_version !== "string") {
+      addIssue("error", "reserved", file, 1, '`okf_version` must be a quoted string, for example `okf_version: "0.3"`.');
+    }
+    if (name === "log.md") {
+      maskCode(split.body).forEach((line, idx) => {
+        const m = line.match(/^##\s+(.+?)\s*$/);
+        if (m && !/^\d{4}-\d{2}-\d{2}$/.test(m[1])) {
+          addIssue("error", "reserved", file, split.bodyStart + idx, `\`log.md\` date heading must be YYYY-MM-DD, found "${m[1]}".`);
+        }
+      });
+    }
+    continue;
+  }
+
+  if (!doc.fm || isEmpty(doc.fm.type)) {
+    addIssue("warn", "not-a-concept", file, 1, "Markdown file without `type` is not a concept. Add frontmatter if it holds knowledge.");
+    continue;
+  }
+
+  concepts.add(file);
+  const fm = doc.fm;
+  for (const key of ["type", "title", "description"]) {
+    if (isEmpty(fm[key]) || typeof fm[key] !== "string") {
+      addIssue("error", "concept", file, 1, `Concept needs a non-empty string \`${key}\`.`);
+    }
+  }
+  if (!Array.isArray(fm.tags) || fm.tags.length === 0) {
+    addIssue("error", "concept", file, 1, "Concept needs `tags` as a list with at least one item.");
+  }
+  if (fm.sources !== undefined && fm.sources !== null) {
+    const list = Array.isArray(fm.sources) ? fm.sources : [fm.sources];
+    list.forEach((entry, i) => {
+      if (entry === null || typeof entry !== "object" || Array.isArray(entry) || isEmpty(entry.resource)) {
+        addIssue("error", "concept", file, 1, `\`sources[${i}]\` must be a mapping with \`resource\`.`);
+      }
+    });
+  }
+  const heading = maskCode(split.body).find((l) => l.trim());
+  const h = heading?.match(/^#\s+(.+?)\s*#*\s*$/);
+  if (h && typeof fm.title === "string" && h[1].replace(/[`*_~]/g, "").trim() !== fm.title.replace(/[`*_~]/g, "").trim()) {
+    addIssue("warn", "concept", file, split.bodyStart, `Top heading "${h[1]}" does not match title "${fm.title}".`);
   }
 }
 
-function reachableSourceFilesFromRoot() {
-  const reachable = new Set();
-  const stack = [rootFile];
-
-  while (stack.length) {
-    const file = stack.pop();
-    if (!file || reachable.has(file)) continue;
-
-    reachable.add(file);
-
-    for (const target of sourceEdges.get(file) ?? []) {
-      stack.push(target);
+// links
+const anchorCache = new Map();
+for (const [file, doc] of docs) {
+  if (doc.unsupported && !doc.body) continue;
+  const lines = maskCode(doc.body);
+  lines.forEach((line, idx) => {
+    if (/\[\[[^\]]+\]\]/.test(line)) {
+      addIssue("error", "link", file, doc.bodyStart + idx, "Wikilinks are not links in OKF. Use `[text](target)`.");
     }
-  }
-
-  return reachable;
-}
-
-function checkSourceCycles() {
-  const visiting = new Set();
-  const visited = new Set();
-  const stack = [];
-
-  function dfs(file) {
-    if (visiting.has(file)) {
-      const start = stack.indexOf(file);
-      const cycle = [...stack.slice(start), file].map(rel).join(" -> ");
-
-      addIssue("error", "source-cycle", file, 1, `Cycle in Source graph: ${cycle}`);
-      return;
-    }
-
-    if (visited.has(file)) return;
-
-    visiting.add(file);
-    stack.push(file);
-
-    for (const target of sourceEdges.get(file) ?? []) {
-      dfs(target);
-    }
-
-    stack.pop();
-    visiting.delete(file);
-    visited.add(file);
-  }
-
-  for (const file of sourceEdges.keys()) {
-    dfs(file);
-  }
-}
-
-function checkUnreferencedFiles(files) {
-  for (const file of files) {
-    if (file === rootFile) continue;
-    if (isAgentControlFile(file)) continue;
-
-    const inbound = localInbound.get(file);
-    if (!inbound || inbound.size === 0) {
-      addIssue("warn", "unreferenced-file", file, 1, "No inbound Markdown links from scanned files.");
-    }
-  }
-}
-
-function sortIssues() {
-  const priority = (issue) => {
-    if (issue.rule === "dead-link") return 0;
-    if (issue.rule === "source") return 1;
-    if (issue.rule === "source-cycle") return 2;
-    if (issue.rule === "duplicate-entrypoint") return 3;
-    if (issue.severity === "error") return 4;
-    return 5;
-  };
-
-  issues.sort((a, b) => {
-    return (
-      priority(a) - priority(b) ||
-      a.file.localeCompare(b.file) ||
-      a.line - b.line ||
-      a.rule.localeCompare(b.rule)
-    );
   });
-}
-
-async function main() {
-  if (!(await exists(rootFile))) {
-    console.error(`Root entrypoint does not exist: ${rel(rootFile)}`);
-    process.exit(1);
-  }
-
-  if (!rootFile.endsWith(".md")) {
-    console.error(`Root entrypoint must be a Markdown file: ${rel(rootFile)}`);
-    process.exit(1);
-  }
-
-  const files = await walk(scanDir);
-
-  for (const file of files) {
-    contentsByFile.set(file, await fs.readFile(file, "utf8"));
-  }
-
-  // Dead links first, plus Source shape/target extraction.
-  for (const [file, text] of contentsByFile) {
-    await checkDeadLinksAndSource(file, text);
-  }
-
-  checkDuplicateEntrypoints(files);
-  checkSourceCycles();
-
-  const filesToValidate = checkAllEntrypoints ? new Set(files) : reachableSourceFilesFromRoot();
-
-  for (const file of filesToValidate) {
-    let text = contentsByFile.get(file);
-
-    if (!text && (await exists(file))) {
-      text = await fs.readFile(file, "utf8");
-      contentsByFile.set(file, text);
+  for (const link of linksOf(lines, doc.bodyStart)) {
+    const { raw } = link;
+    if (!raw || SCHEME.test(raw) || raw.startsWith("#") && !raw.slice(1)) continue;
+    if (/\s/.test(raw)) {
+      addIssue("error", "link", file, link.line, `Link target is not percent-encoded: "${raw}". Use %20 for spaces.`);
+      continue;
     }
-
-    if (text) {
-      checkFrontmatterAndHeading(file, text);
-      checkContextTables(file, text);
+    const hash = raw.indexOf("#");
+    let target = hash === -1 ? raw : raw.slice(0, hash);
+    const fragment = hash === -1 ? "" : raw.slice(hash + 1);
+    try {
+      target = decodeURIComponent(target);
+    } catch {
+      addIssue("error", "link", file, link.line, `Link target has invalid percent-encoding: "${raw}".`);
+      continue;
+    }
+    const dest = !target ? file : path.resolve(target.startsWith("/") ? root : path.dirname(file), target.replace(/^\/+/, ""));
+    if (dest !== root && !dest.startsWith(root + path.sep)) {
+      addIssue("warn", "link", file, link.line, `Link leaves the bundle root: "${raw}".`);
+      continue;
+    }
+    if (!fs.existsSync(dest)) {
+      addIssue("error", "link", file, link.line, `Broken link: "${raw}".`);
+      continue;
+    }
+    if (fragment && dest.endsWith(".md") && fs.statSync(dest).isFile()) {
+      if (!anchorCache.has(dest)) anchorCache.set(dest, anchorsOf(splitFrontmatter(fs.readFileSync(dest, "utf8")).body));
+      if (!anchorCache.get(dest).has(slugify(decodeURIComponent(fragment)))) {
+        addIssue("warn", "link", file, link.line, `Heading "#${fragment}" not found in ${rel(dest)}.`);
+      }
     }
   }
-
-  if (checkUnreferenced) {
-    checkUnreferencedFiles(files);
-  }
-
-  sortIssues();
-
-  for (const issue of issues) {
-    const label = issue.severity.toUpperCase().padEnd(5);
-    console.log(`${label} ${issue.rule.padEnd(20)} ${rel(issue.file)}:${issue.line} ${issue.message}`);
-  }
-
-  const errorCount = issues.filter((issue) => issue.severity === "error").length;
-  const warnCount = issues.filter((issue) => issue.severity === "warn").length;
-
-  if (issues.length === 0) {
-    console.log("No issues found.");
-  } else {
-    console.log(`\n${errorCount} error(s), ${warnCount} warning(s)`);
-  }
-
-  process.exit(errorCount > 0 ? 1 : 0);
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+// index coverage
+const holdsConcepts = (dir) => [...concepts].some((c) => c.startsWith(dir + path.sep));
+for (const dir of dirs) {
+  if (!holdsConcepts(dir)) continue;
+  const index = path.join(dir, "index.md");
+  if (!fs.existsSync(index)) {
+    addIssue("error", "index", dir, 0, "Directory holds concepts but has no `index.md`.");
+    continue;
+  }
+  const doc = docs.get(index);
+  const lines = maskCode(doc.body);
+  if (!lines.some((l) => /^#\s+\S/.test(l))) addIssue("error", "index", index, doc.bodyStart, "`index.md` needs a `#` title.");
+  const listed = new Set();
+  for (const link of linksOf(lines, doc.bodyStart)) {
+    if (!link.raw || SCHEME.test(link.raw)) continue;
+    let target = link.raw.split("#")[0];
+    try {
+      target = decodeURIComponent(target);
+    } catch {
+      continue;
+    }
+    if (!target) continue;
+    const dest = path.resolve(target.startsWith("/") ? root : dir, target.replace(/^\/+/, ""));
+    listed.add(dest);
+    if (path.basename(dest) === "index.md") listed.add(path.dirname(dest));
+    if (concepts.has(dest) && path.dirname(dest) === dir) {
+      const lineText = lines[link.line - doc.bodyStart] ?? "";
+      const isListItem = /^\s*([-*+]|\d+[.)])\s/.test(lineText);
+      if (isListItem && !link.after.replace(/^[\s\-–—:|]+/, "").trim()) {
+        addIssue("warn", "index", index, link.line, `Entry for ${rel(dest)} has no description.`);
+      }
+    }
+  }
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || SKIP_DIRS.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    let needed = false;
+    if (entry.isDirectory()) {
+      needed = holdsConcepts(full) || files.some((f) => f.startsWith(full + path.sep) && !f.endsWith(".md"));
+    } else if (entry.isFile()) {
+      needed = concepts.has(full) || !entry.name.endsWith(".md");
+    }
+    if (needed && !listed.has(full)) {
+      addIssue("error", "index", index, doc.bodyStart, `No entry for ${rel(full)}${entry.isDirectory() ? "/" : ""}.`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- report
+
+const order = { frontmatter: 0, reserved: 1, concept: 2, link: 3, index: 4, "not-a-concept": 5 };
+issues.sort(
+  (a, b) =>
+    (a.severity === b.severity ? 0 : a.severity === "error" ? -1 : 1) ||
+    order[a.rule] - order[b.rule] ||
+    rel(a.file).localeCompare(rel(b.file)) ||
+    a.line - b.line,
+);
+for (const issue of issues) {
+  console.log(`${issue.severity.toUpperCase().padEnd(5)} ${issue.rule.padEnd(13)} ${rel(issue.file)}:${issue.line} ${issue.message}`);
+}
+const errors = issues.filter((i) => i.severity === "error").length;
+const warnings = issues.length - errors;
+console.log(issues.length ? `\n${concepts.size} concept(s), ${errors} error(s), ${warnings} warning(s)` : `${concepts.size} concept(s). No issues found.`);
+process.exit(errors ? 1 : 0);

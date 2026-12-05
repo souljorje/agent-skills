@@ -2,6 +2,26 @@
 
 This is the required final pass after every create, update, or split. Check every directory that you touched and every file that links into it. Do not skip it.
 
+## Linter
+
+Running the linter is part of this pass. It checks the structural items below (frontmatter, required fields, reserved files, index coverage, links). Run it first, then check by reading what a script cannot check (duplicate facts, reuse, control files, meaning).
+
+The script has no dependencies. Run it from any directory and pass the bundle root:
+
+```sh
+node <skill-dir>/scripts/lint.mjs <bundle-root>
+```
+
+`<skill-dir>` is the directory of this skill (the one that contains this `references/` directory). Exit code 1 means errors: fix them and run it again until it exits 0. Warnings do not fail the run; read them and fix the ones that apply. `node <skill-dir>/scripts/lint.mjs --help` shows usage.
+
+If Node.js is not available, check every item below by hand and say so in the report.
+
+To gate a docs build in CI, fail the step on a non-zero exit, for example in GitHub Actions:
+
+```yaml
+- run: node path/to/agentic-markdown/scripts/lint.mjs docs
+```
+
 ## Frontmatter
 
 - every frontmatter block starts with a line that is exactly `---`, ends at the next `---` line, and parses as a YAML mapping
