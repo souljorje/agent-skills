@@ -142,4 +142,4 @@ Apply [writing style](./references/writing-style.md) and [content format](./refe
 
 ## Output
 
-Report the final tree, the concepts created, merged and ignored, the validation result, and the files changed. When nothing changed, say "No files changed" and why. For a question, give the answer and the paths of the concepts it comes from.
+When files changed, report the final tree, the concepts created, merged and ignored, the validation result, and the files changed. When nothing changed, say "No files changed" and why, with the validation result. For a question, give the answer and the paths of the concepts it comes from.
