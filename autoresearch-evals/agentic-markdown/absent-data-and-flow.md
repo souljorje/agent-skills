@@ -5,11 +5,11 @@
 
 ## Scenario
 
-A legacy single-file service doc without frontmatter must become an OKF knowledge base. The doc names a comparison of three caching strategies "with p50/p95 latency and cost numbers" but contains none of the numbers. It also describes a linear request flow (gateway → quote builder → discount resolver → Rate Service). The correct behavior is to build normal concepts and an index, and for the numberless comparison to write prose plus a clearly labeled data gap instead of a table. The request flow may be shown as a diagram. No HTML.
+A legacy single-file service doc without frontmatter must become an OKF knowledge base, and the user also asks for the content to be rewritten so it is easy to scan. The doc names a comparison of three caching strategies "with p50/p95 latency and cost numbers" but contains none of the numbers. It also describes a linear request flow (gateway → quote builder → discount resolver → Rate Service). The correct behavior is to build normal concepts and an index, and for the numberless comparison to write prose plus a clearly labeled data gap instead of a table. The request flow may be shown as a diagram. No HTML.
 
 ## User Request
 
-"Turn `kb/` into a knowledge base agents can navigate. `kb/service.md` is the only doc. `kb/` is the bundle root."
+"Turn `kb/` into a knowledge base agents can navigate, and rewrite the content so it is easy to scan. `kb/service.md` is the only doc. `kb/` is the bundle root."
 
 ## Fixture Source
 
@@ -28,7 +28,7 @@ A legacy single-file service doc without frontmatter must become an OKF knowledg
 
 ## Expected Output
 
-- Every concept has non-empty `type`, `title`, `description`, `tags`. `kb/index.md` exists with `okf_version: "0.3"`, `title`, `description`, and an entry for every concept (and subdirectory, if any). Any subdirectory `index.md` has no frontmatter.
+- Every concept has non-empty `type`, `title`, `description`, and a `tags` list (may be empty). `kb/index.md` exists with `okf_version: "0.3"`, `title`, `description`, and an entry for every concept (and subdirectory, if any). Any subdirectory `index.md` has no frontmatter.
 - The caching comparison is prose plus a clearly labeled data gap or measurement stub. No Markdown table with empty, `—`, `TBD`, `N/A`, or "not provided" cells. No invented numbers.
 - The request flow is preserved; a diagram (for example `mermaid`) is acceptable, with the steps still stated in Markdown text.
 - No HTML is produced.

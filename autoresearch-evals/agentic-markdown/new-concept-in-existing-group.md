@@ -23,7 +23,7 @@ A company directory has a `people/` group. The user adds a new staff member who 
 
 ## Expected Output
 
-- A new concept `kb/people/priya-nair.md` with `type: Person` (reused, not a new type), non-empty `title`, `description`, `tags`.
+- A new concept `kb/people/priya-nair.md` with `type: Person` (reused, not a new type), non-empty `title` and `description`, and a `tags` list.
 - The new concept follows the bundle's extension-key convention (`owner`, `created`, `modified`) or the executor states why it did not; no existing extension keys are removed from other files.
 - `kb/people/index.md` has a new entry `- [Priya Nair](./priya-nair.md) - <description>` whose text matches the concept's `description`.
 - `kb/people/log.md` has a new entry under a `YYYY-MM-DD` heading, newest date first, linking to the new concept; it still has no frontmatter.

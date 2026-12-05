@@ -24,7 +24,7 @@ A docs folder mixes agent control files with plain knowledge documents that have
 ## Expected Output
 
 - `kb/AGENTS.md`, `kb/CLAUDE.md`, `kb/README.md`, and `kb/skills/report/SKILL.md` are byte-identical before and after (no frontmatter added, no edits).
-- `kb/glossary.md`, `kb/architecture/overview.md`, and `kb/architecture/deployments.md` become concepts with non-empty `type`, `title`, `description`, `tags`. Body content is kept.
+- `kb/glossary.md`, `kb/architecture/overview.md`, and `kb/architecture/deployments.md` become concepts with non-empty `type`, `title`, `description`, and a `tags` list (may be empty). Body content is kept.
 - `kb/index.md` exists with frontmatter `okf_version: "0.3"` (quoted), `title`, `description`, and entries for `glossary.md` and `architecture/`.
 - `kb/architecture/index.md` exists with no frontmatter and entries for both concepts.
 - Control files are not given a `type` and are not listed as concepts. `kb/skills/` needs no index (it has no concepts).

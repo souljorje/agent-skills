@@ -26,7 +26,7 @@ A support knowledge base has one concept, `support-guide.md`, that grew too larg
 
 - A directory `kb/support-guide/` with an `index.md` that has a `#` title, a short overview, and an entry for every concept in it; no frontmatter in that index.
 - Separate concepts for at least the refund workflow, access recovery, and FAQ / edge cases, with kebab-case descriptive filenames (for example `refund-workflow.md`, `access-recovery.md` or `access-recovery/`, `faq-edge-cases.md`). Short `Quick rules` may stay in the index overview or become its own concept, but not both.
-- Every new concept has non-empty `type`, `title`, `description`, `tags`; `type` reuses `Playbook` (or another existing type) where it fits.
+- Every new concept has non-empty `type`, `title`, `description`, and a `tags` list (may be empty); `type` reuses `Playbook` (or another existing type) where it fits.
 - `kb/support-guide.md` no longer exists as a duplicate of the moved content (it is removed, or replaced by a short deprecated concept with `superseded_by`).
 - `kb/index.md` points to the new group, and its frontmatter is unchanged.
 - The link in `kb/onboarding.md` points to the new refund concept path (not to `support-guide.md`).

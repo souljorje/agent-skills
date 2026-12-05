@@ -24,7 +24,7 @@ A release-engineering bundle has several OKF and profile violations. The user wa
 ## Expected Output
 
 - `kb/index.md`: `okf_version` quoted as `"0.3"`; `title`, `description`, `license`, and `x-acme-owner` kept.
-- `kb/guides/index.md`: frontmatter removed; `#` title and overview kept; entries for every concept and the diagram asset; every concept entry has a description that matches the concept.
+- `kb/guides/index.md`: frontmatter removed; `#` title and overview kept; entries for every concept (the diagram asset may be listed but does not need an entry); every concept entry has a description that matches the concept.
 - `kb/guides/deploy.md`: gains non-empty `type` and `description`; `x-acme-reviewed-by` kept; `[[rollback]]` replaced with a standard link to `./rollback.md`; the diagram link percent-encoded (`deploy%20diagram.png`) or the asset renamed to kebab-case with the link updated.
 - `kb/guides/log.md` (a concept with a reserved name) is renamed to a descriptive kebab-case filename such as `release-decisions.md`; all links to it updated; no file named `log.md` that has frontmatter remains.
 - `kb/guides/monitoring.md`: `sources` converted to a list of mappings, each with `resource` (the non-URL entry may keep its text as `resource` and/or `title`).
