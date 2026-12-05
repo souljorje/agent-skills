@@ -33,7 +33,7 @@ To gate a docs build in CI, fail the step on a non-zero exit, for example in Git
 - text values that look like numbers, booleans, or dates are quoted
 - `sources`, when present, is a list of mappings and every entry has `resource`
 - keys that you did not change keep their original values and form
-- every `.md` file in scope that holds knowledge, is not reserved, and is not a control file is a concept: it has frontmatter with a non-empty `type` (the linter warns `not-a-concept` for files that do not)
+- every `.md` file in scope that holds knowledge, is not reserved, and is not a control file has frontmatter with a non-empty `type` (the linter warns `not-a-concept` for files that do not)
 
 ## Reserved Files
 

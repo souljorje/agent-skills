@@ -21,5 +21,6 @@ Pick the simplest format that makes the content easier to scan, compare, or reus
 Rules:
 
 - **Absent data is not a table.** When a comparison or dataset is named but its values are absent, write prose plus a clearly labeled data gap or measurement stub. Do not create a table skeleton with blank, `—`, `TBD`, `N/A`, or "not provided" cells, and do not invent figures.
+- For a short linear sequence, a numbered list is enough; add a diagram only when it helps (branches, loops, many steps).
 - Use ASCII for simple diagrams. Prefer a `mermaid` code block for complex ones. A diagram is a view of facts that the text states: keep the facts in the text, and do not add facts that appear only in the diagram.
 - Do not use HTML.

@@ -126,4 +126,4 @@ license: CC-BY-4.0
 
 - Date headings use `YYYY-MM-DD`, newest date first.
 - Entries are prose. The bold first word is a convention, not a requirement.
-- When a `log.md` exists in a directory that you change, add an entry under today's date (add the heading at the top if it is missing). Create a `log.md` only when the user asks for one.
+- When a real `log.md` (reserved name, no frontmatter) exists in a directory that you change, add an entry under today's date (add the heading at the top if it is missing). Create a `log.md` only when the user asks for one.
