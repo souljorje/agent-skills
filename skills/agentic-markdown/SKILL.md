@@ -8,151 +8,138 @@ metadata:
 
 # Agentic Markdown
 
-Organize Markdown knowledge so that readers find what they need without reading everything: an index lists a directory, frontmatter tells whether a document is relevant, and the body holds the facts. The result is a bundle that conforms to [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md).
+Human- and agent-friendly knowledge organization, as an [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) bundle.
+It reveals details step by step. It keeps the structure clear and connections explicit.
 
-## Terms
+## How to read efficiently
 
-- **bundle**: a directory tree of knowledge. Its top directory is the **bundle root**: the directory the user names, or else the nearest directory whose `index.md` has frontmatter.
-- **concept**: a Markdown file with frontmatter that has a non-empty `type`. One concept covers one subject.
-- **index file** (`index.md`) and **log file** (`log.md`): reserved names at every level, never concepts.
-- **directory**: a group of related concepts. The directory tree is the only parent/child structure.
-- **asset**: any file whose name does not end in `.md`.
-- **link**: a standard Markdown link. The text near it states the relationship.
-- **control file**: `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`, `CONTRIBUTING.md`, or another file with instructions for agents or contributors. Never edit it, add frontmatter to it, or list it in an index.
+1. Begin with the closest relevant `index.md`
+2. Inspect the index to find candidate concepts
+3. Check the candidates' frontmatter
+4. Read the full concept only when its frontmatter shows relevance
+5. Follow inline and `## Related` links only when you need more context
+6. Search again when the selected concepts do not provide enough information
 
-Files and directories whose names start with `.` are outside the bundle.
+## Folder structure
 
-## Concept Document
-
-```md
----
-type: Playbook
-title: Refund workflow
-description: Steps to approve, issue, and record a customer refund.
-tags: [support, refunds]
----
-
-# Refund workflow
-
-Body content.
-
-## Related
-
-- [Payment security](../security/payment-data.md) - Defines which card data support staff must never request.
+```
+<bundle-root>/       # the knowledge base the user names
+  index.md           # index: overview and contents
+  log.md             # optional change history
+  <concept>.md       # concept: single unit of knowledge
+  <file>.<ext>       # asset: any file referenced in concepts
+  <directory>/       # directories organize concepts into groups
+    index.md
+    <concept>.md
+    <directory>/
+      ...
 ```
 
-Required frontmatter (OKF itself requires only `type`):
+`index.md` and `log.md` are reserved at every level and are never concepts. SKILL.md, AGENTS.md, CLAUDE.md, README.md, and similar agentic control files are not concepts: do not edit them, add frontmatter to them, or list them in an index.
 
-- `type`: a short kind name, for example `Playbook`, `Reference`, `Policy`, `Person`. Reuse a type the bundle already uses before you make a new one.
-- `title`: the human-readable subject. A top `#` heading, if present, matches it.
-- `description`: one navigational sentence: what the concept contains or when to read it.
-- `tags`: a YAML list of retrieval terms. The key is required; `tags: []` is valid.
+## Concept structure
 
-When an existing concept lacks a required field, fill it from that concept's own content. Never invent facts or extension-key values.
+Every concept is a UTF-8 Markdown file with two parts:
 
-The frontmatter is a YAML mapping between two `---` lines, with no duplicate keys. Quote text that looks like a number or boolean (`okf_version: "0.3"`). When you edit a file, keep keys you do not know and values you do not change. For any other field (`sources`, `generated`, `verified`, `status`, extension keys such as `owner`) and for `log.md`, read the [frontmatter reference](./references/frontmatter.md).
+1. A YAML frontmatter block.
+2. A Markdown body, containing free-form content.
 
-The body is CommonMark with GFM tables and footnotes. It may end with `## Related`: one item per meaningful relationship, `- [Title](path) - why to follow it.`
+### Frontmatter
 
-## Index File
+These fields are required. A concept may also contain other fields; for them, and for `log.md`, read [frontmatter reference](./references/frontmatter.md).
 
-Every directory that holds concepts, directly or below, has an `index.md` with a `#` title, a short overview (it may include short `##` sections about the whole group), and one entry per child concept and per subdirectory that holds concepts. Assets may get an entry; they do not need one. Do not list `index.md`, `log.md`, or control files.
+```yaml
+---
+type: <short kind name, such as Playbook, Reference, Person; reuse the bundle's types>
+title: <human-readable subject>
+description: <navigational sentence explaining what the concept contains, why it matters, or when to read it>
+tags: [<concise canonical retrieval terms>]   # the key is required; tags: [] is valid
+---
+```
+
+Keep frontmatter keys you do not know. Quote values that look like numbers, such as `okf_version: "0.3"`.
+
+### Related
+
+A concept may end with `## Related`.
+Use it only for meaningful semantic relationships, especially cross-directory links.
+Describe each link in one sentence to help readers navigate.
+
+```
+## Related
+
+- [Brand principles](../brand/principles.md) - Defines the qualities that should shape the customer experience.
+```
+
+### Index: index.md
+
+An index contains:
+- title
+- overview
+- contents: List links and short descriptions by default, reusing each concept's title and description. List every concept and every subdirectory that holds concepts; assets are optional. If subdirectories are present, you may nest the list one layer deep. You may also use a table when it helps navigation.
 
 ```md
 # Brand
 
-How the company wants customers to perceive it.
+How Acme Corp should be perceived
 
-- [Brand platform](./brand-platform.md) - Mission, vision, and voice of the company.
-- [Brand guidelines](./guidelines/index.md) - How to apply the brand in design and copy.
-  - [Typography](./guidelines/typography.md) - Fonts and type scale.
+- [Brand Platform](./brand-platform.md) - mission, vision, voice of Acme Corp
+- [Brand Guidelines](./guidelines/index.md) - how brand should be used
+  - [Typography](./guidelines/typography.md) - fonts used by Acme Corp
 ```
 
-- Entry form: `- [Title](path) - description`, reusing the concept's `title` and `description` exactly. Nesting goes one level deep at most. A table is fine when it helps navigation.
-- A subdirectory `index.md` has no frontmatter.
-- The bundle-root `index.md` may have frontmatter: `okf_version: "0.3"`, `title`, `description`, `license`. A new bundle gets the first three. Never remove existing root keys.
+A subdirectory `index.md` has no frontmatter. The bundle-root `index.md` may have `okf_version: "0.3"`, `title`, `description` and `license` frontmatter; add the first three in a new bundle and keep existing keys.
 
-## Links
+### Links
 
-Use `[text](target)` links, never `[[wikilinks]]`. A relative target resolves from the file's directory; a target starting with `/` resolves from the bundle root. Percent-encode spaces (`my%20notes.md`). Do not link to files that do not exist, and do not create a file only to make a link work.
+Use native Markdown links with human-readable titles. Use relative paths for internal files. Do not use wikilinks. Do not link to files that do not exist.
 
-## Workflow
+## Create and update concepts
 
-| Request | Procedure |
-| --- | --- |
-| Answer a question | **Read** |
-| Add or change knowledge | **Read**, then **Create Or Update** |
-| Make a large document easier to retrieve from | **Read**, then **Split** |
-| Check, fix, or make a bundle conformant | **Repair** |
-| Turn Markdown files into a knowledge base | **Repair**, then **Split** where a split condition applies |
-
-### Read
-
-1. Start at the `index.md` of the directory the user names, or at the bundle root.
-2. Pick every entry whose title or description shares the subject of the question or material.
-3. Read the frontmatter of each candidate; read the body only when it is relevant.
-4. Follow links only when you need more context. Search again if the answer is still missing.
-
-Do not read every file to find one fact. Read a file in full before you change it or judge whether it owns material.
-
-### Create Or Update
+For new material, first check whether a relevant concept or directory exists. Then use this table to choose whether to merge, ignore, or create a concept.
 
 | Situation | Action |
 | --- | --- |
-| A concept already contains the material | Ignore it. Do not copy its facts. |
-| A concept matches the topic | Merge the material into the section that fits (add a section only if none does). |
-| A directory matches, but no concept in it fits | Create a concept there and add it to the `index.md`. |
-| A concept is too large or covers several reusable subjects | **Split**. |
-| Two or more concepts or directories could own the material | Stop and ask (**Stop Conditions**), even if one of them matches. |
+| An existing directory matches the topic, but material does not fit cleanly into its concepts | Create a new concept in this directory |
+| An existing concept already contains the material | Ignore the new material. Do not copy facts from it. |
+| An existing concept matches the topic | Merge the material into that concept |
+| Ownership is unclear or multiple concepts could plausibly own the topic | Stop and ask |
 
-- When material is partly present, merge only the new facts and report the rest as already present.
-- When nothing matches, create the concept in the closest directory, or at the bundle root.
-- Dates that record your edit (log headings, `generated.at`, keys such as `modified`) use today's date.
-- If a changed directory has a `log.md`, add an entry for the change.
+Follow the progressive disclosure rules when you create or update concepts.
 
-### Split
+## Progressive disclosure
 
-Split a document along subject boundaries when it is too long or dense to retrieve from selectively, or when its sections are topics that readers can use on their own. Do not split a short document.
+Divide the concept along a cohesive subject or a logical semantic boundary when either condition applies:
 
-1. Make a directory `<name>/` next to `<name>.md` with an `index.md`. A short overview and general rules may stay there.
-2. Make each chunk one flat concept with complete frontmatter, and move its body text unchanged. Its heading becomes the `#` title, and its subheadings move up one level. Make a chunk a subdirectory only when several of its subsections meet a split condition themselves.
-3. Give each chunk a descriptive kebab-case filename, for example `first-contact-and-intake.md`, never `part-1.md`.
-4. Keep each fact in one place.
-5. Update the parent `index.md` and every link to the old path. A link to a section that became a concept points to that concept, without the `#fragment`.
-6. Delete `<name>.md`. Keep a deprecated stub there only when the user says outside tools link to it.
+- Its length or conceptual density prevents efficient selective retrieval.
+- Its sections contain cohesive topics that readers can reuse.
 
-When the document is the only one in a new knowledge base, the concepts may go in the bundle root.
+Each chunk must have a human-readable kebab-case filename. Move body text unchanged, update every link to the old file, and delete it.
 
-### Repair
+```text
+customer-journey/
+├── index.md
+├── first-contact-and-intake.md
+├── arrangement-decisions.md
+└── post-service-follow-up.md
+```
 
-1. Scope: the directory the user names, or the whole bundle. Control files are out of scope.
-2. Run the linter (see **Validation**), then read every file in scope and check the rest of the checklist.
-3. Fix in place, in the checklist's fix order, keeping all content and existing body text unchanged:
-   - a knowledge file or concept missing required fields: add them, keep its path, and list it in its index;
-   - a directory with concepts but no `index.md`: create one (at the root, with bundle frontmatter);
-   - a subdirectory `index.md` with frontmatter: remove the frontmatter, keep the title and overview;
-   - a concept with a reserved filename: rename it to a descriptive kebab-case name and update its links;
-   - a link to a missing file: fix the path if the file exists elsewhere, otherwise keep the text and drop the link;
-   - other frontmatter problems: as the frontmatter reference says (for example `sources` as mappings).
-4. Run the linter again until it exits 0. When nothing is wrong, change nothing.
+## Repair
 
-## Stop Conditions
+To check or fix a bundle, run the linter and the checklist (see **Validation**), fix what they report, and keep existing body text unchanged. When nothing is wrong, change nothing.
 
-When requirements cannot all be true, or ownership is unclear: make no edits, name the conflicting requirements or the candidate owners, ask which one wins or should own the material, and report validation as skipped.
+## Stop conditions
+
+When requirements conflict or ownership is unclear: make no edits, name the conflicting requirements or candidate concepts, ask which one should win, and report validation as skipped.
 
 ## Validation
 
-After any edit, and for every **Repair** request, run the linter and apply the [validation checklist](./references/validation-checklist.md) to the directories you changed (for **Repair**, the whole scope). When material was already present, run the linter and report its result. A **Read** request needs no validation; a stopped request skips it.
-
-Linter: `node <skill-dir>/scripts/lint.mjs <bundle-root>`, where `<skill-dir>` is the directory of this `SKILL.md`.
+After any change, and for every check or repair request, run `node <skill-dir>/scripts/lint.mjs <bundle-root>` (`<skill-dir>` is this skill's directory) until it exits 0, then read [validation checklist](./references/validation-checklist.md).
 
 ## Writing
 
-**Repair** and **Split** move existing body text without rewriting it. Apply [writing style](./references/writing-style.md) and [content format](./references/content-format.md) only to text you write, or when the user asks you to rewrite the content. Never make a table for data the source does not give.
+Apply [writing style](./references/writing-style.md) and [content format](./references/content-format.md) to text you write. Do not rewrite existing text unless the user asks.
 
 ## Output
 
-- Changed files: the final tree of each changed directory with files marked created, changed, renamed, or deleted; concepts created, merged, or skipped (with the reason and the facts left out); the linter results; the files changed.
-- No changes: say "No files changed" and why (for example, the concept that already holds the material), plus the validation result.
-- **Read**: the answer, the concept paths that support it, and the files you read.
-- Stopped: the question for the user, with the candidates or conflicting requirements.
+Report the final tree, the concepts created, merged and ignored, the validation result, and the files changed. When nothing changed, say "No files changed" and why. For a question, give the answer and the paths of the concepts it comes from.
