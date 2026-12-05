@@ -1,6 +1,6 @@
 # Validation Checklist
 
-This is the required final pass after every create, update, or split. Check every directory that you touched and every file that links into it. Do not skip it.
+This is the required final pass after every edit and for every check or repair request. Scope: after an edit, every directory that you changed and every file that links into it; for a check or repair request, the whole scope the user named. Do not skip it.
 
 ## Linter
 
@@ -13,6 +13,8 @@ node <skill-dir>/scripts/lint.mjs <bundle-root>
 ```
 
 `<skill-dir>` is the directory of this skill (the one that contains this `references/` directory). Exit code 1 means errors: fix them and run it again until it exits 0. Warnings do not fail the run; read them and fix the ones that apply. `node <skill-dir>/scripts/lint.mjs --help` shows usage.
+
+The linter does not check: percent-encoding of reserved characters other than spaces, the reuse rules, control-file changes, and whether `type` reuses an existing type. Check those by reading.
 
 If Node.js is not available, check every item below by hand and say so in the report.
 
@@ -31,7 +33,7 @@ To gate a docs build in CI, fail the step on a non-zero exit, for example in Git
 - text values that look like numbers, booleans, or dates are quoted
 - `sources`, when present, is a list of mappings and every entry has `resource`
 - keys that you did not change keep their original values and form
-- every `.md` file that holds knowledge, is not reserved, and is not a control file has frontmatter with `type`; otherwise it is not a concept
+- every `.md` file in scope that holds knowledge, is not reserved, and is not a control file is a concept: it has frontmatter with a non-empty `type` (the linter warns `not-a-concept` for files that do not)
 
 ## Reserved Files
 
@@ -43,14 +45,14 @@ To gate a docs build in CI, fail the step on a non-zero exit, for example in Git
 ## Index Coverage
 
 - every directory that contains concepts has an `index.md` with a `#` title and a short overview
-- every concept, asset, and subdirectory in the directory has one entry in that directory's `index.md`
+- every concept and asset in the directory, and every subdirectory that holds concepts or assets, has one entry in that directory's `index.md`; control files, `index.md`, and `log.md` are not listed
 - every concept entry has the form `- [Title](path) - description` and reuses the concept's `title` and `description` (or is a table row with the same link and description)
 - nesting goes at most one level deep
 - no entry points to a file that does not exist
 
 ## Links
 
-- every link uses `[text](target)` syntax; no `[[wikilinks]]` remain
+- every link uses `[text](target)` syntax; no `[[wikilinks]]` remain (a bare URL in text is not a link)
 - every relative target resolves from the directory of the file that contains the link
 - every target that starts with `/` resolves from the bundle root
 - every in-bundle target exists

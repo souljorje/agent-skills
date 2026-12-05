@@ -46,7 +46,7 @@ verified:
 ```
 
 - `generated`: how the current content was made. `by` is required. `at` is the time of the last meaningful change to the content. Use when you know who or what wrote the content.
-- Update `generated.at` when you change the meaning of the content. Do not update it for format, whitespace, or link repairs.
+- When you change the meaning of the content, set `generated.by` to yourself as `<producer>/<version>` (for example `docs_agent/1.4`, or the agent or tool name you run as) and `generated.at` to now. Do not change `generated` for format, whitespace, link, or frontmatter repairs.
 - `verified`: a list of `{ by, at }` events; both keys are required in each event. Use when a person or process confirmed the content. One event may be a bare mapping without the list dash.
 - Never delete old `verified` events. An event older than `generated.at` stays as history.
 - Only a person may add a `human:` verification. Do not add one for your own edits.
@@ -84,7 +84,7 @@ stale_after: "2027-01-01T00:00:00Z"
 - date-time with an offset: `"2026-06-30T14:00:00Z"` (preferred for `generated.at` and `verified[].at`)
 - date only: `"2026-06-30"` (the start of that day in UTC)
 
-A date-time without an offset is not valid. Quote timestamps.
+A date-time without an offset is not valid. Follow the quoting that the bundle already uses; in a new bundle, quote timestamps. Timestamps that record your edit use the current time, not the date of events in the content.
 
 ## Extension Keys
 
@@ -126,4 +126,4 @@ license: CC-BY-4.0
 
 - Date headings use `YYYY-MM-DD`, newest date first.
 - Entries are prose. The bold first word is a convention, not a requirement.
-- When a `log.md` exists in a directory that you change, add an entry under today's date. Create a `log.md` only when the user asks for one.
+- When a `log.md` exists in a directory that you change, add an entry under today's date (add the heading at the top if it is missing). Create a `log.md` only when the user asks for one.

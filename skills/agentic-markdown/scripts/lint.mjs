@@ -26,10 +26,11 @@
  *                   control file
  *   reserved        `index.md` and `log.md` are never concepts: no frontmatter in any
  *                   `log.md` or subdirectory `index.md`; root `okf_version` is a
- *                   quoted string; `log.md` date headings use YYYY-MM-DD
+ *                   quoted string; `log.md` date headings use YYYY-MM-DD, newest first
  *   index           every directory that holds concepts (directly or below) has an
  *                   `index.md` with a `#` title and one entry for each concept, asset,
- *                   and subdirectory; concept list entries carry a description (warn)
+ *                   and subdirectory; concept list entries carry the concept's
+ *                   `description` (warn)
  *   link            every in-bundle link target exists (relative to the file, or from
  *                   the bundle root when it starts with `/`); targets are
  *                   percent-encoded; no [[wikilinks]]; `#fragment` exists (warn);
@@ -498,19 +499,26 @@ for (const file of files.filter((f) => f.endsWith(".md"))) {
         file,
         1,
         name === "log.md"
-          ? "`log.md` is reserved and has no frontmatter. If this is a concept, rename it."
-          : "A subdirectory `index.md` has no frontmatter. `index.md` is never a concept.",
+          ? "`log.md` is a reserved name and must not have frontmatter. If this file is a concept, rename it."
+          : "A subdirectory `index.md` must not have frontmatter. `index.md` is never a concept.",
       );
     }
     if (file === rootIndex && doc.fm && "okf_version" in doc.fm && typeof doc.fm.okf_version !== "string") {
       addIssue("error", "reserved", file, 1, '`okf_version` must be a quoted string, for example `okf_version: "0.3"`.');
     }
     if (name === "log.md") {
+      let previous = null;
       maskCode(split.body).forEach((line, idx) => {
         const m = line.match(/^##\s+(.+?)\s*$/);
-        if (m && !/^\d{4}-\d{2}-\d{2}$/.test(m[1])) {
+        if (!m) return;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(m[1])) {
           addIssue("error", "reserved", file, split.bodyStart + idx, `\`log.md\` date heading must be YYYY-MM-DD, found "${m[1]}".`);
+          return;
         }
+        if (previous && m[1] > previous) {
+          addIssue("error", "reserved", file, split.bodyStart + idx, `\`log.md\` dates must be newest first: ${m[1]} comes after ${previous}.`);
+        }
+        previous = m[1];
       });
     }
     continue;
@@ -618,8 +626,13 @@ for (const dir of dirs) {
     if (concepts.has(dest) && path.dirname(dest) === dir) {
       const lineText = lines[link.line - doc.bodyStart] ?? "";
       const isListItem = /^\s*([-*+]|\d+[.)])\s/.test(lineText);
-      if (isListItem && !link.after.replace(/^[\s\-–—:|]+/, "").trim()) {
+      const described = link.after.replace(/^[\s\-–—:|]+/, "").trim();
+      const wanted = docs.get(dest)?.fm?.description;
+      const norm = (t) => String(t).replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim().toLowerCase();
+      if (isListItem && !described) {
         addIssue("warn", "index", index, link.line, `Entry for ${rel(dest)} has no description.`);
+      } else if (isListItem && typeof wanted === "string" && norm(described) !== norm(wanted)) {
+        addIssue("warn", "index", index, link.line, `Entry description for ${rel(dest)} differs from its frontmatter \`description\`.`);
       }
     }
   }
