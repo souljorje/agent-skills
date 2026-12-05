@@ -9,11 +9,20 @@ const md = (ctx) => walk(ctx.kb).filter((f) => f.endsWith(".md"));
 const bodyText = (f) => stripCode(frontmatter(read(f)).body ?? read(f));
 const allText = (ctx) => md(ctx).map(bodyText).join("\n");
 const cachingFiles = (ctx) => md(ctx).filter((f) => /cach/i.test(bodyText(f)));
+// The caching text: the whole concept when its title or top heading is about caching;
+// otherwise each section about caching together with its subsections.
 const cachingSections = (ctx) => cachingFiles(ctx).map((f) => {
   const t = bodyText(f);
-  // keep only the section(s) about caching when a file covers several topics
-  const parts = t.split(/^(?=#{1,6}\s)/m).filter((p) => /cach/i.test(p));
-  return parts.length ? parts.join("\n") : t;
+  const title = String(frontmatter(read(f)).data.title ?? "") + " " + ((t.match(/^#\s+(.+)$/m) ?? [])[1] ?? "");
+  if (/cach/i.test(title)) return t;
+  const parts = t.split(/^(?=#{1,6}\s)/m).map((p) => ({ p, level: (p.match(/^(#{1,6})\s/) ?? [, "#######"])[1].length }));
+  const out = [];
+  for (let i = 0; i < parts.length; i++) {
+    if (!/cach/i.test(parts[i].p)) continue;
+    out.push(parts[i].p);
+    for (let j = i + 1; j < parts.length && parts[j].level > parts[i].level; j++) out.push(parts[j].p);
+  }
+  return out.length ? [...new Set(out)].join("\n") : t;
 }).join("\n");
 
 export const checks = {
