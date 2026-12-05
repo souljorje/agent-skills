@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
+# Run from a fresh temporary directory. Creates ./kb (bundle root) with one
+# legacy service doc that has no frontmatter.
 set -euo pipefail
-# Materializes a legacy single-file service doc for the absent-data-and-flow brief.
-cat > service.md <<'EOF'
+mkdir -p kb
+cat > kb/service.md <<'EOT'
 # Pricing Service
 
 The pricing service computes quotes. A request hits the API gateway, then the
@@ -24,4 +26,4 @@ the rate table; loyalty is looked up per customer; promo discounts expire.
 
 To deploy: build, push, run migrations, flip the flag. To roll back: flip the
 flag back. On call, check the Rate Service health first; it is the usual culprit.
-EOF
+EOT

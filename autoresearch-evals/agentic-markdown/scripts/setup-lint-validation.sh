@@ -1,37 +1,60 @@
 #!/usr/bin/env bash
+# Run from a fresh temporary directory. Creates ./kb (bundle root) with
+# deliberate structural defects that the linter reports.
 set -euo pipefail
-# Materializes a small wiki with deliberate structural defects for the
-# lint-validation brief: a Source not under a section, a broken inline link,
-# and a Source pointing at a missing entrypoint.
-mkdir -p guide
+mkdir -p kb/guide
 
-cat > index.md <<'EOF'
+cat > kb/index.md <<'EOT'
 ---
-title: Service Guide
-tags: [guide]
+okf_version: "0.3"
+title: Service guide
+description: Setup and operations docs for the service.
 ---
 
-# Service Guide
+# Service guide
 
 Overview of the service and how its docs are organized.
 
-Source: [Setup](./guide/setup.md)
+- [Guide](./guide/index.md) - Setup and operations guides.
 
 See the [historical notes](./notes-that-do-not-exist.md) for background.
+EOT
 
-## Operations
-
-Day-to-day operational tasks.
-Source: [Operations](./guide/ops.md)
-EOF
-
-cat > guide/setup.md <<'EOF'
+cat > kb/guide/index.md <<'EOT'
 ---
+title: Guide
+---
+
+# Guide
+
+Setup and operations guides.
+
+- [Setup](./setup.md) - How to set up the service for the first time.
+EOT
+
+cat > kb/guide/setup.md <<'EOT'
+---
+type: Procedure
 title: Setup
-tags: [guide]
+description: How to set up the service for the first time.
+tags: [guide, setup]
 ---
 
 # Setup
 
-How to set up the service for the first time.
-EOF
+1. Install the CLI.
+2. Run `service init`.
+3. Continue with [[operations]] once the service is up.
+EOT
+
+cat > kb/guide/operations.md <<'EOT'
+---
+type: Procedure
+title: Operations
+tags: [guide]
+---
+
+# Operations
+
+Restart the service with `service restart`. Check health at `/healthz`.
+EOT
