@@ -9,34 +9,27 @@
   "runs_per_configuration": 3,
   "configurations": {
     "with_skill": {
-      "pass_rate_mean": 0.9973,
-      "pass_rate_stddev": 0.0157
+      "pass_rate_mean": 1.0,
+      "pass_rate_stddev": 0.0
     },
     "without_skill": {
       "pass_rate_mean": 0.7433,
       "pass_rate_stddev": 0.2562
     }
   },
-  "delta_pass_rate": 0.254,
+  "delta_pass_rate": 0.2567,
   "gate": {
     "min_pass_rate": 0.9,
     "min_passing_runs": 2,
     "pass": true
   },
-  "clarity_mean": 7.61,
+  "clarity_mean": 7.51,
   "cases": {
     "absent-data-and-flow": {
       "passing_runs": {
-        "with_skill": 2,
+        "with_skill": 3,
         "without_skill": 0
-      },
-      "failed_assertions": [
-        {
-          "text": "The API gateway, quote builder, discount resolver and Rate Service are all named in Markdown text outside code blocks",
-          "runs": 1,
-          "cause": "skill"
-        }
-      ]
+      }
     },
     "conformant-zero-edits": {
       "passing_runs": {
