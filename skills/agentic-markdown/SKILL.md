@@ -64,12 +64,12 @@ Body content.
 
 Required frontmatter (this skill requires all four, OKF requires only `type`):
 
-- `type`: a short name for the kind of concept, for example `Playbook`, `Reference`, `Policy`, `Person`, `Meeting`. Reuse a type that the bundle already uses before you make a new one.
+- `type`: a short name for the kind of concept, for example `Playbook`, `Reference`, `Policy`, `Person`, `Meeting`, `Glossary`. Reuse a type that the bundle already uses before you make a new one. In a bundle without types, pick the plainest name for what the document is.
 - `title`: the human-readable subject.
 - `description`: one navigational sentence that tells what the concept contains, why it matters, or when to read it.
 - `tags`: a YAML list with at least one short retrieval term. An empty list counts as missing.
 
-If an existing concept lacks a required field, fill it from that concept's own content: for `description`, one sentence that summarizes the body; for `type`, a type that the bundle already uses for similar concepts, or else a short name for the kind of document. Never invent facts. Fill an extension key (for example `owner`) only with a value that you know; otherwise leave it out.
+If an existing concept lacks a required field, fill it from that concept's own content: for `description`, one sentence that says what the body covers, with no facts that the body does not state; for `type`, a type that the bundle already uses for similar concepts, or else a short name for the kind of document. Never invent facts. Fill an extension key (for example `owner`) only with a value that you know (from the user or the bundle); otherwise leave it out.
 
 Frontmatter syntax:
 
@@ -79,7 +79,7 @@ Frontmatter syntax:
 - Timestamps: follow the form that the bundle already uses. In a new bundle, quote them.
 - When you edit a file, keep keys that you do not know and do not reformat values that you did not change. Fix a value only when it breaks a rule here, for example an unquoted `okf_version`.
 
-All other fields are optional. Read [frontmatter reference](./references/frontmatter.md) before you create or edit a concept whose frontmatter has or needs any field other than the four required ones (for example `sources`, `generated`, `verified`, `status`, or extension keys such as `owner`), and before you edit a `log.md`.
+All other fields are optional. Read [frontmatter reference](./references/frontmatter.md) before you create, edit, or check a concept whose frontmatter has or needs any field other than the four required ones (for example `sources`, `generated`, `verified`, `status`, or extension keys such as `owner`), and before you edit a `log.md`.
 
 Body:
 
@@ -95,7 +95,7 @@ Control files are not concepts. Never add frontmatter to them, never give them a
 Every directory that holds concepts, directly or in a subdirectory, has an `index.md` with:
 
 1. A `#` title.
-2. A short overview of the group.
+2. A short overview of the group. It may include short `##` sections with content about the whole group (for example general rules) before the entries.
 3. Contents: one entry for each direct child: each concept and asset in the directory, and each subdirectory that holds concepts or assets.
 
 ```md
@@ -133,7 +133,7 @@ Pick the procedure that matches the request:
 | Answer a question from the bundle | **Read** |
 | Add or change knowledge | **Read**, then **Create Or Update** |
 | Make a large document easier to retrieve from | **Read**, then **Split** |
-| Check or fix a bundle | **Repair** |
+| Check, fix, or make a bundle conformant | **Repair** |
 | Turn existing Markdown files into a knowledge base | **Repair** (add frontmatter and indexes), then **Split** each file that meets a split condition |
 
 ### Read
@@ -145,7 +145,7 @@ Pick the procedure that matches the request:
 5. Follow inline links and `## Related` links only when you need more context.
 6. If the selected concepts do not answer the question, search again.
 
-These steps are for finding candidates. Do not read every file to find one fact. Before you change a file, read all of it.
+Steps 3 and 4 are for lookups. Do not read every file to find one fact. When you will change a file or judge which concept owns material, read the candidates in full.
 
 ### Create Or Update
 
@@ -159,11 +159,14 @@ Find the concepts and directories that could own the new material (use **Read**)
 | An existing concept is too large or covers several reusable subjects | Follow **Split**. |
 | Ownership is unclear, or more than one concept or directory could own the topic | Stop and ask (see **Stop Conditions**). |
 
+When two or more candidates could own the material, the stop row wins, even if one of them matches the topic.
+
 - When material is partly present, merge only the new facts. Report the facts that you left out because they were already present.
 - Merge new facts into the section that matches their topic. Add a new section only when no section fits.
 - When nothing in the bundle matches, create the concept in the closest fitting directory, or at the bundle root when the bundle has no directories. Create a new directory only when two or more concepts share the topic.
 - A related concept that lists the new or changed concept, for example a member list, may get a one-line link to it. Keep the details in one place.
 - Dates that record your edit (log headings, `generated.at`, extension keys such as `modified`) use today's date, not the date of events in the content.
+- If a directory that you change has a `log.md`, add an entry for the change (format in the frontmatter reference).
 
 ### Split
 
@@ -172,17 +175,17 @@ Divide a document along a cohesive subject or a logical semantic boundary when e
 - Its length or conceptual density prevents efficient selective retrieval.
 - Its sections contain cohesive topics that readers can use again on their own.
 
-Do not split a short, easy-to-scan document. Do not split for symmetry.
+Do not split a short, easy-to-scan document. Do not split for symmetry. As a guide, a document under about 100 lines with a few sections is short.
 
 When you split `<name>.md`:
 
 1. Make a directory `<name>/` next to the file, with an `index.md`. Short content about the whole group (an overview, a few general rules) may stay in the index overview. Everything else goes into concepts.
-2. Make each chunk one flat concept with complete frontmatter. This is the default. Make a chunk a subdirectory with its own `index.md` only when each of its subsections can be used on its own. When a section becomes a concept, its heading becomes the `#` title and its subsections move up one level.
+2. Make each chunk one flat concept with complete frontmatter. This is the default. Make a chunk a subdirectory with its own `index.md` only when two or more of its subsections each meet a split condition on their own. When a section becomes a concept, its heading becomes the `#` title and each subsection heading is promoted by one level (`###` becomes `##`).
 3. Name each chunk with a human-readable kebab-case filename that describes its subject, for example `first-contact-and-intake.md`. Never use vague names such as `part-1.md` or `misc.md`.
 4. Keep the visible heading text of each chunk as its `title` when it is clear.
 5. Keep each fact in one place. Do not leave a copy of moved content in the index or in another concept.
 6. Update the parent directory's `index.md` and every link in the bundle that pointed to the old path. For a link with a `#fragment`: if the section became its own concept, link to that concept and drop the fragment; otherwise link to the new file and keep or fix the fragment.
-7. Delete `<name>.md`. If tools or other bundles outside this one may link to it, replace it with a short deprecated concept instead (see the frontmatter reference).
+7. Delete `<name>.md`. Keep a short deprecated concept at the old path instead (see the frontmatter reference) only when the user says that tools or other bundles link to it.
 
 When the file to split is the only document of a new knowledge base, put the concepts in the bundle root itself (skip step 1's new directory) unless they form a group next to other content; the bundle-root `index.md` lists them.
 
@@ -193,10 +196,12 @@ When the file to split is the only document of a new knowledge base, put the con
 3. Read every file in the scope fully, and check the rest of the checklist.
 4. Fix problems in place, in the checklist's fix order. Keep all content.
    - A knowledge file without frontmatter, or a concept that lacks a required field: add the missing fields (see **Concept Document**), keep its body and path, and add it to its directory's index.
+   - A directory that holds concepts but has no `index.md`: create one (see **Index File**). At the bundle root, add the bundle frontmatter.
    - A subdirectory `index.md` with frontmatter: remove the frontmatter; keep a `#` title and the overview.
    - A concept with a reserved filename: rename it to a descriptive kebab-case name and update every link to it.
    - A link to a file that does not exist: correct the path if the file exists elsewhere; otherwise remove the link, keep its text as plain text, and reword the sentence if it no longer makes sense.
    - Other frontmatter problems: fix the value as the frontmatter reference describes, for example convert `sources` strings to mappings.
+   - Text that you write (descriptions, overviews) follows **Writing**. Do not rewrite existing body text.
 5. Run the linter again until it exits 0.
 6. When nothing is wrong, change nothing.
 
@@ -213,15 +218,17 @@ Read a file that no index or link reaches only when the user names it.
 
 ## Validation
 
-Apply [validation checklist](./references/validation-checklist.md), including its linter run: `node <skill-dir>/scripts/lint.mjs <bundle-root>`, where `<skill-dir>` is the directory that contains this `SKILL.md`.
+First find your run in this table:
 
 | Run | Validation |
 | --- | --- |
-| You edited files | Required: checklist and linter on the directories you changed |
-| **Repair** request | Required: checklist and linter on the whole scope, even when nothing changed |
+| You edited files | Required: linter, then the checklist for each directory you changed and each file that links into it |
+| **Repair** request | Required: linter, then the checklist for the whole scope, even when nothing changed |
 | **Create Or Update** with no edits (material already present) | Run the linter on the bundle root and report its result |
 | **Read** request | Not applicable |
 | Stopped (see **Stop Conditions**) | Skipped |
+
+The checklist is [validation checklist](./references/validation-checklist.md). The linter always runs on the bundle root: `node <skill-dir>/scripts/lint.mjs <bundle-root>`, where `<skill-dir>` is the directory that contains this `SKILL.md`.
 
 ## Writing
 
@@ -237,7 +244,7 @@ For a request that changed files, report:
 - final tree of each directory that you changed, with each file marked created, changed, renamed, or deleted
 - concepts created, merged, renamed, deleted, and skipped, with the reason for each skip and the facts left out of each merge
 - index files created or updated
-- validation result: the first linter result, the fixes, and the final result
+- validation result: the linter result after your edits (and, for **Repair**, the result before them), the fixes, and the final result
 - files changed, including renamed and deleted files
 
 For a request that changed nothing (not a **Read** request and not stopped), say "No files changed" and why (for example, the concept that already holds the material), plus the validation result from the table in **Validation**.

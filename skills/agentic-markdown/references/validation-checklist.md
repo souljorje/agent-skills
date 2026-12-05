@@ -1,10 +1,10 @@
 # Validation Checklist
 
-This is the required final pass after every edit and for every check or repair request. Scope: after an edit, every directory that you changed and every file that links into it; for a check or repair request, the whole scope the user named. Do not skip it.
+Use this checklist when the Validation table in `SKILL.md` requires it. Scope: after an edit, every directory that you changed and every file that links into it; for a check or repair request, the whole scope the user named.
 
 ## Linter
 
-Running the linter is part of this pass. It checks the structural items below (frontmatter, required fields, reserved files, index coverage, links). Run it first, then check by reading what a script cannot check (duplicate facts, reuse, control files, meaning).
+Running the linter is part of this pass. It checks the structural items below (frontmatter, required fields, reserved files, index coverage, links) across the whole bundle. Run it first, then check by reading what a script cannot check (duplicate facts, reuse, control files, meaning).
 
 The script has no dependencies. Run it from any directory and pass the bundle root:
 
@@ -30,7 +30,7 @@ To gate a docs build in CI, fail the step on a non-zero exit, for example in Git
 - every concept has non-empty `type`, `title`, `description`, and `tags` (a list with at least one item)
 - `type` reuses an existing type of the bundle when one fits
 - no frontmatter block has duplicate keys
-- text values that look like numbers, booleans, or dates are quoted
+- text values that look like numbers or booleans are quoted; timestamps follow the form that the bundle already uses (quoted in a new bundle)
 - `sources`, when present, is a list of mappings and every entry has `resource`
 - keys that you did not change keep their original values and form
 - every `.md` file in scope that holds knowledge, is not reserved, and is not a control file has frontmatter with a non-empty `type` (the linter warns `not-a-concept` for files that do not)
