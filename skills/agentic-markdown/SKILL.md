@@ -114,7 +114,7 @@ Divide the concept along a cohesive subject or a logical semantic boundary when 
 - Its length or conceptual density prevents efficient selective retrieval.
 - Its sections contain cohesive topics that readers can reuse.
 
-Each chunk must have a human-readable kebab-case filename. Move body text unchanged, update every link to the old file, and delete it.
+Each chunk must have a human-readable kebab-case filename. To split `<name>.md`, make a directory `<name>/` whose `index.md` holds the overview, move each chunk's body text unchanged, update every link to `<name>.md`, and delete `<name>.md`.
 
 ```text
 customer-journey/
