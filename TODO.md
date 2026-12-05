@@ -1,4 +1,4 @@
 - agentic markdown recipes/templates: recursive AGENTS.md, knowledge base, personal stuff, etc
 - add templates for skills
 - run skill-autoresearch for skill-autoresearch
-- evaluate content-format table for agentic-markdown: A/B against 3.0.0, ship in 3.1.0 only if it changes outcomes
+- evaluate the content-format reference that ships in agentic-markdown 3.0.0 (`references/content-format.md`): an A/B with and without it decides whether to keep or remove it
