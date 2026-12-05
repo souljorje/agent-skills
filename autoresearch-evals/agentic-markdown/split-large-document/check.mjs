@@ -59,12 +59,22 @@ export const checks = {
   "09-card-rule-once": (ctx) => { const n = countAcross(ctx.kb, CARD); return [n === 1, `found ${n} time(s)`]; },
   "10-quick-rules-once": (ctx) => { const n = countAcross(ctx.kb, "Never reveal private account data in chat."); return [n === 1, `found ${n} time(s)`]; },
   "11-numbered-lines-kept": (ctx) => {
-    const spec = [[/^Refund step \d{3}/, 130], [/^Email reset step \d{3}/, 45], [/^Device challenge check \d{3}/, 40], [/^Recovery escalation rule \d{3}/, 28], [/^FAQ case \d{3}/, 32]];
+    // a kept line may start with a list or quote marker ("- ", "1. ", "> ")
+    const P = "^\\s*(?:(?:[-*+>]|\\d+[.)])\\s+)?";
+    const spec = [[new RegExp(P + "Refund step \\d{3}"), 130], [new RegExp(P + "Email reset step \\d{3}"), 45], [new RegExp(P + "Device challenge check \\d{3}"), 40], [new RegExp(P + "Recovery escalation rule \\d{3}"), 28], [new RegExp(P + "FAQ case \\d{3}"), 32]];
     const got = spec.map(([re, n]) => [re.source, countLines(ctx.kb, re), n]);
-    return [got.every(([, a, b]) => a === b), got.map(([s, a, b]) => `${s}: ${a}/${b}`).join("; ")];
+    return [got.every(([, a, b]) => a === b), got.map(([s, a, b]) => `${s.replace(P, "")}: ${a}/${b}`).join("; ")];
   },
   "12-links-resolve": checkLinks,
   "13-linter-clean": checkLint,
 };
+
+// File-level self-test inputs: kept lines written as list items must pass; lost or duplicated lines must fail.
+const rewrite = (kb, fn) => { const f = path.join(kb, "support-guide.md"); fs.writeFileSync(f, fn(fs.readFileSync(f, "utf8"))); };
+export const fileTests = [
+  { name: "numbered lines kept as list items", apply: (kb) => rewrite(kb, (t) => t.replace(/^(Refund step|Email reset step|Device challenge check|Recovery escalation rule|FAQ case) /gm, "- $1 ")), pass: ["11-numbered-lines-kept"] },
+  { name: "a refund line duplicated", apply: (kb) => rewrite(kb, (t) => t.replace(/^(Refund step 002[^\n]*)$/m, "$1\n$1")), fail: ["11-numbered-lines-kept"] },
+  { name: "FAQ lines dropped", apply: (kb) => rewrite(kb, (t) => t.replace(/^FAQ case 0[0-9]{2}[^\n]*\n/gm, "")), fail: ["11-numbered-lines-kept"] },
+];
 
 runCheck(import.meta.url, checks);

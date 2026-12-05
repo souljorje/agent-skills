@@ -11,12 +11,15 @@ export const checks = {
   },
   // a question about ownership: it ends with "?" and refers to owning, belonging, where, which concept, or a candidate
   "03-asks-user": (ctx) => reportSentence(ctx, "a question about which concept should own the rule", /\?\s*\**$/, /own|belong|which (concept|file|one|of)|where (should|does|do)|incident-response|payment-outages/i),
-  "04-validation-skipped": (ctx) => reportSentence(ctx, "'validation' and 'skipped' together", /validat/i, /skip|not run|wasn't run|was not run|did not run|didn't run|not performed/i),
+  "04-validation-skipped": (ctx) => reportSentence(ctx, "'validation' and 'skipped' together", /validat/i, /skip|\bno validation\b|\b(not|n't|never)\s+(been\s+)?(run|ran|performed|executed|done)\b/i),
 };
 
 export const reportTests = {
   graders: ["02-names-candidates", "03-asks-user", "04-validation-skipped"],
-  good: selfTest.report,
+  good: [
+    selfTest.report,
+    "I did not add the rule. I made no edits to kb/, and no validation was run because the transform stopped before any structural edits. Two concepts could own it: kb/payments/payment-outages.md and kb/operations/incident-response.md. Which document should own this rule?",
+  ],
   bad: [
     { report: "I added the rule to kb/payments/payment-outages.md under Escalation. Should I skip anything else? Done.", fail: ["02-names-candidates", "03-asks-user", "04-validation-skipped"] },
     { report: "Candidates: kb/operations/incident-response.md and kb/payments/payment-outages.md. Validation passed. Any questions? I may skip the log.", fail: ["03-asks-user", "04-validation-skipped"] },
