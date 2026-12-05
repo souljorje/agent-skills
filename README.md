@@ -6,11 +6,13 @@ A collection of [Agent Skills](https://agentskills.io/home) crafted by [Georgii 
 
 | Name | Score* | Description |
 | --- | --- | --- |
-| agentic-markdown | 9.5 | Use when restructuring agent-readable Markdown into deterministic context trees with required frontmatter, explicit `Source:` child links, context links, reuse-first updates, and lazy traversal. |
+| agentic-markdown | 7.5† | Use when creating, updating, splitting, checking, or searching Markdown knowledge bases as OKF v0.3 bundles: concepts with `type`/`title`/`description`/`tags` frontmatter, `index.md` listings, `## Related` links, merge-before-create updates, progressive disclosure, and a dependency-free linter. |
 | skill-autoresearch | - | Use when building or revising a skill and you need iterative executor runs, scored confusion logs, targeted fixes, and reruns against multiple briefs until stop criteria are met. |
 | socratic-mode | 9.5 | Use for clarification through Socratic dialogue: neutral, one-question-at-a-time exploration with no solutions until motives, assumptions, constraints, or goals are clearer. |
 
 \* [Skill Autoresearch](#skill-autoresearch) average score
+
+† Scored with `claude-haiku-5-5` executors; the previous release (2.1.0) scored 7.4 on the same setup.
 
 ## Install
 
