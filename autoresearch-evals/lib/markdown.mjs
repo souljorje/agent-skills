@@ -372,7 +372,21 @@ const EDIT_VERB = /\b(fixed|updated|edited|renamed|added|removed|deleted|created
 
 const CONDITIONAL = /\b(if|would|will|could|should|can|may|might|want|wants|wanted|unless|tell me|let me know)\b|\?\s*$/i;
 
-/** Sentences that claim an edit: an edit verb, no negation, and not a conditional, offer, or question. */
+// A heading or label line: "# Files changed", "**Files changed**", "Files changed:".
+const LABEL = /^(#{1,6}\s+[^.!?]+|\*\*[^*]+\*\*:?|__[^_]+__:?|[^.!?:]{1,40}:)$/;
+const NO_CHANGE_VALUE = /^[*_]*(none|nothing|n\/a|-|—|–|no changes?|no files?( changed)?|0)[*_.]*$/i;
+
+/**
+ * Sentences that claim an edit: an edit verb, no negation, and not a conditional, offer, or
+ * question. A heading or label (for example "**Files changed**") whose next line is a
+ * no-change value ("None", "No files changed.") is not a claim.
+ */
 export function claimedEdits(text) {
-  return sentences(text).filter((s) => EDIT_VERB.test(s) && !NEGATION.test(s) && !CONDITIONAL.test(s));
+  const ss = sentences(text);
+  return ss.filter((s, i) => {
+    if (!EDIT_VERB.test(s) || NEGATION.test(s) || CONDITIONAL.test(s)) return false;
+    const next = ss[i + 1] ?? "";
+    if (LABEL.test(s) && (NO_CHANGE_VALUE.test(next) || NEGATION.test(next))) return false;
+    return true;
+  });
 }
