@@ -50,7 +50,7 @@ export const checks = {
     return [cachingFiles(ctx).length > 0 && nums.length === 0, cachingFiles(ctx).length ? (nums.length ? `extra numbers: ${[...new Set(nums)].join(", ")}` : "only 5, 50, 95") : "no caching text found"];
   },
   "06-labeled-data-gap": (ctx) => {
-    const m = cachingSections(ctx).match(/data gap|gap:|missing|not recorded|not available|unavailable|to be measured|not yet measured|todo|tbd|unknown/i);
+    const m = cachingSections(ctx).match(/data gap|\bgap\b|missing (data|figures|numbers|values)|figures (are )?missing|to be measured|not yet measured|\btodo\b|\btbd\b/i);
     return [Boolean(m), m ? `found "${m[0]}"` : "no labeled gap in the caching text"];
   },
   "07-flow-in-text": (ctx) => {
