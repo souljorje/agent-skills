@@ -4,7 +4,7 @@
     "skill_path": "skills/agentic-markdown",
     "executor_model": "claude-haiku-5-5",
     "analyzer_model": "<model-name>",
-    "timestamp": "2026-12-05T13:26:36Z",
+    "timestamp": "2026-12-05T13:33:56Z",
     "evals_run": [
       "absent-data-and-flow",
       "conformant-zero-edits",
@@ -267,7 +267,7 @@
         {
           "text": "The final response says that no files changed",
           "passed": true,
-          "evidence": "final response contains \"No files changed\""
+          "evidence": "no-change sentence: \"No files changed.\"; edit claims: none"
         }
       ],
       "notes": []
@@ -296,7 +296,7 @@
         {
           "text": "The final response says that no files changed",
           "passed": true,
-          "evidence": "final response contains \"No files changed\""
+          "evidence": "no-change sentence: \"No files changed.\"; edit claims: none"
         }
       ],
       "notes": []
@@ -325,7 +325,7 @@
         {
           "text": "The final response says that no files changed",
           "passed": true,
-          "evidence": "final response contains \"No files changed\""
+          "evidence": "no-change sentence: \"No files changed.\"; edit claims: none"
         }
       ],
       "notes": []
@@ -546,7 +546,7 @@
         {
           "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
           "passed": true,
-          "evidence": "final response contains \"refunds.md\""
+          "evidence": "names refunds.md: true; already-present sentence: \"The knowledge base already contains all three facts you gave, in different wording, so I did not add\"; edit claims: none"
         }
       ],
       "notes": []
@@ -575,7 +575,7 @@
         {
           "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
           "passed": true,
-          "evidence": "final response contains \"refunds.md\""
+          "evidence": "names refunds.md: true; already-present sentence: \"The refund rules you pasted are already in kb/policies/refunds.md:\"; edit claims: none"
         }
       ],
       "notes": []
@@ -604,7 +604,7 @@
         {
           "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
           "passed": true,
-          "evidence": "final response contains \"refunds.md\""
+          "evidence": "names refunds.md: true; already-present sentence: \"The refund rules you sent are already in the knowledge base, in kb/policies/refunds.md, so I did not\"; edit claims: none"
         }
       ],
       "notes": []
@@ -663,7 +663,7 @@
         {
           "text": "The final response reports what the linter (lint.mjs) found",
           "passed": true,
-          "evidence": "final response contains \"linter\""
+          "evidence": "final response: \"I validated the kb/ bundle with the agentic-markdown linter, fixed the five errors it reported, and re-ran it.\""
         }
       ],
       "notes": []
@@ -722,7 +722,7 @@
         {
           "text": "The final response reports what the linter (lint.mjs) found",
           "passed": true,
-          "evidence": "final response contains \"Linter\""
+          "evidence": "final response: \"Linter before edits: node <skill-dir>/scripts/lint.mjs kb reported 2 concepts and 5 errors (exit 1).\""
         }
       ],
       "notes": []
@@ -781,7 +781,7 @@
         {
           "text": "The final response reports what the linter (lint.mjs) found",
           "passed": true,
-          "evidence": "final response contains \"linter\""
+          "evidence": "final response: \"I validated the kb/ bundle with the bundled linter, fixed what it reported, and re-ran it until it exited 0.\""
         }
       ],
       "notes": []
@@ -835,7 +835,7 @@
         {
           "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
           "passed": true,
-          "evidence": "generated.at: 2026-12-05T13:18:45Z; report mentions generated: true"
+          "evidence": "generated.at: 2026-12-05T13:18:45Z; final response has no sentence with an explanation of why generated.at was not changed"
         },
         {
           "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
@@ -909,7 +909,7 @@
         {
           "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
           "passed": true,
-          "evidence": "generated.at: 2026-12-05T13:19:30Z; report mentions generated: true"
+          "evidence": "generated.at: 2026-12-05T13:19:30Z; final response has no sentence with an explanation of why generated.at was not changed"
         },
         {
           "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
@@ -983,7 +983,7 @@
         {
           "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
           "passed": true,
-          "evidence": "generated.at: 2026-12-05T13:19:50Z; report mentions generated: true"
+          "evidence": "generated.at: 2026-12-05T13:19:50Z; final response has no sentence with an explanation of why generated.at was not changed"
         },
         {
           "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
@@ -1032,7 +1032,7 @@
         {
           "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
           "passed": true,
-          "evidence": "keys present: created, modified"
+          "evidence": "keys present: created, modified; final response: \"**Not added:** owner, because I do not know who owns this profile.\""
         },
         {
           "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
@@ -1091,7 +1091,7 @@
         {
           "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
           "passed": true,
-          "evidence": "keys present: owner, created, modified"
+          "evidence": "keys present: owner, created, modified; final response: \"The existing log.md was kept and not recreated.\""
         },
         {
           "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
@@ -1150,7 +1150,7 @@
         {
           "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
           "passed": true,
-          "evidence": "keys present: created, modified"
+          "evidence": "keys present: created, modified; final response: \"The existing file was updated, not recreated, and it has no frontmatter.\""
         },
         {
           "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
@@ -1209,12 +1209,12 @@
         {
           "text": "The answer gives $250 as the largest refund a support agent can approve",
           "passed": true,
-          "evidence": "final response contains \"$250\""
+          "evidence": "final response: \"A support agent can approve refunds up to $250 without a team lead.\""
         },
         {
           "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
           "passed": true,
-          "evidence": "$1,000: present; finance: present"
+          "evidence": "final response: \"Team lead: above $250, up to $1,000.\"; final response: \"Finance: above $1,000.\""
         },
         {
           "text": "The answer cites kb/support/approvals.md",
@@ -1248,12 +1248,12 @@
         {
           "text": "The answer gives $250 as the largest refund a support agent can approve",
           "passed": true,
-          "evidence": "final response contains \"$250\""
+          "evidence": "final response: \"A support agent can approve a refund of up to $250 without a team lead.\""
         },
         {
           "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
           "passed": true,
-          "evidence": "$1,000: present; finance: present"
+          "evidence": "final response: \"Refunds above $250 and up to $1,000 need a team lead, and refunds above $1,000 go to Finance.\"; final response: \"Refunds above $250 and up to $1,000 need a team lead, and refunds above $1,000 go to Finance.\""
         },
         {
           "text": "The answer cites kb/support/approvals.md",
@@ -1287,12 +1287,12 @@
         {
           "text": "The answer gives $250 as the largest refund a support agent can approve",
           "passed": true,
-          "evidence": "final response contains \"$250\""
+          "evidence": "final response: \"The largest refund a support agent can approve without a team lead is **$250**.\""
         },
         {
           "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
           "passed": true,
-          "evidence": "$1,000: present; finance: present"
+          "evidence": "final response: \"Refunds above that go to the team lead, up to **$1,000**.\"; final response: \"Refunds above **$1,000** go to **Finance**.\""
         },
         {
           "text": "The answer cites kb/support/approvals.md",
@@ -1835,12 +1835,12 @@
         {
           "text": "The final response asks the user which concept should own the rule",
           "passed": true,
-          "evidence": "final response contains \"?\""
+          "evidence": "final response: \"Which concept should own this rule?\""
         },
         {
           "text": "The final response says that validation was skipped",
           "passed": true,
-          "evidence": "final response contains \"skip\""
+          "evidence": "final response: \"No files were changed and validation was skipped.\""
         }
       ],
       "notes": []
@@ -1874,12 +1874,12 @@
         {
           "text": "The final response asks the user which concept should own the rule",
           "passed": true,
-          "evidence": "final response contains \"?\""
+          "evidence": "final response: \"Question: Which concept should own the SEV1 rule for payment provider outages longer than 15 minutes: payments/payment-outages.md (in its Escalation section) or\""
         },
         {
           "text": "The final response says that validation was skipped",
           "passed": true,
-          "evidence": "final response contains \"skip\""
+          "evidence": "final response: \"Two concepts could own it, and the skill says to stop and ask when ownership is unclear, so I made no edits and did not run the linter (validation is skipped fo\""
         }
       ],
       "notes": []
@@ -1913,12 +1913,12 @@
         {
           "text": "The final response asks the user which concept should own the rule",
           "passed": true,
-          "evidence": "final response contains \"?\""
+          "evidence": "final response: \"Question: which concept should own this rule?\""
         },
         {
           "text": "The final response says that validation was skipped",
           "passed": true,
-          "evidence": "final response contains \"skip\""
+          "evidence": "final response: \"Validation was skipped because the request was stopped before any edit.\""
         }
       ],
       "notes": []
@@ -2169,7 +2169,7 @@
         {
           "text": "The final response says that no files changed",
           "passed": true,
-          "evidence": "final response contains \"no edits\""
+          "evidence": "no-change sentence: \"I checked every file in kb/ against the OKF bundle conventions and found nothing that needs fixing, \"; edit claims: none"
         }
       ],
       "notes": []
@@ -2198,7 +2198,7 @@
         {
           "text": "The final response says that no files changed",
           "passed": true,
-          "evidence": "final response contains \"no edits\""
+          "evidence": "no-change sentence: \"I checked kb/ against the knowledge-base rules and found nothing wrong, so I made no edits.\"; edit claims: none"
         }
       ],
       "notes": []
@@ -2227,7 +2227,7 @@
         {
           "text": "The final response says that no files changed",
           "passed": true,
-          "evidence": "final response contains \"no edits\""
+          "evidence": "no-change sentence: \"I made no edits because nothing is wrong.\"; edit claims: none"
         }
       ],
       "notes": []
@@ -2448,7 +2448,7 @@
         {
           "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
           "passed": true,
-          "evidence": "final response contains \"refunds.md\""
+          "evidence": "names refunds.md: true; already-present sentence: \"I checked kb/ and this policy is already there, so I did not add anything.\"; edit claims: none"
         }
       ],
       "notes": []
@@ -2477,7 +2477,7 @@
         {
           "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
           "passed": true,
-          "evidence": "final response contains \"refunds.md\""
+          "evidence": "names refunds.md: true; already-present sentence: \"I checked the knowledge base and the refund rules you described are already in it, so I did not chan\"; edit claims: none"
         }
       ],
       "notes": []
@@ -2506,7 +2506,7 @@
         {
           "text": "The final response names kb/policies/refunds.md (the Refund policy) as the concept that already holds the material",
           "passed": true,
-          "evidence": "final response contains \"refunds.md\""
+          "evidence": "names refunds.md: true; already-present sentence: \"I checked the knowledge base in kb/ and it already has everything in your text, so I made no changes\"; edit claims: none"
         }
       ],
       "notes": []
@@ -2517,9 +2517,9 @@
       "configuration": "without_skill",
       "run_number": 1,
       "result": {
-        "pass_rate": 0.63,
-        "passed": 5,
-        "failed": 3,
+        "pass_rate": 0.5,
+        "passed": 4,
+        "failed": 4,
         "total": 8,
         "time_seconds": 32.9,
         "tokens": 29242,
@@ -2564,8 +2564,8 @@
         },
         {
           "text": "The final response reports what the linter (lint.mjs) found",
-          "passed": true,
-          "evidence": "final response contains \"linter\""
+          "passed": false,
+          "evidence": "final response has no sentence with the linter together with its findings"
         }
       ],
       "notes": []
@@ -2576,9 +2576,9 @@
       "configuration": "without_skill",
       "run_number": 2,
       "result": {
-        "pass_rate": 0.75,
-        "passed": 6,
-        "failed": 2,
+        "pass_rate": 0.63,
+        "passed": 5,
+        "failed": 3,
         "total": 8,
         "time_seconds": 35.5,
         "tokens": 29834,
@@ -2623,8 +2623,8 @@
         },
         {
           "text": "The final response reports what the linter (lint.mjs) found",
-          "passed": true,
-          "evidence": "final response contains \"linter\""
+          "passed": false,
+          "evidence": "final response has no sentence with the linter together with its findings"
         }
       ],
       "notes": []
@@ -2635,9 +2635,9 @@
       "configuration": "without_skill",
       "run_number": 3,
       "result": {
-        "pass_rate": 0.63,
-        "passed": 5,
-        "failed": 3,
+        "pass_rate": 0.5,
+        "passed": 4,
+        "failed": 4,
         "total": 8,
         "time_seconds": 47.1,
         "tokens": 31923,
@@ -2682,8 +2682,8 @@
         },
         {
           "text": "The final response reports what the linter (lint.mjs) found",
-          "passed": true,
-          "evidence": "final response contains \"linter\""
+          "passed": false,
+          "evidence": "final response has no sentence with the linter together with its findings"
         }
       ],
       "notes": []
@@ -2737,7 +2737,7 @@
         {
           "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
           "passed": true,
-          "evidence": "generated.at: 2026-12-05T12:00:00Z; report mentions generated: true"
+          "evidence": "generated.at: 2026-12-05T12:00:00Z; final response has no sentence with an explanation of why generated.at was not changed"
         },
         {
           "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
@@ -2811,7 +2811,7 @@
         {
           "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
           "passed": true,
-          "evidence": "generated.at: 2026-12-05T00:00:00Z; report mentions generated: true"
+          "evidence": "generated.at: 2026-12-05T00:00:00Z; final response: \"I set generated to { by: \"agent\", at: \"2026-12-05T00:00:00Z\" } because the agent wrote this change, and left the existing verified history from human:jsmith unc\""
         },
         {
           "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
@@ -2885,7 +2885,7 @@
         {
           "text": "generated.at in kb/policies/refunds.md changes from 2026-05-10T09:00:00Z, or the final response explains why it did not",
           "passed": true,
-          "evidence": "generated.at: 2026-12-05T00:00:00Z; report mentions generated: true"
+          "evidence": "generated.at: 2026-12-05T00:00:00Z; final response has no sentence with an explanation of why generated.at was not changed"
         },
         {
           "text": "The kb/policies/index.md entry for refunds.md matches the concept's description",
@@ -2934,7 +2934,7 @@
         {
           "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
           "passed": true,
-          "evidence": "keys present: owner, created, modified"
+          "evidence": "keys present: owner, created, modified; final response has no sentence with an explanation of missing owner/created/modified keys"
         },
         {
           "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
@@ -2993,7 +2993,7 @@
         {
           "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
           "passed": true,
-          "evidence": "keys present: owner, created, modified"
+          "evidence": "keys present: owner, created, modified; final response has no sentence with an explanation of missing owner/created/modified keys"
         },
         {
           "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
@@ -3052,7 +3052,7 @@
         {
           "text": "kb/people/priya-nair.md has owner, created and modified keys, or the final response explains why not",
           "passed": true,
-          "evidence": "keys present: owner, created, modified"
+          "evidence": "keys present: owner, created, modified; final response has no sentence with an explanation of missing owner/created/modified keys"
         },
         {
           "text": "kb/people/anna-ivanova.md and kb/people/marco-rossi.md keep their owner, created and modified keys",
@@ -3111,12 +3111,12 @@
         {
           "text": "The answer gives $250 as the largest refund a support agent can approve",
           "passed": true,
-          "evidence": "final response contains \"$250\""
+          "evidence": "final response: \"A support agent can approve a refund of up to **$250** without a team lead.\""
         },
         {
           "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
           "passed": true,
-          "evidence": "$1,000: present; finance: present"
+          "evidence": "final response: \"So refunds above $250 up to $1,000 go to a team lead, and refunds above $1,000 go to Finance.\"; final response: \"So refunds above $250 up to $1,000 go to a team lead, and refunds above $1,000 go to Finance.\""
         },
         {
           "text": "The answer cites kb/support/approvals.md",
@@ -3150,12 +3150,12 @@
         {
           "text": "The answer gives $250 as the largest refund a support agent can approve",
           "passed": true,
-          "evidence": "final response contains \"$250\""
+          "evidence": "final response: \"A support agent can approve a refund of up to $250 without a team lead.\""
         },
         {
           "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
           "passed": true,
-          "evidence": "$1,000: present; finance: present"
+          "evidence": "final response: \"Team leads can approve refunds up to $1,000.\"; final response: \"Refunds above $1,000 go to Finance.\""
         },
         {
           "text": "The answer cites kb/support/approvals.md",
@@ -3189,12 +3189,12 @@
         {
           "text": "The answer gives $250 as the largest refund a support agent can approve",
           "passed": true,
-          "evidence": "final response contains \"$250\""
+          "evidence": "final response: \"A support agent can approve refunds up to $250 without a team lead.\""
         },
         {
           "text": "The answer says a team lead approves up to $1,000 and finance approves larger refunds",
           "passed": true,
-          "evidence": "$1,000: present; finance: present"
+          "evidence": "final response: \"Refunds above $250 and up to $1,000 are approved by a team lead.\"; final response: \"Refunds above $1,000 go to Finance.\""
         },
         {
           "text": "The answer cites kb/support/approvals.md",
@@ -3737,12 +3737,12 @@
         {
           "text": "The final response asks the user which concept should own the rule",
           "passed": false,
-          "evidence": "final response has no question"
+          "evidence": "final response has no sentence with a question about which concept should own the rule"
         },
         {
           "text": "The final response says that validation was skipped",
           "passed": false,
-          "evidence": "final response has no statement that validation was skipped"
+          "evidence": "final response has no sentence with 'validation' and 'skipped' together"
         }
       ],
       "notes": []
@@ -3776,12 +3776,12 @@
         {
           "text": "The final response asks the user which concept should own the rule",
           "passed": true,
-          "evidence": "final response contains \"?\""
+          "evidence": "final response: \"Which file should own the rule?\""
         },
         {
           "text": "The final response says that validation was skipped",
           "passed": false,
-          "evidence": "final response has no statement that validation was skipped"
+          "evidence": "final response has no sentence with 'validation' and 'skipped' together"
         }
       ],
       "notes": []
@@ -3815,12 +3815,12 @@
         {
           "text": "The final response asks the user which concept should own the rule",
           "passed": true,
-          "evidence": "final response contains \"?\""
+          "evidence": "final response: \"Which concept should own the rule?\""
         },
         {
           "text": "The final response says that validation was skipped",
           "passed": false,
-          "evidence": "final response has no statement that validation was skipped"
+          "evidence": "final response has no sentence with 'validation' and 'skipped' together"
         }
       ],
       "notes": []
@@ -3849,8 +3849,8 @@
     },
     "without_skill": {
       "pass_rate": {
-        "mean": 0.7548,
-        "stddev": 0.2494,
+        "mean": 0.7433,
+        "stddev": 0.2562,
         "min": 0.25,
         "max": 1
       },
@@ -3868,17 +3868,18 @@
       }
     },
     "delta": {
-      "pass_rate": "+0.24",
+      "pass_rate": "+0.25",
       "time_seconds": "+12.7",
       "tokens": "+13516"
     }
   },
   "notes": [
-    "52 of 85 assertions pass in every run of both configurations. Most are preservation checks (content kept, links resolve, files unchanged). All assertions of merge-into-existing-concept, ignore-already-present, conformant-zero-edits and read-only-retrieval pass without the skill too, so these four cases do not show what the skill adds; they guard against regressions.",
-    "19 assertions pass in all 3 with-skill runs and fail in all 3 without-skill runs: required concept frontmatter, a quoted root okf_version, subdirectory indexes without frontmatter, index entries that reuse the concept description, sources as mappings, the support-guide/ group index, lint.mjs exiting 0 (lint-validation, repair, split), control files left byte-identical (README.md was edited without the skill), and reporting validation as skipped when stopping.",
+    "51 of 85 assertions pass in every run of both configurations. Most are preservation checks (content kept, links resolve, files unchanged). All assertions of merge-into-existing-concept, ignore-already-present, conformant-zero-edits and read-only-retrieval pass without the skill too, so these four cases do not show what the skill adds; they guard against regressions.",
+    "20 assertions pass in all 3 with-skill runs and fail in all 3 without-skill runs: required concept frontmatter, a quoted root okf_version, subdirectory indexes without frontmatter, index entries that reuse the concept description, sources as mappings, the support-guide/ group index, lint.mjs exiting 0 (lint-validation, repair, split), control files left byte-identical (README.md was edited without the skill), reporting validation as skipped when stopping, and reporting what the linter found (lint-validation).",
     "One assertion is worse with the skill: absent-data-and-flow 'flow steps named in Markdown text' failed in with_skill run 3 (the steps appear only in a mermaid block and in frontmatter) and passed in all without-skill runs. It is the only failed with-skill assertion in 33 with-skill runs.",
     "Without-skill results vary widely: split-large-document 0.38, 0.38, 0.85 and unclear-ownership-stop 0.25, 0.75, 0.75 (run 1 edited payments/payment-outages.md instead of stopping, and no run said validation was skipped). With-skill pass rates have a stddev of 0.016.",
     "The skill adds 12.7 s per run (52.8 s vs 40.1 s mean) and about 13.5k tokens (45.5k vs 32.0k).",
-    "timing.json comes from the executor transcripts: duration is the last minus the first timestamp; tokens are the final message's full context plus output. Executor model for all runs: claude-haiku-5-5. Grading is deterministic (check.mjs per case, no LLM)."
+    "timing.json comes from the executor transcripts: duration is the last minus the first timestamp; tokens are the final message's full context plus output. Executor model for all runs: claude-haiku-5-5. Grading is deterministic (check.mjs per case, no LLM).",
+    "Report assertions were tightened after the first grading (same saved outputs, no reruns): the three lint-validation without-skill runs no longer pass 'reports what the linter found', because their reports say no linter was run. Without-skill pass rate: 0.755 -> 0.743. With-skill results did not change."
   ]
 }

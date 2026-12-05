@@ -13,11 +13,11 @@
       "pass_rate_stddev": 0.0157
     },
     "without_skill": {
-      "pass_rate_mean": 0.7548,
-      "pass_rate_stddev": 0.2494
+      "pass_rate_mean": 0.7433,
+      "pass_rate_stddev": 0.2562
     }
   },
-  "delta_pass_rate": 0.2425,
+  "delta_pass_rate": 0.254,
   "gate": {
     "min_pass_rate": 0.9,
     "min_passing_runs": 2,
